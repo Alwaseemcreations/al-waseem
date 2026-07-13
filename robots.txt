@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alwaseemcreations.github.io/alwaseemglobalsolutions/sitemap.xml
+Sitemap: https://https://alwaseemcreations.github.io/al-waseem/sitemap.xml
