@@ -28,5 +28,9 @@
 | 12 | Opening hours | Not stated | Hours, if you want them shown |
 | 13 | Default WhatsApp line | All enquiries and chat topics default to the Nigeria line; the customer can switch to Egypt | Preference |
 | 14 | Real photographs | Stock placeholders | Send any you own |
-| 15 | Visa document checklists ("documents usually requested" for each visa type) | General lists, with a note that we confirm the exact list per nationality | Correct or add to them |
+| 15 | Visa requirements and 4-step process for each category (Visa on Arrival, Sticker, Student) | General lists | Correct or add to them |
 | 16 | Popular flight routes: Lagos, Abuja and Kano to Cairo; Lagos ⇄ Abuja; Lagos to Dubai and London; Abuja to Istanbul | Shown as quick-start cards, with no prices | Swap in the routes you sell most |
+| 17 | Prices (visa, packages, student package, transfers) | None shown; every service says Request Price / Price on request | Any price you want shown, once fixed |
+| 18 | Tour package inclusions (Standard, Premium, VIP) | Your proposed inclusions, as supplied | Final inclusions when ready |
+| 19 | Airport transfers: airports covered | Cairo, Sphinx (Giza), Alexandria, Hurghada, Sharm El Sheikh, Luxor, Aswan | Remove any you don't cover |
+| 20 | Fields in the Apply Now forms (gender, date of birth, passport place of issue, etc.) | As listed in the delivery guide | Anything to add or drop |

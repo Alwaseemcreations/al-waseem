@@ -29,17 +29,19 @@ A single-page website at the **same address** (`https://alwaseemcreations.github
 | Hero with the **tabbed enquiry panel**: Flights · Egypt Visa · Study in Egypt · Hotels · Tours | `#hero`, panel `#guide` | Booking-style search panel; each tab is a short form that ends in WhatsApp |
 | Fact strip | — | WhatsApp lines in both countries, all visa types, reservations and tickets, university applications |
 | Services: five photo cards | `#services` | Each card jumps to its section |
-| **Egypt Visa Assistance**: visa-type switcher (tourist, visa on arrival / OK to Board, sticker, student) with "documents usually requested" and "how we help" lists | `#visa` | Each type has a button that opens the visa tab with that type already selected |
+| **Egypt Visa Services**: three categories (Visa on Arrival with OK to Board, Sticker Visa, Student Visa), each with requirements and a 4-step process | `#visa` | Buttons: **Request Price** and **Apply Now** on each; Student Visa also has **Admission Processing Enquiry** |
 | **Flight Reservations & Tickets**: 8 popular-route cards, what we arrange, reservation vs ticket table | `#flights` | A route card fills in the flight search (e.g. Lagos (LOS) → Cairo (CAI)) |
 | **Study in Egypt**: 4-step timeline and a **university explorer** (13 universities, search, Public / Al-Azhar / Private filter, official website links) | `#study` | "Enquire" on a university opens the study tab with that university filled in |
-| Hotels & Tours | `#tourism` (also `#packages`, `#hotels`, `#tours`) | Destination tags and buttons that open the Hotels or Tours tab. No prices. |
+| **Egypt Student Travel Package** | `#student-package` (inside Study) | Inclusions list, separate admission-processing-fees panel, Request package price and Admission Processing Enquiry |
+| **Egypt Tour Packages**: Standard, Premium, VIP | `#packages` | Cards come from the `PACKAGES` list; "Price on request" until a price is entered. Inline quote form with automatic length-of-stay and total-travellers calculation |
+| **Hotels, Transfers & More**: flight quotes, hotels, airport pickup & transfers, travel consultation, sightseeing & excursions | `#tourism` (also `#hotels`, `#tours`) | Each has its own enquiry button and form |
 | How It Works | `#how` | 4 steps |
 | Why AL WASEEM | `#why` | 4 points, all verifiable. No statistics or reviews. |
 | About | `#about` | |
-| FAQ (7 questions) | `#faq` | Mirrored in FAQPage structured data |
+| FAQ (7 questions, including the corrected OK to Board answer and a visa-price question) | `#faq` | Mirrored in FAQPage structured data |
 | Contact: Nigeria, Egypt and email | `#contact` | Both numbers have WhatsApp and Call buttons |
 | Footer: privacy notice and service terms | `#privacy`, `#terms` | Collapsible |
-| WhatsApp chat widget | — | Floating button opens a small chat card with 6 topics and a Nigeria / Egypt line switch |
+| WhatsApp chat widget | — | Floating button opens a small chat card with 7 topics and a Nigeria / Egypt line switch |
 | Mobile action bar | — | On phones: Call · WhatsApp · Enquire, fixed at the bottom of the screen |
 
 **Enquiry panel fields**
@@ -47,10 +49,28 @@ A single-page website at the **same address** (`https://alwaseemcreations.github
 | Tab | Required | Optional / extras |
 |---|---|---|
 | Flights | departure city, destination, travel date, WhatsApp number | one way / return with return date, travellers (adults, children, infants) and cabin class, airport suggestions with IATA codes, swap button |
-| Egypt Visa | full name, nationality, visa type, WhatsApp number | planned travel date |
+| Egypt Visa (quick price request) | full name, nationality, visa type, WhatsApp number | planned travel date; **student fields (university, admission status) appear only for Student visa** |
 | Study in Egypt | full name, country, preferred course, WhatsApp number | level of study, preferred university |
-| Hotels | city, check-in, check-out, WhatsApp number | guests, rooms |
+| Hotels | city, check-in, check-out, WhatsApp number | guests, rooms, budget |
 | Tours | experience, preferred date, WhatsApp number | travellers |
+
+**Service forms** (open in a pop-up sheet that fills the screen on phones; defined in `FORMS` in the script)
+
+| Form | Opened from | Main contents | Conditional fields |
+|---|---|---|---|
+| Visa on Arrival: Request Price | Visa → Visa on Arrival | name, nationality, WhatsApp, departure city, travel date, travellers | — |
+| Visa on Arrival: Apply Now | Visa → Visa on Arrival | personal details, passport number / issue / expiry, departure city, arrival airport, travel and return dates, airline, flight number, purpose, hotel, travellers | airline and flight number only if the ticket is already booked |
+| Sticker Visa: Request Price / Apply Now | Visa → Sticker Visa | as above, plus country of application, previous visit, documents already held, documents to arrange | — |
+| Student Visa: Request Price / Apply Now | Visa → Student Visa | personal, passport, preferred university, course, level, admission status, academic session, travel | letter reference if admitted; "need admission processing?" if not yet admitted |
+| Admission Processing Enquiry | Student Visa, Student Travel Package | qualification, first and second-choice university, course, level, session, other help needed | — |
+| Student Travel Package: price | Student Travel Package | admission status, university, departure city, travel date, items to include | admission-fee note if not yet admitted |
+| Airport Pickup & Transfers | Hotels, Transfers & More | airport, service, dates, times, flight number, hotel, passengers, luggage | arrival or departure fields depending on the service |
+| Travel Consultation | Hotels, Transfers & More | topic, travel date, contact preference, question | university and course for "Studying in Egypt" |
+| Tour package quote (on the page) | Tour Packages | name, nationality, WhatsApp, departure country and city, dates, **length of stay (automatic)**, adults, children, **total (automatic)**, package, accommodation, room, requests | children's ages if children > 0 |
+
+**Passport details:** at your request the Apply Now forms now collect passport number, issue and expiry dates as text. They travel only inside the WhatsApp message the customer chooses to send; the site still stores nothing and takes no file uploads, and the privacy notice says so.
+
+Every form blocks incomplete or invalid submissions (required fields, phone numbers, email, passport number format, flight number format, past/future dates, return after departure, passport valid beyond travel) and produces a WhatsApp message with a greeting, the request and labelled sections (*PERSONAL DETAILS*, *PASSPORT DETAILS*, …). No form takes payment.
 
 **Enquiry flow:** customer fills in a tab of the enquiry panel → validation → a **"Review your enquiry"** dialog shows the exact message → the customer chooses the Nigeria or Egypt line → WhatsApp opens with the message pre-filled through the official `https://wa.me/<number>?text=` format. **Nothing is stored, sent or logged by the website.** There is no backend, database, login or cookie, and analytics stay off until you enable them.
 
@@ -117,7 +137,7 @@ Total page weight measured by Lighthouse on a phone: **463 KB** (before GitHub's
 
 ## 4. Testing results
 
-### 4.1 Automated functional tests: **97 / 97 passed**
+### 4.1 Automated functional tests: **185 / 185 passed**
 Script: `project-docs/test-results/site-tests.js` (Playwright).
 
 - **SEO:** title length, description length, canonical, one H1, JSON-LD parses, schema types, FAQ schema equals the visible FAQ
@@ -136,6 +156,11 @@ Script: `project-docs/test-results/site-tests.js` (Playwright).
 - **Flight search:** airport suggestions appear, can be picked by keyboard or mouse, free text is still allowed, swap works, the travellers counter enforces at least 1 adult and no more infants than adults
 - **Prefill:** a popular route, a visa type button and a university "Enquire" button each open the right tab with the right values
 - **University explorer:** lists 13, filters by type and by search, shows an empty state
+- **Service forms:** each of the 10 forms opens, blocks an empty submission, accepts a complete one, produces a message with greeting and section headings, encodes it exactly into the WhatsApp link, and "Edit details" returns to the filled-in form
+- **Conditional fields:** student fields in the hero visa form, airline/flight number, admission questions, transfer arrival/departure fields, consultation study fields, admission-fee note, children's ages
+- **Specific checks:** invalid passport number, invalid flight number, future date of birth and passport expiring before travel are rejected
+- **Tour packages:** 3 packages with "Price on request", "Choose VIP" selects the package, 7-night stay calculated as "7 nights · 8 days", total travellers, return-before-departure rejected, full message content
+- **FAQ:** the removed question appears nowhere; the new OK to Board answer is shown
 - **Chat widget:** opens, has 6 topics on the Nigeria line, switches to the Egypt line, closes on Esc and returns focus
 - **Privacy:** no localStorage, sessionStorage or cookies are created
 - **Errors:** no console errors, no failed requests, no 4xx/5xx responses
@@ -145,7 +170,7 @@ Script: `project-docs/test-results/site-tests.js` (Playwright).
 ### 4.2 Lighthouse (Lighthouse 13, local server)
 | | Performance | Accessibility | Best Practices | SEO | LCP | CLS | Page weight |
 |---|---|---|---|---|---|---|---|
-| **Mobile** (slow 4G, mid-range phone) | **97** | **100** | **100** | **100** | 2.6 s | 0 | 463 KB |
+| **Mobile** (slow 4G, mid-range phone) | **95** | **100** | **100** | **100** | 2.7 s | 0 | about 470 KB |
 | **Desktop** | **100** | **100** | **100** | **100** | 0.6 s | 0 | 500 KB |
 
 The full reports are `project-docs/test-results/lighthouse-*.html`. The only remaining suggestions are about caching and compression, and they come from the local test server. GitHub Pages applies gzip and caching automatically.
@@ -186,6 +211,8 @@ Responsive breakpoints are at 1080, 960, 900, 860, 700, 600, 560 and 520 px. Red
   - `ROUTES`: the popular-route cards, as pairs of airport codes.
   - `UNIS`: `[name, city, type, website]` for the university explorer. The type must be `Public`, `Al-Azhar` or `Private`.
   - `TOPICS`: the chat widget's topic buttons and their opening messages.
+  - `PACKAGES`: the Standard / Premium / VIP cards: name, one-line description, inclusions and `price` (leave `""` for "Price on request").
+  - `FORMS`: every service form. Each has a title, intro, the first line of the WhatsApp message (`ask`), button text and groups of fields. Add, remove or reorder fields here; the label you give a field is also its label in the WhatsApp message. The comment above `FORMS` lists the field options (optional, conditional `show`, date rules, formats).
 - Drawer: open and close, Esc, focus trap, `aria-expanded`.
 - `tabs()`: accessible tabs (arrow keys, Home, End) for the enquiry panel and the visa types.
 - `openPanel()`: any element with `data-open="flight|visa|study|hotel|tour"` opens that tab and scrolls to it; `data-visa`, `data-uni`, `data-from` and `data-to` pre-fill fields.
@@ -258,6 +285,9 @@ All edits can be done in the GitHub web editor: open the file → pencil icon �
 | Change a WhatsApp number | `CONFIG.whatsapp` in the script **and** the static `wa.me/...` links (search for `2348149945127` or `201279994345`) and the `tel:` links |
 | Make the Egypt line the default | `CONFIG.defaultLine`: set it to `"eg"` |
 | Add an airport, popular route or university | `AIRPORTS`, `ROUTES` or `UNIS` at the top of the script |
+| Change package inclusions or add a confirmed price | `PACKAGES` in the script (e.g. `price: "From ₦1,500,000"`) |
+| Add a question to a service form | Copy a line inside that form's `fields` in `FORMS`, e.g. `{ k: "Marital status", type: "select", opt: ["Single", "Married"] }` |
+| Change the wording of a WhatsApp message | the form's `ask` line in `FORMS`; field labels are used as written |
 | Fix the verification code | Delete the wrong `google-site-verification` line in `<head>` |
 | Change brand colours | `:root` tokens at the top of `<style>` |
 | Replace a photo with your own | Export your photo as WebP at **800×600** (and 480×360) for service images, or 1600×1000, 1024×768 and 640×800 for the hero. Use the same file names in `assets/img/` and update the `alt` text. Free tool: https://squoosh.app |
@@ -273,6 +303,7 @@ Avoid: renaming or removing the section IDs listed in 3.1, moving the site to an
 ## 10. Image and font credits and licences
 - **Photos:** Unsplash, under the Unsplash License (free for commercial use, no attribution required). They are placeholders, and the footer says so. Image IDs: hero `1572252009286-268acec5ca0a`, visa `1539650116574-8efeb43e2750`, flights `1436491865332-7a61a109cc05`, study `1541339907198-e08756dedf3f`, hotels `1566073771259-6a8506099945`, tours `1503177119275-0aa32b3a9368`, about `1556388158-158ea5ccacbd`. The photographers' names weren't recorded because Unsplash's pages couldn't be browsed from this environment.
 - **Fonts:** Outfit and Plus Jakarta Sans, SIL Open Font License, self-hosted.
+- **Prices:** none are shown, because none are confirmed. Every service uses Request Price or a quote form.
 - **University links:** each university's own official website. Listing a university does not imply a partnership.
 - **Icons:** Lucide (ISC licence). WhatsApp glyph from Simple Icons (CC0). The WhatsApp name and logo are trademarks of Meta and are used only to identify the chat channel.
 - **Logo:** traced from your supplied PNG files.
