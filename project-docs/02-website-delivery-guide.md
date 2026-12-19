@@ -1,7 +1,7 @@
 # AL WASEEM GLOBAL SOLUTIONS — Website Delivery Guide
 
 Stages 2–7: strategy, content, design, development, testing and handover.
-Status: **multi-page version built and tested on the development branch. Not yet published.** The live site is unchanged.
+Status: **published on 19 December 2026** (branch `claude/beautiful-euler-k4a4ib` fast-forwarded into `main`, commit `f6f2c0a`). To roll back, revert that range on `main` or restore commit `ad63441`, the previous live version.
 
 Contents
 1. What was built
@@ -237,7 +237,7 @@ Layout shift (CLS) is 0 on every page. The full reports for Home and Egypt Visa 
 
 ## 6. Deploying to GitHub Pages safely
 
-The finished site is on branch **`claude/beautiful-euler-k4a4ib`** (pushed to GitHub). GitHub Pages publishes from **`main`**. Nothing has been published.
+GitHub Pages publishes from **`main`**. The multi-page site was published on 19 December 2026 by fast-forwarding `main` to commit `f6f2c0a`; the previous live version is commit `ad63441`. Use the steps below for future changes.
 
 **Option A: pull request (recommended, one-click rollback)**
 1. On GitHub open the repository → **Pull requests → New pull request**.

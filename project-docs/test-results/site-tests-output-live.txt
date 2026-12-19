@@ -1,0 +1,462 @@
+PASS home: title 65 chars
+PASS home: meta description 156 chars
+PASS home: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/
+PASS home: exactly one H1
+PASS home: indexable
+PASS home: Search Console tags only on home
+PASS home: JSON-LD parses
+PASS home: JSON-LD types TravelAgency,WebSite,WebPage,FAQPage
+PASS home: FAQ schema matches visible FAQ (6)
+PASS home: images have alt, width and height
+PASS home: no duplicate ids 
+PASS home: page name for messages = Home
+PASS home: drawer marks current page
+PASS home: links to all 9 pages present
+PASS home: WhatsApp links official format (12)
+PASS home: tel links valid
+PASS home: target=_blank has noopener
+PASS home: no horizontal overflow
+PASS home: all images load (11) 
+PASS home: removed FAQ absent
+PASS home: no Hajj/Umrah
+PASS egypt-visa/: title 57 chars
+PASS egypt-visa/: meta description 152 chars
+PASS egypt-visa/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/egypt-visa/
+PASS egypt-visa/: exactly one H1
+PASS egypt-visa/: indexable
+PASS egypt-visa/: Search Console tags only on home
+PASS egypt-visa/: JSON-LD parses
+PASS egypt-visa/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList,Service,FAQPage
+PASS egypt-visa/: FAQ schema matches visible FAQ (4)
+PASS egypt-visa/: images have alt, width and height
+PASS egypt-visa/: no duplicate ids 
+PASS egypt-visa/: page name for messages = Egypt Visa
+PASS egypt-visa/: breadcrumb Home / Egypt Visa Services
+PASS egypt-visa/: nav marks current page
+PASS egypt-visa/: drawer marks current page
+PASS egypt-visa/: links to all 9 pages present
+PASS egypt-visa/: WhatsApp links official format (10)
+PASS egypt-visa/: tel links valid
+PASS egypt-visa/: target=_blank has noopener
+PASS egypt-visa/: no horizontal overflow
+PASS egypt-visa/: all images load (6) 
+PASS egypt-visa/: removed FAQ absent
+PASS egypt-visa/: no Hajj/Umrah
+PASS egypt-tour-packages/: title 56 chars
+PASS egypt-tour-packages/: meta description 153 chars
+PASS egypt-tour-packages/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/egypt-tour-packages/
+PASS egypt-tour-packages/: exactly one H1
+PASS egypt-tour-packages/: indexable
+PASS egypt-tour-packages/: Search Console tags only on home
+PASS egypt-tour-packages/: JSON-LD parses
+PASS egypt-tour-packages/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList,Service
+PASS egypt-tour-packages/: FAQ schema matches visible FAQ (0)
+PASS egypt-tour-packages/: images have alt, width and height
+PASS egypt-tour-packages/: no duplicate ids 
+PASS egypt-tour-packages/: page name for messages = Tour Packages
+PASS egypt-tour-packages/: breadcrumb Home / Egypt Tourism Packages
+PASS egypt-tour-packages/: nav marks current page
+PASS egypt-tour-packages/: drawer marks current page
+PASS egypt-tour-packages/: links to all 9 pages present
+PASS egypt-tour-packages/: WhatsApp links official format (10)
+PASS egypt-tour-packages/: tel links valid
+PASS egypt-tour-packages/: target=_blank has noopener
+PASS egypt-tour-packages/: no horizontal overflow
+PASS egypt-tour-packages/: all images load (6) 
+PASS egypt-tour-packages/: removed FAQ absent
+PASS egypt-tour-packages/: no Hajj/Umrah
+PASS study-in-egypt/: title 54 chars
+PASS study-in-egypt/: meta description 159 chars
+PASS study-in-egypt/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/study-in-egypt/
+PASS study-in-egypt/: exactly one H1
+PASS study-in-egypt/: indexable
+PASS study-in-egypt/: Search Console tags only on home
+PASS study-in-egypt/: JSON-LD parses
+PASS study-in-egypt/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList,Service,FAQPage
+PASS study-in-egypt/: FAQ schema matches visible FAQ (3)
+PASS study-in-egypt/: images have alt, width and height
+PASS study-in-egypt/: no duplicate ids 
+PASS study-in-egypt/: page name for messages = Student Travel
+PASS study-in-egypt/: breadcrumb Home / Student Travel to Egypt
+PASS study-in-egypt/: nav marks current page
+PASS study-in-egypt/: drawer marks current page
+PASS study-in-egypt/: links to all 9 pages present
+PASS study-in-egypt/: WhatsApp links official format (10)
+PASS study-in-egypt/: tel links valid
+PASS study-in-egypt/: target=_blank has noopener
+PASS study-in-egypt/: no horizontal overflow
+PASS study-in-egypt/: all images load (5) 
+PASS study-in-egypt/: removed FAQ absent
+PASS study-in-egypt/: no Hajj/Umrah
+PASS flights/: title 59 chars
+PASS flights/: meta description 165 chars
+PASS flights/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/flights/
+PASS flights/: exactly one H1
+PASS flights/: indexable
+PASS flights/: Search Console tags only on home
+PASS flights/: JSON-LD parses
+PASS flights/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList,Service,FAQPage
+PASS flights/: FAQ schema matches visible FAQ (1)
+PASS flights/: images have alt, width and height
+PASS flights/: no duplicate ids 
+PASS flights/: page name for messages = Flights
+PASS flights/: breadcrumb Home / Flight Reservations
+PASS flights/: Services menu marked current
+PASS flights/: drawer marks current page
+PASS flights/: links to all 9 pages present
+PASS flights/: WhatsApp links official format (10)
+PASS flights/: tel links valid
+PASS flights/: target=_blank has noopener
+PASS flights/: no horizontal overflow
+PASS flights/: all images load (5) 
+PASS flights/: removed FAQ absent
+PASS flights/: no Hajj/Umrah
+PASS hotels/: title 59 chars
+PASS hotels/: meta description 162 chars
+PASS hotels/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/hotels/
+PASS hotels/: exactly one H1
+PASS hotels/: indexable
+PASS hotels/: Search Console tags only on home
+PASS hotels/: JSON-LD parses
+PASS hotels/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList,Service
+PASS hotels/: FAQ schema matches visible FAQ (0)
+PASS hotels/: images have alt, width and height
+PASS hotels/: no duplicate ids 
+PASS hotels/: page name for messages = Hotels
+PASS hotels/: breadcrumb Home / Hotels & Airport Transfers
+PASS hotels/: Services menu marked current
+PASS hotels/: drawer marks current page
+PASS hotels/: links to all 9 pages present
+PASS hotels/: WhatsApp links official format (10)
+PASS hotels/: tel links valid
+PASS hotels/: target=_blank has noopener
+PASS hotels/: no horizontal overflow
+PASS hotels/: all images load (5) 
+PASS hotels/: removed FAQ absent
+PASS hotels/: no Hajj/Umrah
+PASS travel-consultation/: title 54 chars
+PASS travel-consultation/: meta description 151 chars
+PASS travel-consultation/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/travel-consultation/
+PASS travel-consultation/: exactly one H1
+PASS travel-consultation/: indexable
+PASS travel-consultation/: Search Console tags only on home
+PASS travel-consultation/: JSON-LD parses
+PASS travel-consultation/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList,Service
+PASS travel-consultation/: FAQ schema matches visible FAQ (0)
+PASS travel-consultation/: images have alt, width and height
+PASS travel-consultation/: no duplicate ids 
+PASS travel-consultation/: page name for messages = Travel Consultation
+PASS travel-consultation/: breadcrumb Home / Travel Consultation
+PASS travel-consultation/: Services menu marked current
+PASS travel-consultation/: drawer marks current page
+PASS travel-consultation/: links to all 9 pages present
+PASS travel-consultation/: WhatsApp links official format (10)
+PASS travel-consultation/: tel links valid
+PASS travel-consultation/: target=_blank has noopener
+PASS travel-consultation/: no horizontal overflow
+PASS travel-consultation/: all images load (5) 
+PASS travel-consultation/: removed FAQ absent
+PASS travel-consultation/: no Hajj/Umrah
+PASS about/: title 37 chars
+PASS about/: meta description 167 chars
+PASS about/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/about/
+PASS about/: exactly one H1
+PASS about/: indexable
+PASS about/: Search Console tags only on home
+PASS about/: JSON-LD parses
+PASS about/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList
+PASS about/: FAQ schema matches visible FAQ (0)
+PASS about/: images have alt, width and height
+PASS about/: no duplicate ids 
+PASS about/: page name for messages = About
+PASS about/: breadcrumb Home / About Us
+PASS about/: nav marks current page
+PASS about/: drawer marks current page
+PASS about/: links to all 9 pages present
+PASS about/: WhatsApp links official format (10)
+PASS about/: tel links valid
+PASS about/: target=_blank has noopener
+PASS about/: no horizontal overflow
+PASS about/: all images load (6) 
+PASS about/: removed FAQ absent
+PASS about/: no Hajj/Umrah
+PASS contact/: title 39 chars
+PASS contact/: meta description 132 chars
+PASS contact/: canonical and og:url = https://alwaseemcreations.github.io/al-waseem/contact/
+PASS contact/: exactly one H1
+PASS contact/: indexable
+PASS contact/: Search Console tags only on home
+PASS contact/: JSON-LD parses
+PASS contact/: JSON-LD types TravelAgency,WebSite,WebPage,BreadcrumbList
+PASS contact/: FAQ schema matches visible FAQ (0)
+PASS contact/: images have alt, width and height
+PASS contact/: no duplicate ids 
+PASS contact/: page name for messages = Contact
+PASS contact/: breadcrumb Home / Contact Us
+PASS contact/: nav marks current page
+PASS contact/: drawer marks current page
+PASS contact/: links to all 9 pages present
+PASS contact/: WhatsApp links official format (12)
+PASS contact/: tel links valid
+PASS contact/: target=_blank has noopener
+PASS contact/: no horizontal overflow
+PASS contact/: all images load (5) 
+PASS contact/: removed FAQ absent
+PASS contact/: no Hajj/Umrah
+PASS every page has a unique title and description
+PASS all 25 internal links and anchors resolve 
+PASS sitemap lists the 9 pages (9)
+PASS 404 page is noindex
+PASS 404 "home" button works from the 404 page (https://alwaseemcreations.github.io/al-waseem/)
+PASS Services menu closed by default
+PASS Services menu opens on click
+PASS focus moves into the menu
+PASS arrow keys move through the menu
+PASS Esc closes the menu, focus returns
+PASS Services menu link opens Travel Consultation
+PASS nav: Egypt Visa
+PASS logo returns home
+PASS home service card → egypt-visa/
+PASS home service card → flights/
+PASS home service card → study-in-egypt/
+PASS home service card → egypt-tour-packages/
+PASS home service card → hotels/
+PASS breadcrumb Home link
+PASS old link #visa → egypt-visa/
+PASS old link #flights → flights/
+PASS old link #study → study-in-egypt/
+PASS old link #student-package → study-in-egypt/#student-package
+PASS old link #tourism → egypt-tour-packages/
+PASS old link #packages → egypt-tour-packages/
+PASS old link #tours → egypt-tour-packages/#excursions
+PASS old link #hotels → hotels/
+PASS old link #about → about/
+PASS old link #contact → contact/
+PASS old link #services stays on home
+PASS old link #how stays on home
+PASS old link #why stays on home
+PASS old link #faq stays on home
+PASS old link #guide stays on home
+PASS in-page jump to old #visa also forwards
+PASS home: flights tab shown by default
+PASS home: arrow key moves to Egypt Visa tab
+PASS home: aria-selected + roving tabindex
+PASS home visa: empty form shows 4 errors
+PASS home visa: focus moves to first invalid field
+PASS home visa: bad phone rejected
+PASS home visa: message contains all fields
+PASS home visa: message names the page it came from
+PASS home visa: empty optional field left out
+PASS dialog closes after opening WhatsApp
+PASS opens WhatsApp Nigeria line by default
+PASS WhatsApp text round-trips exactly
+PASS URL has no raw spaces/newlines/&/+
+PASS "Edit details" closes the review
+PASS home visa: student fields appear for Student visa
+PASS home visa: admission status required when shown
+PASS home visa: student fields in message
+PASS home visa: student fields hide again
+PASS airport suggestions appear
+PASS combobox aria-expanded
+PASS keyboard picks Lagos (LOS)
+PASS click picks Cairo (CAI)
+PASS swap exchanges cities
+PASS travellers popover opens
+PASS cannot go below 1 adult
+PASS infants limited to adults
+PASS travellers summary
+PASS return date shown for return trips
+PASS return before departure rejected
+PASS past travel date rejected
+PASS line selector routes to Egypt line
+PASS home flight message complete
+PASS home study message
+PASS check-out must be after check-in
+PASS home hotel message
+PASS home tour message
+PASS home shows the 3 featured packages
+PASS home "Choose Premium" opens the packages page
+PASS Premium is preselected in the quote form
+PASS OK to Board answer shown
+PASS OK to Board answer keeps its 3 paragraphs
+PASS egypt-visa/ voa-price: sheet opens with a title
+PASS egypt-visa/ voa-price: blocks empty submission (5 errors)
+PASS egypt-visa/ voa-price: valid submission opens review 
+PASS egypt-visa/ voa-price: greeting and section headings
+PASS egypt-visa/ voa-price: names the source page
+PASS egypt-visa/ voa-price: WhatsApp link encodes the message exactly
+PASS egypt-visa/ voa-price: "Edit details" returns to the form
+PASS egypt-visa/ voa-apply: sheet opens with a title
+PASS egypt-visa/ voa-apply: blocks empty submission (14 errors)
+PASS egypt-visa/ voa-apply: valid submission opens review 
+PASS egypt-visa/ voa-apply: greeting and section headings
+PASS egypt-visa/ voa-apply: names the source page
+PASS egypt-visa/ voa-apply: WhatsApp link encodes the message exactly
+PASS egypt-visa/ voa-apply: "Edit details" returns to the form
+PASS egypt-visa/ sticker-price: sheet opens with a title
+PASS egypt-visa/ sticker-price: blocks empty submission (6 errors)
+PASS egypt-visa/ sticker-price: valid submission opens review 
+PASS egypt-visa/ sticker-price: greeting and section headings
+PASS egypt-visa/ sticker-price: names the source page
+PASS egypt-visa/ sticker-price: WhatsApp link encodes the message exactly
+PASS egypt-visa/ sticker-price: "Edit details" returns to the form
+PASS egypt-visa/ sticker-apply: sheet opens with a title
+PASS egypt-visa/ sticker-apply: blocks empty submission (15 errors)
+PASS egypt-visa/ sticker-apply: valid submission opens review 
+PASS egypt-visa/ sticker-apply: greeting and section headings
+PASS egypt-visa/ sticker-apply: names the source page
+PASS egypt-visa/ sticker-apply: WhatsApp link encodes the message exactly
+PASS egypt-visa/ sticker-apply: "Edit details" returns to the form
+PASS egypt-visa/ student-price: sheet opens with a title
+PASS egypt-visa/ student-price: blocks empty submission (4 errors)
+PASS egypt-visa/ student-price: valid submission opens review 
+PASS egypt-visa/ student-price: greeting and section headings
+PASS egypt-visa/ student-price: names the source page
+PASS egypt-visa/ student-price: WhatsApp link encodes the message exactly
+PASS egypt-visa/ student-price: "Edit details" returns to the form
+PASS egypt-visa/ student-apply: sheet opens with a title
+PASS egypt-visa/ student-apply: blocks empty submission (17 errors)
+PASS egypt-visa/ student-apply: valid submission opens review 
+PASS egypt-visa/ student-apply: greeting and section headings
+PASS egypt-visa/ student-apply: names the source page
+PASS egypt-visa/ student-apply: WhatsApp link encodes the message exactly
+PASS egypt-visa/ student-apply: "Edit details" returns to the form
+PASS egypt-visa/ admission: sheet opens with a title
+PASS egypt-visa/ admission: blocks empty submission (9 errors)
+PASS egypt-visa/ admission: valid submission opens review 
+PASS egypt-visa/ admission: greeting and section headings
+PASS egypt-visa/ admission: names the source page
+PASS egypt-visa/ admission: WhatsApp link encodes the message exactly
+PASS egypt-visa/ admission: "Edit details" returns to the form
+PASS study-in-egypt/ admission: sheet opens with a title
+PASS study-in-egypt/ admission: blocks empty submission (9 errors)
+PASS study-in-egypt/ admission: valid submission opens review 
+PASS study-in-egypt/ admission: greeting and section headings
+PASS study-in-egypt/ admission: names the source page
+PASS study-in-egypt/ admission: WhatsApp link encodes the message exactly
+PASS study-in-egypt/ admission: "Edit details" returns to the form
+PASS study-in-egypt/ student-package: sheet opens with a title
+PASS study-in-egypt/ student-package: blocks empty submission (6 errors)
+PASS study-in-egypt/ student-package: valid submission opens review 
+PASS study-in-egypt/ student-package: greeting and section headings
+PASS study-in-egypt/ student-package: names the source page
+PASS study-in-egypt/ student-package: WhatsApp link encodes the message exactly
+PASS study-in-egypt/ student-package: "Edit details" returns to the form
+PASS egypt-tour-packages/ excursion: sheet opens with a title
+PASS egypt-tour-packages/ excursion: blocks empty submission (4 errors)
+PASS egypt-tour-packages/ excursion: valid submission opens review 
+PASS egypt-tour-packages/ excursion: greeting and section headings
+PASS egypt-tour-packages/ excursion: names the source page
+PASS egypt-tour-packages/ excursion: WhatsApp link encodes the message exactly
+PASS egypt-tour-packages/ excursion: "Edit details" returns to the form
+PASS about/ general: sheet opens with a title
+PASS about/ general: blocks empty submission (4 errors)
+PASS about/ general: valid submission opens review 
+PASS about/ general: greeting and section headings
+PASS about/ general: names the source page
+PASS about/ general: WhatsApp link encodes the message exactly
+PASS about/ general: "Edit details" returns to the form
+PASS VOA: airline hidden when we book the flight
+PASS VOA: airline and flight number shown when booked
+PASS VOA: invalid Passport number rejected
+PASS VOA: invalid Flight number rejected
+PASS VOA: invalid Date of birth rejected
+PASS VOA: invalid Passport expiry date rejected
+PASS student apply: admission processing question for applicants
+PASS student apply: letter reference hidden when not admitted
+PASS visa page: Visa Approval / OK to Board statement shown
+PASS visa type panels switch
+PASS ?visa=student opens the Student Visa tab
+PASS visa page header "Apply" opens VOA application
+PASS university explorer lists 13
+PASS type filter (private = 3)
+PASS search filter
+PASS empty state
+PASS university Enquire opens admission enquiry with the university filled in
+PASS student package: admission fee text exact
+PASS student package: fee note shown when not admitted
+PASS study page "Student visa details" opens the Student Visa tab
+PASS 3 packages, no unconfirmed prices
+PASS Choose VIP selects the package
+PASS length of stay calculated automatically
+PASS no duration for return before departure
+PASS children ages shown and total = 4
+PASS tour: return before departure rejected
+PASS tour message complete, names the page
+PASS header "Get a package quote" scrolls to the form
+PASS flights page: 8 popular routes
+PASS popular route fills the flight search on the same page
+PASS flights page message names the page
+PASS reservation vs ticket table present
+PASS hotels/: inline form blocks empty submission
+PASS hotels/: inline form message correct
+PASS hotels/: "Edit details" returns to the page form
+PASS travel-consultation/: inline form blocks empty submission
+PASS travel-consultation/: inline form message correct
+PASS travel-consultation/: "Edit details" returns to the page form
+PASS contact/: inline form blocks empty submission
+PASS contact/: inline form message correct
+PASS contact/: "Edit details" returns to the page form
+PASS transfer: only departure fields for drop-off
+PASS hotels page: hotel search message
+PASS consult: study fields hidden by default
+PASS consult: study fields for Studying in Egypt
+PASS contact: email links (4)
+PASS contact: WhatsApp buttons for both lines
+PASS chat widget opens on a subpage
+PASS chat topics link to Nigeria line
+PASS chat line switch to Egypt
+PASS Esc closes chat, focus returns
+PASS nothing stored (localStorage/session/cookies)
+PASS skip link is first tab stop
+PASS no console/page errors 
+PASS no 4xx/5xx requests 
+PASS home (phone): no horizontal overflow
+PASS home (phone): touch targets >= 44px 
+PASS home (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS egypt-visa/ (phone): no horizontal overflow
+PASS egypt-visa/ (phone): touch targets >= 44px 
+PASS egypt-visa/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS egypt-tour-packages/ (phone): no horizontal overflow
+PASS egypt-tour-packages/ (phone): touch targets >= 44px 
+PASS egypt-tour-packages/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS study-in-egypt/ (phone): no horizontal overflow
+PASS study-in-egypt/ (phone): touch targets >= 44px 
+PASS study-in-egypt/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS flights/ (phone): no horizontal overflow
+PASS flights/ (phone): touch targets >= 44px 
+PASS flights/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS hotels/ (phone): no horizontal overflow
+PASS hotels/ (phone): touch targets >= 44px 
+PASS hotels/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS travel-consultation/ (phone): no horizontal overflow
+PASS travel-consultation/ (phone): touch targets >= 44px 
+PASS travel-consultation/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS about/ (phone): no horizontal overflow
+PASS about/ (phone): touch targets >= 44px 
+PASS about/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS contact/ (phone): no horizontal overflow
+PASS contact/ (phone): touch targets >= 44px 
+PASS contact/ (phone): bottom bar (Call / WhatsApp / Enquire) shown
+PASS phone: hamburger replaces desktop nav
+PASS phone: drawer opens
+PASS phone: drawer lists all 9 pages
+PASS phone: Esc closes drawer
+PASS phone: drawer link opens Student Travel
+PASS phone: inputs >= 16px (no iOS zoom)
+PASS phone: WhatsApp button opens chat
+PASS phone: Enquire opens a full-screen form sheet (390,664,390,664)
+PASS phone: Enquire on Student Travel opens the student package form
+PASS phone: submit button visible
+PASS home (phone): Enquire moves to #p-flight (top 141)
+PASS egypt-visa/ (phone): Enquire opens "Visa on Arrival"
+PASS egypt-tour-packages/ (phone): Enquire moves to #tour-package (top 82)
+PASS flights/ (phone): Enquire moves to #p-flight (top 82)
+PASS hotels/ (phone): Enquire moves to #p-hotel (top 82)
+PASS travel-consultation/ (phone): Enquire moves to #consultation (top 82)
+PASS about/ (phone): Enquire opens "Send us a message"
+PASS contact/ (phone): Enquire moves to #message (top 82)
+PASS phone: old #student-package link lands on the package
+PASS phone: no page errors 
+
+460 passed, 0 failed
