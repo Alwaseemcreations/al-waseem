@@ -1,0 +1,5 @@
+<div class="faq">
+{%- for id in page.faq -%}{%- assign q = site.data.faq | where: "id", id | first %}
+  <details{% if forloop.first %} open{% endif %}><summary>{{ q.q | escape }}</summary><div class="a">{% for p in q.a %}<p>{{ p | escape }}</p>{% endfor %}</div></details>
+{%- endfor %}
+</div>

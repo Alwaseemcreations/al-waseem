@@ -1,0 +1,59 @@
+<div class="topbar">
+  <div class="wrap">
+    <div class="grp">
+      <a href="tel:+2348149945127" data-track="call_click" data-label="ng_topbar"><svg class="i"><use href="#i-phone"/></svg> <span class="t-hide">Nigeria</span> +234 814 994 5127</a>
+      <a href="tel:+201279994345" data-track="call_click" data-label="eg_topbar"><svg class="i"><use href="#i-phone"/></svg> <span class="t-hide">Egypt</span> +20 127 999 4345</a>
+    </div>
+    <a class="t-hide" href="mailto:alwaseemglobalsolutions@gmail.com" data-track="email_click" data-label="topbar"><svg class="i"><use href="#i-mail"/></svg> alwaseemglobalsolutions@gmail.com</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="{{ home }}" aria-label="AL WASEEM Global Solutions — home"><img src="{{ r }}assets/logo.svg" alt="AL WASEEM Global Solutions" width="122" height="48"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ r }}egypt-visa/"{% if page.key == "visa" %} aria-current="page"{% endif %}>Egypt Visa</a>
+      <a href="{{ r }}egypt-tour-packages/"{% if page.key == "packages" %} aria-current="page"{% endif %}>Tour Packages</a>
+      <a href="{{ r }}study-in-egypt/"{% if page.key == "study" %} aria-current="page"{% endif %}>Student Travel</a>
+      <div class="dd">
+        <button class="dd-btn{% if page.key == "flights" or page.key == "hotels" or page.key == "consult" %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="dd-services">Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="dd-menu" id="dd-services" hidden>
+          <a href="{{ r }}flights/"{% if page.key == "flights" %} aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg> Flight Reservations</a>
+          <a href="{{ r }}hotels/"{% if page.key == "hotels" %} aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-bed-double"/></svg> Hotels &amp; Airport Transfers</a>
+          <a href="{{ r }}travel-consultation/"{% if page.key == "consult" %} aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-headset"/></svg> Travel Consultation</a>
+        </div>
+      </div>
+      <a href="{{ r }}about/"{% if page.key == "about" %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ r }}contact/"{% if page.key == "contact" %} aria-current="page"{% endif %}>Contact</a>
+    </nav>
+    <div class="hcta">
+      <a class="btn btn--line btn--sm" href="tel:+2348149945127" data-track="call_click" data-label="ng_header"><svg class="i"><use href="#i-phone"/></svg> Call us</a>
+      <a class="btn btn--wa btn--sm" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="header"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__top">
+      <img src="{{ r }}assets/logo.svg" alt="" width="107" height="42">
+      <button class="menu-btn" type="button" data-close aria-label="Close menu" style="display:inline-flex"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <a class="nl" href="{{ home }}"{% if page.key == "home" %} aria-current="page"{% endif %}>Home</a>
+    <a class="nl" href="{{ r }}egypt-visa/"{% if page.key == "visa" %} aria-current="page"{% endif %}>Egypt Visa Services</a>
+    <a class="nl" href="{{ r }}egypt-tour-packages/"{% if page.key == "packages" %} aria-current="page"{% endif %}>Egypt Tourism Packages</a>
+    <a class="nl" href="{{ r }}study-in-egypt/"{% if page.key == "study" %} aria-current="page"{% endif %}>Student Travel to Egypt</a>
+    <a class="nl" href="{{ r }}flights/"{% if page.key == "flights" %} aria-current="page"{% endif %}>Flight Reservations</a>
+    <a class="nl" href="{{ r }}hotels/"{% if page.key == "hotels" %} aria-current="page"{% endif %}>Hotels &amp; Airport Transfers</a>
+    <a class="nl" href="{{ r }}travel-consultation/"{% if page.key == "consult" %} aria-current="page"{% endif %}>Travel Consultation</a>
+    <a class="nl" href="{{ r }}about/"{% if page.key == "about" %} aria-current="page"{% endif %}>About Us</a>
+    <a class="nl" href="{{ r }}contact/"{% if page.key == "contact" %} aria-current="page"{% endif %}>Contact Us</a>
+    <div class="btns">
+      <a class="btn btn--wa" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="menu"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp Us</a>
+      <a class="btn btn--primary" href="tel:+2348149945127" data-track="call_click" data-label="ng_menu"><svg class="i"><use href="#i-phone"/></svg> Call Nigeria</a>
+      <a class="btn btn--line" href="tel:+201279994345" data-track="call_click" data-label="eg_menu"><svg class="i"><use href="#i-phone"/></svg> Call Egypt</a>
+    </div>
+  </div>
+</div>

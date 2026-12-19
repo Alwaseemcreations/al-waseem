@@ -1,14 +1,14 @@
 # AL WASEEM GLOBAL SOLUTIONS — Website Delivery Guide
 
 Stages 2–7: strategy, content, design, development, testing and handover.
-Status: **built and tested on the development branch. Not yet published.** The live site is unchanged.
+Status: **multi-page version built and tested on the development branch. Not yet published.** The live site is unchanged.
 
 Contents
 1. What was built
 2. File structure
 3. SEO preservation and improvement report
 4. Testing results (functional, Lighthouse, devices)
-5. How the HTML, CSS and JavaScript work
+5. How the code works
 6. Deploying to GitHub Pages safely (and rolling back)
 7. Google Search Console setup
 8. Google Analytics 4 setup (optional, free)
@@ -20,31 +20,28 @@ Contents
 
 ## 1. What was built
 
-A single-page website at the **same address** (`https://alwaseemcreations.github.io/al-waseem/`).
+A **nine-page website** at the same address (`https://alwaseemcreations.github.io/al-waseem/`), plus a custom "page not found" page. Every page shares one header, footer, typography, colour system, chat widget, mobile action bar and form engine.
 
-| Section | Anchor | Notes |
-|---|---|---|
-| Top bar: both phone numbers and email | — | Email is hidden on small phones (it still appears in the menu, contact section and footer) |
-| Header: SVG logo, navigation, Call and WhatsApp buttons | — | Collapses to a hamburger menu below 1080 px |
-| Hero with the **tabbed enquiry panel**: Flights · Egypt Visa · Study in Egypt · Hotels · Tours | `#hero`, panel `#guide` | Booking-style search panel; each tab is a short form that ends in WhatsApp |
-| Fact strip | — | WhatsApp lines in both countries, all visa types, reservations and tickets, university applications |
-| Services: five photo cards | `#services` | Each card jumps to its section |
-| **Egypt Visa Services**: three categories (Visa on Arrival with OK to Board, Sticker Visa, Student Visa), each with requirements and a 4-step process | `#visa` | Buttons: **Request Price** and **Apply Now** on each; Student Visa also has **Admission Processing Enquiry** |
-| **Flight Reservations & Tickets**: 8 popular-route cards, what we arrange, reservation vs ticket table | `#flights` | A route card fills in the flight search (e.g. Lagos (LOS) → Cairo (CAI)) |
-| **Study in Egypt**: 4-step timeline and a **university explorer** (13 universities, search, Public / Al-Azhar / Private filter, official website links) | `#study` | "Enquire" on a university opens the study tab with that university filled in |
-| **Egypt Student Travel Package** | `#student-package` (inside Study) | Inclusions list, separate admission-processing-fees panel, Request package price and Admission Processing Enquiry |
-| **Egypt Tour Packages**: Standard, Premium, VIP | `#packages` | Cards come from the `PACKAGES` list; "Price on request" until a price is entered. Inline quote form with automatic length-of-stay and total-travellers calculation |
-| **Hotels, Transfers & More**: flight quotes, hotels, airport pickup & transfers, travel consultation, sightseeing & excursions | `#tourism` (also `#hotels`, `#tours`) | Each has its own enquiry button and form |
-| How It Works | `#how` | 4 steps |
-| Why AL WASEEM | `#why` | 4 points, all verifiable. No statistics or reviews. |
-| About | `#about` | |
-| FAQ (7 questions, including the corrected OK to Board answer and a visa-price question) | `#faq` | Mirrored in FAQPage structured data |
-| Contact: Nigeria, Egypt and email | `#contact` | Both numbers have WhatsApp and Call buttons |
-| Footer: privacy notice and service terms | `#privacy`, `#terms` | Collapsible |
-| WhatsApp chat widget | — | Floating button opens a small chat card with 7 topics and a Nigeria / Egypt line switch |
-| Mobile action bar | — | On phones: Call · WhatsApp · Enquire, fixed at the bottom of the screen |
+| Page | Address | Purpose | Main actions |
+|---|---|---|---|
+| **Home** | `/al-waseem/` | Introduces AL WASEEM, the **tabbed enquiry panel** (Flights · Egypt Visa · Study in Egypt · Hotels · Tours), service cards to each page, featured Standard / Premium / VIP packages, How it works, Why AL WASEEM, short About, FAQ, contact | Every tab ends in WhatsApp; "Choose Premium" opens the packages page with Premium chosen |
+| **Egypt Visa Services** | `/al-waseem/egypt-visa/` | Visa on Arrival (with the Visa Approval / OK to Board statement), Sticker Visa, Student Visa: requirements and a 4-step process for each; visa FAQ | **Request Price** and **Apply Now** for each category; Student Visa also has **Admission Processing Enquiry**. `?visa=student` opens the Student tab |
+| **Egypt Tourism Packages** | `/al-waseem/egypt-tour-packages/` | Standard, Premium and VIP cards ("Price on request"), quote form with **automatic length of stay and total travellers**, sightseeing & excursions | Choose a package, quote form on the page, **Plan an excursion** form |
+| **Student Travel to Egypt** | `/al-waseem/study-in-egypt/` | Application-to-arrival timeline, **university explorer** (13 universities), **Egypt Student Travel Package** with the separate admission-fees panel, student FAQ | **Admission Processing Enquiry**, Request package price, "Enquire" on a university opens the admission form with it filled in |
+| **Flight Reservations** | `/al-waseem/flights/` | Flight search form (airport suggestions, one way / return, travellers and cabin), 8 popular routes, what we arrange, reservation vs ticket table, FAQ | A route card fills in the search on the same page |
+| **Hotels & Airport Transfers** | `/al-waseem/hotels/` | Hotel search form, destinations, **airport pickup & transfers** form | Both forms on the page |
+| **Travel Consultation** | `/al-waseem/travel-consultation/` | What we can help with, question form | Form on the page |
+| **About Us** | `/al-waseem/about/` | Who we are, purpose, commitment to customers, links to every service, How it works, Why AL WASEEM | General enquiry form |
+| **Contact Us** | `/al-waseem/contact/` | Nigeria and Egypt numbers (WhatsApp and Call), email, message form | Form on the page |
 
-**Enquiry panel fields**
+**Shared on every page**
+- **Header:** logo, Egypt Visa · Tour Packages · Student Travel · **Services ▾** (Flight Reservations, Hotels & Airport Transfers, Travel Consultation) · About · Contact, plus Call and WhatsApp buttons. The current page is highlighted. The Services menu works with mouse, touch and keyboard (arrow keys, Esc).
+- **Phones and tablets (below 1180 px):** a menu button opens a drawer listing all 9 pages, with WhatsApp and both call buttons. A bottom bar shows **Call · WhatsApp · Enquire**; "Enquire" opens the form that fits the page you are on.
+- **Page header** with breadcrumb (Home / page) on every page except Home.
+- **Footer:** links to all six service pages, company links, contact, privacy notice and service terms.
+- **WhatsApp chat widget** with 7 topics and a Nigeria / Egypt line switch.
+
+**Enquiry panel fields (Home; the flight and hotel forms are reused on their own pages)**
 
 | Tab | Required | Optional / extras |
 |---|---|---|
@@ -54,51 +51,70 @@ A single-page website at the **same address** (`https://alwaseemcreations.github
 | Hotels | city, check-in, check-out, WhatsApp number | guests, rooms, budget |
 | Tours | experience, preferred date, WhatsApp number | travellers |
 
-**Service forms** (open in a pop-up sheet that fills the screen on phones; defined in `FORMS` in the script)
+**Service forms** (defined once in `FORMS` in `assets/js/config.js`; they open in a sheet that fills the screen on phones, or sit directly on the page)
 
-| Form | Opened from | Main contents | Conditional fields |
+| Form | Where | Main contents | Conditional fields |
 |---|---|---|---|
-| Visa on Arrival: Request Price | Visa → Visa on Arrival | name, nationality, WhatsApp, departure city, travel date, travellers | — |
-| Visa on Arrival: Apply Now | Visa → Visa on Arrival | personal details, passport number / issue / expiry, departure city, arrival airport, travel and return dates, airline, flight number, purpose, hotel, travellers | airline and flight number only if the ticket is already booked |
-| Sticker Visa: Request Price / Apply Now | Visa → Sticker Visa | as above, plus country of application, previous visit, documents already held, documents to arrange | — |
-| Student Visa: Request Price / Apply Now | Visa → Student Visa | personal, passport, preferred university, course, level, admission status, academic session, travel | letter reference if admitted; "need admission processing?" if not yet admitted |
-| Admission Processing Enquiry | Student Visa, Student Travel Package | qualification, first and second-choice university, course, level, session, other help needed | — |
-| Student Travel Package: price | Student Travel Package | admission status, university, departure city, travel date, items to include | admission-fee note if not yet admitted |
-| Airport Pickup & Transfers | Hotels, Transfers & More | airport, service, dates, times, flight number, hotel, passengers, luggage | arrival or departure fields depending on the service |
-| Travel Consultation | Hotels, Transfers & More | topic, travel date, contact preference, question | university and course for "Studying in Egypt" |
-| Tour package quote (on the page) | Tour Packages | name, nationality, WhatsApp, departure country and city, dates, **length of stay (automatic)**, adults, children, **total (automatic)**, package, accommodation, room, requests | children's ages if children > 0 |
+| Visa on Arrival: Request Price | Egypt Visa | name, nationality, WhatsApp, departure city, travel date, travellers | — |
+| Visa on Arrival: Apply Now | Egypt Visa | personal details, passport number / issue / expiry, departure city, arrival airport, travel and return dates, airline, flight number, purpose, hotel, travellers | airline and flight number only if the ticket is already booked |
+| Sticker Visa: Request Price / Apply Now | Egypt Visa | as above, plus country of application, previous visit, documents already held, documents to arrange | — |
+| Student Visa: Request Price / Apply Now | Egypt Visa | personal, passport, preferred university, course, level, admission status, academic session, travel | letter reference if admitted; "need admission processing?" if not yet admitted |
+| Admission Processing Enquiry | Egypt Visa, Student Travel (and any university "Enquire") | qualification, first and second-choice university, course, level, session, other help needed | — |
+| Student Travel Package: price | Student Travel | admission status, university, departure city, travel date, items to include | admission-fee note if not yet admitted |
+| Tour package quote | Tour Packages (on the page) | name, nationality, WhatsApp, departure country and city, dates, **length of stay (automatic)**, adults, children, **total (automatic)**, package, accommodation, room, requests | children's ages if children > 0 |
+| Sightseeing & excursions | Tour Packages | experience, date, number of days, travellers, hotel | — |
+| Airport Pickup & Transfers | Hotels (on the page) | airport, service, dates, times, flight number, hotel, passengers, luggage | arrival or departure fields depending on the service |
+| Travel Consultation | Travel Consultation (on the page) | topic, travel date, contact preference, question | university and course for "Studying in Egypt" |
+| General message | Contact (on the page), About | name, WhatsApp, email, service, travel date, message | — |
 
-**Passport details:** at your request the Apply Now forms now collect passport number, issue and expiry dates as text. They travel only inside the WhatsApp message the customer chooses to send; the site still stores nothing and takes no file uploads, and the privacy notice says so.
+**Passport details:** the Apply Now forms collect passport number, issue and expiry dates as text, as you asked. They travel only inside the WhatsApp message the customer chooses to send; the site stores nothing and takes no file uploads, and the privacy notice says so.
 
-Every form blocks incomplete or invalid submissions (required fields, phone numbers, email, passport number format, flight number format, past/future dates, return after departure, passport valid beyond travel) and produces a WhatsApp message with a greeting, the request and labelled sections (*PERSONAL DETAILS*, *PASSPORT DETAILS*, …). No form takes payment.
+Every form blocks incomplete or invalid submissions (required fields, phone numbers, email, passport number format, flight number format, past/future dates, return after departure, passport valid beyond travel) and produces a WhatsApp message with a greeting, the request and labelled sections (*PERSONAL DETAILS*, *PASSPORT DETAILS*, …). **Each message ends with the page it came from**, e.g. "(Sent from the AL WASEEM website, Egypt Visa page)". No form takes payment, and there is no login.
 
-**Enquiry flow:** customer fills in a tab of the enquiry panel → validation → a **"Review your enquiry"** dialog shows the exact message → the customer chooses the Nigeria or Egypt line → WhatsApp opens with the message pre-filled through the official `https://wa.me/<number>?text=` format. **Nothing is stored, sent or logged by the website.** There is no backend, database, login or cookie, and analytics stay off until you enable them.
+**Enquiry flow:** the customer fills in a form → validation → a **"Review your enquiry"** dialog shows the exact message → the customer chooses the Nigeria or Egypt line → WhatsApp opens with the message pre-filled through the official `https://wa.me/<number>?text=` format. **Nothing is stored, sent or logged by the website.** There is no backend, database, login or cookie, and analytics stay off until you enable them.
 
 ---
 
 ## 2. File structure
 
+GitHub Pages builds the site with **Jekyll** automatically (free, built in, nothing to install). Shared parts are written once and included in every page.
+
 ```
 al-waseem/
-├── index.html               ← the whole website (HTML + embedded CSS + embedded JS)
-├── favicon.svg              ← new: "A" monogram on forest green (same filename as before)
-├── favicon-32x32.png        ← regenerated
-├── apple-touch-icon.png     ← regenerated
-├── sitemap.xml              ← fixed (valid XML, one URL)
-├── robots.txt               ← fixed sitemap line (see SEO note)
-├── _config.yml              ← new: stops GitHub Pages publishing project-docs/
+├── _config.yml               ← site address settings; keeps project-docs/ off the public site
+├── _layouts/default.html     ← the page shell: <head>, SEO tags, header, footer, scripts (one copy for all pages)
+├── _includes/
+│   ├── header.html           ← top bar, navigation, Services menu, mobile drawer
+│   ├── footer.html           ← footer, privacy notice, service terms
+│   ├── overlays.html         ← chat widget, mobile action bar, form sheet, review dialog, consent banner, suggestion lists
+│   ├── page-header.html      ← the green page header with breadcrumb
+│   ├── schema.html           ← structured data (JSON-LD) built from each page's settings
+│   ├── faq.html              ← renders the FAQ questions a page asks for
+│   ├── form-flight.html      ← flight search (Home tab and Flights page)
+│   ├── form-hotel.html       ← hotel search (Home tab and Hotels page)
+│   ├── how.html, why.html, contact-cards.html
+│   ├── sprite.html           ← all icons
+│   └── r.html                ← works out relative links for each page
+├── _data/faq.yml             ← every FAQ question and answer, written once
+├── index.html                ← Home
+├── egypt-visa/index.html     egypt-tour-packages/index.html   study-in-egypt/index.html
+├── flights/index.html        hotels/index.html                travel-consultation/index.html
+├── about/index.html          contact/index.html               404.html
+├── sitemap.xml               ← generated automatically from the pages
+├── robots.txt, favicon.svg, favicon-32x32.png, apple-touch-icon.png
 ├── assets/
-│   ├── logo.svg             ← your logo, vectorised, forest green (13 KB)
-│   ├── logo-white.svg       ← white version for dark backgrounds
-│   ├── logo.png             ← raster logo used in structured data
-│   ├── mark.svg             ← "A" monogram only
-│   ├── og-image.jpg         ← 1200×630 social-share image
-│   ├── fonts/               ← Outfit (headings) + Plus Jakarta Sans (text), self-hosted, 59 KB total
-│   └── img/                 ← 7 photos × 2–3 sizes, WebP
-└── project-docs/            ← reports, tests, Lighthouse results (NOT published)
+│   ├── css/site.css          ← all styles (one file for every page)
+│   ├── js/config.js          ← DATA YOU EDIT: numbers, airports, routes, universities, chat topics, packages, forms
+│   ├── js/site.js            ← behaviour (menus, tabs, validation, WhatsApp)
+│   ├── logo.svg, logo-white.svg, logo.png, mark.svg, og-image.jpg
+│   ├── fonts/                ← Outfit + Plus Jakarta Sans, self-hosted
+│   └── img/                  ← 7 photos × 2–3 sizes, WebP
+└── project-docs/             ← reports, tests, Lighthouse results (NOT published)
 ```
 
-Total page weight measured by Lighthouse on a phone: **463 KB** (before GitHub's compression), most of it photos. The old site loaded about 2.5 MB of images plus Font Awesome.
+Each page file starts with a short settings block (title, description, breadcrumb name, header photo, which FAQ questions to show, what the mobile "Enquire" button does), followed by that page's own content.
+
+Page weight measured by Lighthouse on a phone: about **495 KB** for Home and less for the other pages. CSS, scripts, fonts and the logo download once and are reused from the browser cache on every other page.
 
 ---
 
@@ -107,148 +123,138 @@ Total page weight measured by Lighthouse on a phone: **463 KB** (before GitHub's
 ### 3.1 Preserved
 | Item | Status |
 |---|---|
-| URL `https://alwaseemcreations.github.io/al-waseem/` | **Unchanged** |
-| Canonical URL | Unchanged |
-| Old section anchors `#hero #services #study #tourism #packages #how #why #about #contact` | **All still exist.** `#packages` now lands on Hotels & Tours. Tested by deep-linking. |
-| Keywords: Study in Egypt, Al-Azhar, Cairo University, Ain Shams, American University in Cairo, Nile cruise, Luxor, Aswan, Hurghada, Pyramids | Kept in accurate copy |
-| Favicon file names | Same names, new artwork |
-| Google verification meta tag | Kept: **both** the original and the later version (see 3.3) |
+| URL `https://alwaseemcreations.github.io/al-waseem/` | **Unchanged** (it is the Home page) |
+| Old section links (`/#visa`, `/#flights`, `/#study`, `/#student-package`, `/#tourism`, `/#packages`, `/#tours`, `/#hotels`, `/#about`, `/#contact`) | **Forwarded** to the matching new page by a small script on Home (tested one by one). `#services`, `#how`, `#why`, `#faq` and `#guide` still exist on Home |
+| Canonical URL | Each page has its own canonical address; Home's is unchanged |
+| Keywords: Study in Egypt, Al-Azhar, Cairo University, Ain Shams, American University in Cairo, Nile cruise, Luxor, Aswan, Hurghada, Pyramids | Kept in accurate copy, now spread over dedicated pages |
+| Favicon file names | Same names |
+| Google verification meta tags | Kept on Home only, **both** versions (see 3.3) |
 
 ### 3.2 Fixed or improved
 | Before | After |
 |---|---|
-| Title "Al Waseem Global Solutions \| Study, Travel & Explore" (no service keywords) | **"Egypt Visa, Flights & Study in Egypt \| AL WASEEM Global Solutions"** (65 characters) |
-| 199-character description that advertised translation and business registration | 153-character description covering the three main services |
-| H1 "Study, Travel & Explore with Confidence" | H1 "Egypt Visa Assistance, Flight Reservations & Study in Egypt" |
-| Visa and flights hidden inside a tab | Full, visible sections with their own H2 and H3 headings |
-| Invalid sitemap (missing `<?`) with `#fragment` URLs | Valid sitemap, one canonical URL |
+| One page competing for every search | **Nine pages, each with its own title, description, H1, canonical URL, Open Graph tags and breadcrumb** |
+| Title "Al Waseem Global Solutions \| Study, Travel & Explore" | e.g. "Egypt Visa on Arrival, Sticker & Student Visa \| AL WASEEM", "Study in Egypt: Student Travel & Admission \| AL WASEEM" (all under 70 characters, all unique) |
+| Invalid sitemap (missing `<?`) with `#fragment` URLs | Valid sitemap listing all 9 pages, generated automatically |
 | `robots.txt` sitemap line `https://https://…` | Corrected |
-| Organization schema with services not offered, a photo as logo and empty addresses | `TravelAgency` + `WebSite` + `FAQPage`, using only verified facts (name, slogan, email, both phones, areas served, five real services) |
-| Images hot-linked from postimg.cc, about 2.5 MB, one possibly copied from a tour company | Licensed, self-hosted WebP images with `srcset`, width/height set and lazy loading |
-| No Open Graph image design | Branded 1200×630 share image |
+| Organization schema with services not offered | `TravelAgency` + `WebSite` + per-page `WebPage`, `BreadcrumbList`, `Service` and `FAQPage` (FAQ data always matches the visible questions because both come from `_data/faq.yml`) |
+| Images hot-linked from postimg.cc, about 2.5 MB | Licensed, self-hosted WebP images with `srcset`, width/height set and lazy loading |
 | Unverifiable claims ("hundreds of students", package inclusions) | Removed |
 
 ### 3.3 Important notes
-- **Verification code:** commit `5c021cf` added a 43-character code. Commit `c376293` changed it to a 42-character version with four different characters (the HTML you uploaded has the 42-character version). Google ignores a tag that doesn't match, so both are kept and nothing breaks. **Check the exact code in Search Console**, then delete the wrong line (see section 9).
-- **robots.txt:** crawlers only read `robots.txt` at the **root of the domain** (`alwaseemcreations.github.io/robots.txt`). A project site can't control that file, so submit the sitemap directly in Search Console (section 7). Crawling is allowed by default.
-- **No ranking guarantee.** The site has little existing search presence, so expect weeks before Google reflects the new content.
+- **Verification code:** commit `5c021cf` added a 43-character code. Commit `c376293` changed it to a 42-character version with four different characters. Google ignores a tag that doesn't match, so both are kept on Home and nothing breaks. **Check the exact code in Search Console**, then delete the wrong line (in `_layouts/default.html`).
+- **robots.txt:** crawlers only read `robots.txt` at the **root of the domain**. A project site can't control that file, so submit the sitemap directly in Search Console (section 7).
+- **Old links with `#`:** search engines ignore the part after `#`, so forwarding them is for people with old bookmarks or shared links; they are all handled.
+- **No ranking guarantee.** Separate pages give Google more to match, but expect weeks before results change.
 
 ---
 
 ## 4. Testing results
 
-### 4.1 Automated functional tests: **185 / 185 passed**
-Script: `project-docs/test-results/site-tests.js` (Playwright).
+### 4.1 Automated functional tests: **460 / 460 passed**
+Script: `project-docs/test-results/site-tests.js` (Playwright, Chromium). Output: `site-tests-output.txt`.
 
-- **SEO:** title length, description length, canonical, one H1, JSON-LD parses, schema types, FAQ schema equals the visible FAQ
-- **Anchors:** all 17 anchors exist (including every legacy anchor), every internal link resolves, no duplicate IDs
-- **Images:** all have alt text and width/height, and all 10 load
-- **Links:** every `wa.me` link uses a valid number and correct encoding, `tel:` and `mailto:` links are valid, `target=_blank` links use `rel=noopener`
-- **Enquiry panel:** tabs switch with mouse and arrow keys, with correct `aria-selected` and roving focus
-- **Forms:**
-  - an empty visa form shows 4 errors and moves focus to the first field
-  - invalid phone numbers, past dates, a return date before departure and a check-out before check-in are rejected
-  - the review dialog appears and contains every filled field; empty optional fields are left out
-  - the WhatsApp text survives encoding and decoding exactly, including `&` and `+`
-  - "Edit details" closes without opening WhatsApp; "Open WhatsApp" is a normal link so pop-up blockers cannot stop it
-  - the Egypt line selector works
-  - all five tabs (flights, visa, study, hotels, tours) produce a correct message
-- **Flight search:** airport suggestions appear, can be picked by keyboard or mouse, free text is still allowed, swap works, the travellers counter enforces at least 1 adult and no more infants than adults
-- **Prefill:** a popular route, a visa type button and a university "Enquire" button each open the right tab with the right values
-- **University explorer:** lists 13, filters by type and by search, shows an empty state
-- **Service forms:** each of the 10 forms opens, blocks an empty submission, accepts a complete one, produces a message with greeting and section headings, encodes it exactly into the WhatsApp link, and "Edit details" returns to the filled-in form
-- **Conditional fields:** student fields in the hero visa form, airline/flight number, admission questions, transfer arrival/departure fields, consultation study fields, admission-fee note, children's ages
-- **Specific checks:** invalid passport number, invalid flight number, future date of birth and passport expiring before travel are rejected
-- **Tour packages:** 3 packages with "Price on request", "Choose VIP" selects the package, 7-night stay calculated as "7 nights · 8 days", total travellers, return-before-departure rejected, full message content
-- **FAQ:** the removed question appears nowhere; the new OK to Board answer is shown
-- **Chat widget:** opens, has 6 topics on the Nigeria line, switches to the Egypt line, closes on Esc and returns focus
-- **Privacy:** no localStorage, sessionStorage or cookies are created
-- **Errors:** no console errors, no failed requests, no 4xx/5xx responses
-- **Keyboard:** the skip link is the first Tab stop; the mobile menu opens, sets `aria-expanded`, closes on Esc and on link tap, and traps focus
-- **Mobile:** touch targets are at least 44 px, inputs use a 16 px font (no iOS zoom), the bottom action bar replaces the floating button and its WhatsApp and Enquire buttons work, and the legacy `#packages` deep link works
+- **Every page (all 9):** title and description length, unique titles and descriptions, correct canonical and `og:url`, one H1, indexable, verification tags only on Home, JSON-LD parses with the right types (WebPage, BreadcrumbList, Service, FAQPage where shown), FAQ data equals the visible FAQ, images have alt/width/height and all load, no duplicate IDs, breadcrumb, current page marked in the menu and the drawer, links to all 9 pages present, WhatsApp/tel links valid, `rel=noopener`, no horizontal scrolling, no Hajj/Umrah text, removed FAQ absent
+- **Links:** all 26 internal links and their `#` anchors resolve; the sitemap lists exactly the 9 pages; the 404 page is `noindex` and its button returns home
+- **Navigation:** Services menu (click, keyboard, Esc, focus return), nav links, logo, breadcrumb, the five Home service cards each open the right page
+- **Old links:** all 10 old `#` links forward to the right page; `#services #how #why #faq #guide` stay on Home
+- **Home enquiry panel:** tabs with arrow keys and roving focus, validation (4 errors, focus moves, bad phone), review dialog contents, exact WhatsApp encoding, "Edit details", Nigeria/Egypt line, student visa fields, airport suggestions (keyboard and mouse), swap, travellers rules, return/past-date checks, check-out after check-in, all five tabs produce a correct message
+- **Every service form on its page** (visa ×7, admission, student package, excursion, general): opens, blocks an empty submission, accepts a complete one, has greeting and section headings, **names the page it was sent from**, encodes exactly into the WhatsApp link, and "Edit details" returns to the filled-in form
+- **Inline forms** on Hotels (transfer and hotel search), Travel Consultation and Contact: validation, message content, source page
+- **Conditional fields and specific checks:** airline/flight number, admission questions, transfer arrival/departure fields, consultation study fields, admission-fee note, children's ages; invalid passport number, flight number, future date of birth and passport expiring before travel rejected
+- **Cross-page actions:** Home "Choose Premium" → packages page with Premium selected; "Student visa details" → visa page on the Student tab; university "Enquire" → admission form with the university filled in; popular routes fill the flight search
+- **Tour packages:** 3 packages with "Price on request", automatic "7 nights · 8 days", total travellers, full message
+- **Chat, privacy, errors, keyboard:** chat topics and line switch; nothing stored (no localStorage, sessionStorage or cookies); no console errors or failed requests; skip link is the first Tab stop
+- **Phone (iPhone 13 profile), every page:** no horizontal overflow, touch targets at least 44 px, bottom action bar; drawer lists all 9 pages and closes on Esc; 16 px inputs; full-screen form sheet; the "Enquire" button opens the right form on each page; old `#student-package` link lands on the package
 
-### 4.2 Lighthouse (Lighthouse 13, local server)
-| | Performance | Accessibility | Best Practices | SEO | LCP | CLS | Page weight |
-|---|---|---|---|---|---|---|---|
-| **Mobile** (slow 4G, mid-range phone) | **95** | **100** | **100** | **100** | 2.7 s | 0 | about 470 KB |
-| **Desktop** | **100** | **100** | **100** | **100** | 0.6 s | 0 | 500 KB |
+### 4.2 Lighthouse (Lighthouse 13, local server, mobile = slow 4G mid-range phone)
+| Page | Performance | Accessibility | Best Practices | SEO | LCP |
+|---|---|---|---|---|---|
+| Home (mobile) | **97** | **100** | **100** | **100** | 2.5 s |
+| Home (desktop) | **100** | **100** | **100** | **100** | 0.6 s |
+| Egypt Visa | **99** | **100** | **100** | **100** | 2.0 s |
+| Tour Packages | **100** | **100** | **100** | **100** | 1.9 s |
+| Student Travel | **100** | **100** | **100** | **100** | 1.8 s |
+| Flights | **100** | **100** | **100** | **100** | 1.3 s |
+| Hotels | **99** | **100** | **100** | **100** | 2.1 s |
+| Travel Consultation | **100** | **100** | **100** | **100** | 1.5 s |
+| About | **99** | **100** | **100** | **100** | 2.2 s |
+| Contact | **99** | **100** | **100** | **100** | 2.1 s |
 
-The full reports are `project-docs/test-results/lighthouse-*.html`. The only remaining suggestions are about caching and compression, and they come from the local test server. GitHub Pages applies gzip and caching automatically.
+Layout shift (CLS) is 0 on every page. The full reports for Home and Egypt Visa are `project-docs/test-results/lighthouse-*.html`.
 
 ### 4.3 Devices and browsers
-- **Tested** with the Chromium engine in Pixel 7 (Android), iPhone 13 (Safari user agent and viewport), 820 px tablet and 1440 px desktop profiles. There was no horizontal overflow and no layout errors.
-- **Not tested on real Safari or Firefox engines** (they aren't available in this environment). The code uses only widely supported features: CSS grid, `<dialog>` (Safari 15.4+, Firefox 98+, Chrome 37+), `<details>` and WebP (all current browsers). Very old browsers without `<dialog>` go straight to WhatsApp. **Please open the preview on your own iPhone and Android phone before approving.**
+- **Tested** with the Chromium engine in iPhone 13 and 1366 px desktop profiles (plus Pixel and tablet profiles in earlier rounds). There was no horizontal overflow and no layout errors.
+- **Not tested on real Safari or Firefox engines** (not available here), and WhatsApp itself could not be opened from this environment. The code uses only widely supported features: CSS grid, `<dialog>` (Safari 15.4+, Firefox 98+), `<details>` and WebP. **Please open the preview on your own iPhone and Android phone, send yourself one enquiry from each page type, and check WhatsApp opens with the message.**
 - **Colour contrast:** all text meets WCAG AA (4.5:1 or higher).
 
 ---
 
-## 5. How the HTML, CSS and JavaScript work
+## 5. How the code works
 
-`index.html` is organised in labelled blocks. Search for the `=====` comment headings.
+**Pages and shared parts.** `_layouts/default.html` is the shell every page uses: it writes the `<head>` (title, description, canonical, Open Graph, structured data from each page's settings), then the header, the page's own content, the footer and the shared overlays, then the two scripts. Change the header once in `_includes/header.html` and every page changes.
 
-**`<head>`:** title and meta, the verification tags, Open Graph and Twitter tags, icons, a preload for the body font and hero image, and the JSON-LD structured data.
+**Page settings** (the block between `---` lines at the top of each page file):
 
-**CSS (inside `<style>`):**
-1. *Design tokens:* all colours, fonts, radii and shadows live in `:root`. **Change the brand colours here only.**
-2. *Base:* typography, buttons, focus styles, skip link.
-3. *Header and navigation:* sticky header and mobile drawer.
-4. *Hero and enquiry panel:* tabs, form grid, airport suggestions, travellers popover.
-5. *Services:* photo cards.
-6. *Visa:* visa-type switcher and checklists.
-7. *Flights:* popular routes and the comparison table.
-8. *Study:* timeline and university explorer.
-9. *Hotels & Tours, How It Works, Why, FAQ, contact.*
-10. *Footer, chat widget, mobile action bar, dialog, consent banner.*
+| Setting | Meaning |
+|---|---|
+| `title`, `description` | search-result title and description |
+| `h1`, `lead`, `crumb` | page heading, intro line, breadcrumb name |
+| `img` | header photo (`visa`, `tours`, `study`, `flights`, `hotels`, `about`, `hero`) |
+| `faq` | which questions from `_data/faq.yml` to show, e.g. `[need-visa, oktb]` |
+| `service` | adds a `Service` entry to the structured data |
+| `page_name` | the name used in "(Sent from the AL WASEEM website, … page)" |
+| `cta` | what the phone "Enquire" button does: `data-form="voa-price"` (open a form), `data-open="flight"` (go to a search form), `data-scroll="message"` (move to a form on the page) |
+| `key` | which menu item is highlighted |
 
-Responsive breakpoints are at 1080, 960, 900, 860, 700, 600, 560 and 520 px. Reduced-motion preferences are respected.
+**CSS** (`assets/css/site.css`): design tokens (all colours, fonts, radii and shadows) are in `:root` at the top. **Change the brand colours there only.** Then base styles, header and navigation, hero and enquiry panel, sections, footer, overlays, and at the end the multi-page parts (Services menu, page header, breadcrumb).
 
-**Icons:** an inline SVG sprite at the top of `<body>`. Use one with `<svg class="i"><use href="#i-phone"/></svg>`. The available names are: arrow-left-right, plane, graduation-cap, bed-double, stamp, landmark, ticket, phone, mail, map-pin, check, arrow-right, menu, x, shield-check, clock, file-text, message-circle, help-circle, calendar, lock, compass, sun-medium, globe, users, info, layers, whatsapp.
+**Icons:** an inline SVG sprite (`_includes/sprite.html`). Use one with `<svg class="i"><use href="#i-phone"/></svg>`. Available names: arrow-left-right, car-front, headset, calendar-range, luggage, plane, graduation-cap, bed-double, stamp, landmark, ticket, phone, mail, map-pin, chevron-down, check, arrow-right, menu, x, shield-check, clock, file-text, message-circle, help-circle, calendar, lock, compass, sun-medium, globe, users, info, layers, whatsapp.
 
-**JavaScript (bottom of the file):**
-- **Data you can edit** (top of the script):
+**JavaScript**
+- **`assets/js/config.js` — data you can edit:**
   - `CONFIG`: WhatsApp numbers, the default line and the GA4 ID.
-  - `AIRPORTS`: `[code, city, country]` used for flight suggestions. Add a line to add an airport.
-  - `ROUTES`: the popular-route cards, as pairs of airport codes.
-  - `UNIS`: `[name, city, type, website]` for the university explorer. The type must be `Public`, `Al-Azhar` or `Private`.
-  - `TOPICS`: the chat widget's topic buttons and their opening messages.
-  - `PACKAGES`: the Standard / Premium / VIP cards: name, one-line description, inclusions and `price` (leave `""` for "Price on request").
-  - `FORMS`: every service form. Each has a title, intro, the first line of the WhatsApp message (`ask`), button text and groups of fields. Add, remove or reorder fields here; the label you give a field is also its label in the WhatsApp message. The comment above `FORMS` lists the field options (optional, conditional `show`, date rules, formats).
-- Drawer: open and close, Esc, focus trap, `aria-expanded`.
-- `tabs()`: accessible tabs (arrow keys, Home, End) for the enquiry panel and the visa types.
-- `openPanel()`: any element with `data-open="flight|visa|study|hotel|tour"` opens that tab and scrolls to it; `data-visa`, `data-uni`, `data-from` and `data-to` pre-fill fields.
-- Airport combobox: ARIA combobox with keyboard support; free text is allowed for cities not in the list.
-- `waUrl(line, text)`: builds `https://wa.me/<digits>?text=<encodeURIComponent(text)>`.
-- Validation: required fields, phone numbers (8–15 digits, `+`, spaces, dashes and brackets allowed), dates of today or later, return after departure, check-out after check-in.
-- Form submit: builds the message and shows the `<dialog>`. Its "Open WhatsApp" control is a normal link whose address updates with the chosen line, so pop-up blockers and in-app browsers cannot stop it.
-- `track()`: sends GA4 events only if analytics is enabled and accepted. The events are `whatsapp_click`, `call_click`, `email_click`, `panel_tab`, `chat_open`, `form_start`, `form_submit_whatsapp` and `service_view`.
+  - `AIRPORTS`: `[code, city, country]` for flight suggestions.
+  - `ROUTES`: popular-route cards, as pairs of airport codes.
+  - `UNIS`: `[name, city, type, website]`; type is `Public`, `Al-Azhar` or `Private`.
+  - `TOPICS`: chat widget topics and their opening messages.
+  - `PACKAGES`: Standard / Premium / VIP: name, description, inclusions and `price` (leave `""` for "Price on request"). Used on Home and the packages page.
+  - `FORMS`: every service form (title, intro, first line of the message `ask`, button text, groups of fields). The comment above `FORMS` lists the field options. The label you give a field is also its label in the WhatsApp message.
+- **`assets/js/site.js` — behaviour.** It works on every page and skips parts a page doesn't have:
+  - drawer and Services menu (keyboard, Esc, focus);
+  - `tabs()` for the enquiry panel and visa types;
+  - `data-open="flight|visa|study|hotel|tour"` opens that search form on this page, or goes to the page that has it (with route details carried over);
+  - `data-form="key"` opens a form from `FORMS` in the sheet; `<div data-mount="key">` puts a form directly on the page; `data-scroll="id"` moves to a form on the page;
+  - `data-pkg="VIP"` chooses a package (on other pages it opens the packages page with it chosen);
+  - airport combobox, validation, the review dialog and `waUrl(line, text)` = `https://wa.me/<digits>?text=<encoded text>`;
+  - `track()`: GA4 events only if analytics is enabled and accepted.
 
-**Forms are plain HTML.** To add a field, copy a `<div class="fld">…</div>` block. The `name` attribute becomes the label in the WhatsApp message.
+**FAQ:** edit questions and answers in `_data/faq.yml` only. The visible FAQ and the structured data both come from it, so they always match. Each answer is a list of paragraphs.
 
-**FAQ:** when you edit a question in the HTML, edit the same text in the `FAQPage` block of the JSON-LD in `<head>`. They must match.
+**Testing locally (optional):** GitHub builds the site for you, so nothing needs installing. To preview on a computer, install Ruby and run `bundle exec jekyll serve` with the `github-pages` gem, or just push to a branch and use the preview steps below.
 
 ---
 
 ## 6. Deploying to GitHub Pages safely
 
-The finished site is on branch **`claude/beautiful-euler-k4a4ib`**. GitHub Pages publishes from **`main`**.
-
-> ⚠️ **Push status:** pushing this branch to GitHub was refused because Claude doesn't have write access. To fix this, connect GitHub at https://claude.ai/connect-github and install the Claude GitHub App on `alwaseemcreations/al-waseem`. Once that's done, the branch can be pushed and you can review it on GitHub.
+The finished site is on branch **`claude/beautiful-euler-k4a4ib`** (pushed to GitHub). GitHub Pages publishes from **`main`**. Nothing has been published.
 
 **Option A: pull request (recommended, one-click rollback)**
-1. When the branch is on GitHub, open the repository → **Pull requests → New pull request**.
+1. On GitHub open the repository → **Pull requests → New pull request**.
 2. Base: `main`. Compare: `claude/beautiful-euler-k4a4ib`. Review the files and click **Merge**.
-3. Wait 1–3 minutes, then open https://alwaseemcreations.github.io/al-waseem/ and refresh (Ctrl+F5, or clear the cache on a phone).
-4. **Rollback:** on the merged pull request, click **Revert** and then merge the revert. The previous site returns within minutes.
+3. Open **Actions** to watch the "pages build and deployment" run finish (1–3 minutes), then open https://alwaseemcreations.github.io/al-waseem/ and refresh (Ctrl+F5, or clear the cache on a phone). Check two or three inner pages too, e.g. `/al-waseem/egypt-visa/`.
+4. **Rollback:** on the merged pull request, click **Revert** and merge the revert. The previous site returns within minutes.
 
 **Option B: manual upload in the browser**
-1. First save a backup of the current `index.html`, `sitemap.xml` and `robots.txt` (download them from GitHub).
-2. On GitHub, **Add file → Upload files**. Drag in `index.html`, `favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `sitemap.xml`, `robots.txt`, `_config.yml` and the whole **`assets`** folder (keep the folder structure).
-3. Commit to `main`.
-4. **Rollback:** open the repository's commit history, then "Revert", or re-upload your backup files.
+1. First save a backup of the current `index.html`, `sitemap.xml` and `robots.txt`.
+2. Unzip `project-docs/release/al-waseem-website-upload.zip` on your computer.
+3. On GitHub, **Add file → Upload files** and drag in **everything** from the unzipped folder, keeping the folders (`_layouts`, `_includes`, `_data`, `assets`, and the page folders such as `egypt-visa`). Folders whose names start with `_` are required: they are the shared parts.
+4. Commit to `main`, then follow step 3 above.
+5. **Rollback:** repository commit history → "Revert", or re-upload your backup.
 
-The `project-docs/` folder doesn't need to be uploaded. If it is, `_config.yml` keeps it off the public site.
+Do **not** add a file called `.nojekyll`: it would switch off the build and the pages would show raw `{% include %}` text.
 
-**After publishing, check:** WhatsApp from a phone, both call buttons, the email link, and the social preview at https://www.opengraph.xyz (paste the URL).
+**After publishing, check:** WhatsApp from a phone on several pages, both call buttons, the email link, an old link such as `…/al-waseem/#visa`, and the social preview at https://www.opengraph.xyz.
 
 ---
 
@@ -258,7 +264,7 @@ The `project-docs/` folder doesn't need to be uploaded. If it is, `_config.yml` 
 2. If a URL-prefix property `https://alwaseemcreations.github.io/al-waseem/` already exists, go to **Settings → Ownership verification** and confirm it shows *Verified*. If it doesn't, choose **HTML tag**, copy the `content="…"` value and send it to me, or replace the verification lines yourself (section 9).
 3. If no property exists, use **Add property → URL prefix →** `https://alwaseemcreations.github.io/al-waseem/` → **HTML tag** method → put the tag in `<head>` → publish → click **Verify**.
 4. **Sitemaps → enter `sitemap.xml` → Submit.**
-5. **URL inspection →** paste the home page URL → **Request indexing**.
+5. **URL inspection →** paste the Home page URL → **Request indexing**. Repeat for the Egypt Visa, Tour Packages and Student Travel pages.
 6. After 1–2 weeks, check **Performance** (searches and clicks) and **Pages** (indexing status).
 
 ---
@@ -267,7 +273,7 @@ The `project-docs/` folder doesn't need to be uploaded. If it is, `_config.yml` 
 
 1. Go to https://analytics.google.com → **Admin → Create → Property** (name: AL WASEEM Website, time zone: Africa/Lagos, currency: NGN).
 2. **Data streams → Web →** URL `alwaseemcreations.github.io/al-waseem`. Copy the **Measurement ID** (`G-XXXXXXXXXX`).
-3. In `index.html`, set `ga4Id: "G-XXXXXXXXXX"` in `CONFIG`.
+3. In `assets/js/config.js`, set `ga4Id: "G-XXXXXXXXXX"` in `CONFIG`.
 4. Visitors then see a consent banner. Analytics only loads after they click **Accept**, and the privacy notice updates automatically.
 5. In GA4, go to **Admin → Events** and mark `form_submit_whatsapp` and `whatsapp_click` as **Key events** (conversions).
 6. Useful reports: **Reports → Acquisition** (traffic sources), **Engagement → Events** (WhatsApp clicks, forms, `service_view` by section).
@@ -282,21 +288,23 @@ All edits can be done in the GitHub web editor: open the file → pencil icon �
 
 | Task | What to edit |
 |---|---|
-| Change a WhatsApp number | `CONFIG.whatsapp` in the script **and** the static `wa.me/...` links (search for `2348149945127` or `201279994345`) and the `tel:` links |
+| Change a WhatsApp number | `CONFIG.whatsapp` in `assets/js/config.js` **and** the `wa.me/...` and `tel:` links in `_includes/header.html`, `_includes/footer.html`, `_includes/overlays.html` and `_includes/contact-cards.html` (search for `2348149945127` or `201279994345`) |
 | Make the Egypt line the default | `CONFIG.defaultLine`: set it to `"eg"` |
-| Add an airport, popular route or university | `AIRPORTS`, `ROUTES` or `UNIS` at the top of the script |
-| Change package inclusions or add a confirmed price | `PACKAGES` in the script (e.g. `price: "From ₦1,500,000"`) |
+| Add an airport, popular route or university | `AIRPORTS`, `ROUTES` or `UNIS` in `assets/js/config.js` |
+| Change package inclusions or add a confirmed price | `PACKAGES` in `assets/js/config.js` (e.g. `price: "From ₦1,500,000"`); Home and the packages page update together |
 | Add a question to a service form | Copy a line inside that form's `fields` in `FORMS`, e.g. `{ k: "Marital status", type: "select", opt: ["Single", "Married"] }` |
 | Change the wording of a WhatsApp message | the form's `ask` line in `FORMS`; field labels are used as written |
-| Fix the verification code | Delete the wrong `google-site-verification` line in `<head>` |
-| Change brand colours | `:root` tokens at the top of `<style>` |
-| Replace a photo with your own | Export your photo as WebP at **800×600** (and 480×360) for service images, or 1600×1000, 1024×768 and 640×800 for the hero. Use the same file names in `assets/img/` and update the `alt` text. Free tool: https://squoosh.app |
-| Add an FAQ | Copy a `<details>` block in `#faq` **and** add the matching entry to the JSON-LD `FAQPage` |
-| Change visa document checklists | The `vp-1` … `vp-4` panels in `#visa` |
-| Update the sitemap date | Change `<lastmod>` in `sitemap.xml` after significant content changes |
+| Change a menu item or footer link | `_includes/header.html` (menu and drawer) or `_includes/footer.html` — once, for every page |
+| Change a page's search title or description | the `title:` / `description:` lines at the top of that page's `index.html` |
+| Add or edit an FAQ | `_data/faq.yml`, then list its `id` in the `faq:` setting of the pages that should show it |
+| Change visa document checklists | the `vp-1` … `vp-3` panels in `egypt-visa/index.html` |
+| Fix the verification code | delete the wrong `google-site-verification` line in `_layouts/default.html` |
+| Change brand colours | `:root` tokens at the top of `assets/css/site.css` |
+| Replace a photo with your own | Export as WebP at **800×600** (and 480×360) for service images, or 1600×1000, 1024×768 and 640×800 for the hero. Use the same file names in `assets/img/` and update the `alt` text. Free tool: https://squoosh.app |
+| Add a new page | copy a page folder (e.g. `about/`), change its settings block and content, then add it to `_includes/header.html` and `_includes/footer.html`. The sitemap updates itself |
 | Enable analytics | Section 8 |
 
-Avoid: renaming or removing the section IDs listed in 3.1, moving the site to another repository, or adding prices, statistics or reviews that aren't verified.
+Avoid: renaming page folders (it changes their addresses), removing the old-link forwarding script in `_layouts/default.html`, adding a `.nojekyll` file, moving the site to another repository, or adding prices, statistics or reviews that aren't verified.
 
 ---
 
@@ -312,7 +320,7 @@ Avoid: renaming or removing the section IDs listed in 3.1, moving the site to an
 
 ## 11. Future improvements (no rebuild needed)
 1. Replace the stock photos with real AL WASEEM photos (staff, office, students who have consented).
-2. Add a dedicated `/egypt-visa-nigeria/` page (and possibly `/study-in-egypt/`) for stronger rankings. Link it from the main page and add it to the sitemap.
+2. Further focused pages if useful, e.g. `/egypt-visa-nigeria/` or one page per university, using the "Add a new page" steps.
 3. Arabic and French language versions (for Egyptian and Francophone West African audiences).
 4. A Google Business Profile, once an address or service area is confirmed. This is free and helps local search.
 5. Show the company registration number (CAC / Egyptian commercial registry) once it's confirmed.

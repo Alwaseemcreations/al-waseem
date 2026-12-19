@@ -1,0 +1,66 @@
+{%- include r.html -%}
+<!DOCTYPE html>
+<html lang="en-NG" data-root="{{ r }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- AL WASEEM GLOBAL SOLUTIONS. Built with Jekyll on GitHub Pages.
+     Shared parts: _layouts/default.html, _includes/*.html, assets/css/site.css, assets/js/config.js (numbers,
+     packages, forms) and assets/js/site.js (behaviour). See project-docs/02-website-delivery-guide.md. -->
+{%- if page.url == "/" %}
+<script>/* Old one-page links such as /#visa now open the matching page. */
+(function(){var m={visa:"egypt-visa/",flights:"flights/",study:"study-in-egypt/","student-package":"study-in-egypt/#student-package",tourism:"egypt-tour-packages/",packages:"egypt-tour-packages/",tours:"egypt-tour-packages/#excursions",hotels:"hotels/",about:"about/",contact:"contact/"};
+function go(){var h=location.hash.slice(1),d=m[h];if(d){var e=document.documentElement,x=e.getAttribute("data-ix")||"";location.replace(d.replace(/\/(#|$)/,"/"+x+"$1"));}}go();addEventListener("hashchange",go);})();</script>
+{%- endif %}
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="robots" content="{% if page.noindex %}noindex{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">
+{%- assign canon = site.url | append: site.baseurl | append: page.url %}
+<link rel="canonical" href="{{ canon }}">
+<meta name="theme-color" content="#0B5D3B">
+<meta name="format-detection" content="telephone=no">
+{%- if page.url == "/" %}
+<!-- Google Search Console verification. Both tags are kept on purpose: the first is the original code (June 2026),
+     the second the later, possibly mistyped version. Once the exact code is confirmed in Search Console, keep only that one. -->
+<meta name="google-site-verification" content="yCwC2DzSWVgzUV1KIp03nUsmvmSLjEffkry-ozKtowk">
+<meta name="google-site-verification" content="yCwCDzSWvgzUV1K1p03nUsmvmSLjEffkry-ozKtowk">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AL WASEEM Global Solutions">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ canon }}">
+<meta property="og:image" content="https://alwaseemcreations.github.io/al-waseem/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AL WASEEM Global Solutions logo over the Cairo skyline">
+<meta property="og:locale" content="en_NG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="https://alwaseemcreations.github.io/al-waseem/assets/og-image.jpg">
+<link rel="icon" href="{{ r }}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ r }}favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ r }}apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="{{ r }}assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ r }}assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+{%- if page.url == "/" %}
+<link rel="preload" as="image" href="{{ r }}assets/img/hero-640.webp" imagesrcset="{{ r }}assets/img/hero-640.webp 640w, {{ r }}assets/img/hero-1024.webp 1024w, {{ r }}assets/img/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+{%- endif %}
+{%- assign v = site.time | date: "%s" %}
+<link rel="stylesheet" href="{{ r }}assets/css/site.css?v={{ v }}">
+{% include schema.html %}
+</head>
+<body data-page="{{ page.page_name | default: page.crumb }}">
+{% include sprite.html %}
+<a class="skip" href="#main">Skip to main content</a>
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include overlays.html %}
+<script src="{{ r }}assets/js/config.js?v={{ v }}" defer></script>
+<script src="{{ r }}assets/js/site.js?v={{ v }}" defer></script>
+</body>
+</html>

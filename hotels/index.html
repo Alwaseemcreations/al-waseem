@@ -1,0 +1,43 @@
+---
+layout: default
+key: "hotels"
+page_name: "Hotels"
+crumb: "Hotels & Airport Transfers"
+img: "hotels"
+service: "Hotel Reservations and Airport Transfers"
+title: "Hotel Reservations & Airport Transfers in Egypt | AL WASEEM"
+description: "Hotel reservations in Egypt, Nigeria and beyond, matched to your budget and dates, plus airport pickup and transfers in Cairo, Hurghada and other Egyptian cities."
+h1: "Hotel Reservations & Airport Transfers"
+lead: "Accommodation matched to your destination, budget and travel dates, and a driver waiting for you at the airport in Egypt."
+cta: "data-open=\"hotel\""
+---
+{%- include r.html -%}
+{% capture cta %}<a class="btn btn--wa" href="#hotels"><svg class="i"><use href="#i-bed-double"/></svg> Find a hotel</a><a class="btn btn--ghost" href="#transfers">Airport transfers</a>{% endcapture %}
+{% include page-header.html cta=cta %}
+
+<section class="sec" id="hotels" aria-labelledby="h-title">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="h-title">Hotel reservations</h2><p class="lead">Tell us your city, dates and budget and we will send suitable options on WhatsApp.</p></div></div>
+    <div class="card-form" id="p-hotel">
+      {% include form-hotel.html %}
+    </div>
+    <div class="two" style="margin-top:40px">
+      <div>
+        <h3>Popular destinations</h3>
+        <ul class="tags" style="margin-top:12px"><li>Cairo</li><li>Giza</li><li>Alexandria</li><li>Luxor &amp; Aswan</li><li>Hurghada</li><li>Sharm El Sheikh</li><li>Lagos</li><li>Abuja</li><li>Dubai</li></ul>
+      </div>
+      <ul class="check">
+        <li><svg class="i"><use href="#i-check"/></svg>Budget to luxury, including Nile-view and Pyramids-view hotels</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Bookings for visa applications and for your actual stay</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Family rooms and group bookings</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="transfers" aria-labelledby="t-title">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="t-title">Airport pickup &amp; transfers in Egypt</h2><p class="lead">A driver waiting at Cairo, Sphinx (Giza), Alexandria, Hurghada, Sharm El Sheikh, Luxor or Aswan airport, for arrivals, departures or both.</p></div></div>
+    <div class="card-form"><div data-mount="transfer"></div></div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+layout: default
+key: "visa"
+page_name: "Egypt Visa"
+crumb: "Egypt Visa Services"
+img: "visa"
+service: "Egypt Visa Assistance"
+title: "Egypt Visa on Arrival, Sticker & Student Visa | AL WASEEM"
+description: "Egypt Visa on Arrival with OK to Board, sticker visas and student visas for Nigerian and international travellers. Request a price or apply on WhatsApp."
+h1: "Egypt Visa Services"
+lead: "Visa on Arrival with OK to Board, sticker visas and student visas, prepared properly and followed through by our team."
+faq: [need-visa, oktb, visa-cost, documents]
+cta: "data-form=\"voa-price\""
+---
+{%- include r.html -%}
+{% capture cta %}<button class="btn btn--wa" type="button" data-form="voa-apply"><svg class="i"><use href="#i-whatsapp"/></svg> Apply for Visa on Arrival</button><a class="btn btn--ghost" href="#visa">Compare visa types</a>{% endcapture %}
+{% include page-header.html cta=cta %}
+
+<section class="sec" id="visa" aria-labelledby="visa-title">
+  <div class="wrap two">
+    <div>
+      <h2 id="visa-title">Choose your visa category</h2>
+      <p>See what is needed and how it works, then request a price or apply straight away.</p>
+      <div class="vtabs" role="tablist" aria-label="Visa categories">
+        <button class="vtab" type="button" role="tab" id="vt-1" aria-controls="vp-1" aria-selected="true">Visa on Arrival</button>
+        <button class="vtab" type="button" role="tab" id="vt-2" aria-controls="vp-2" aria-selected="false" tabindex="-1">Sticker Visa</button>
+        <button class="vtab" type="button" role="tab" id="vt-3" aria-controls="vp-3" aria-selected="false" tabindex="-1">Student Visa</button>
+      </div>
+      <div class="vpanel" id="vp-1" role="tabpanel" aria-labelledby="vt-1">
+        <h3>Egypt Visa on Arrival</h3>
+        <p class="for">For travellers who will receive their visa on arrival in Egypt.</p>
+        <p class="vnote">Al Waseem assists you with obtaining the <b>Egypt Visa Approval</b> required for the Visa on Arrival process, and the subsequent <b>OK to Board</b> clearance for your airline where applicable.</p>
+        <div class="vcols">
+          <div><h4>What you will need</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Passport valid for at least 6 months</li><li><svg class="i"><use href="#i-check"/></svg>Flight ticket (airline and flight number)</li><li><svg class="i"><use href="#i-check"/></svg>Hotel booking or address in Egypt</li><li><svg class="i"><use href="#i-check"/></svg>Recent passport photograph</li></ul></div>
+          <div><h4>How it works</h4><ol class="vsteps"><li>Request a price or send your application</li><li>We request your Egypt visa approval</li><li>Once approved, we arrange OK to Board with your airline</li><li>You fly; the visa is issued on arrival</li></ol></div>
+        </div>
+        <div class="btns"><button class="btn btn--line" type="button" data-form="voa-price">Request Price</button><button class="btn btn--primary" type="button" data-form="voa-apply">Apply Now</button></div>
+      </div>
+      <div class="vpanel" id="vp-2" role="tabpanel" aria-labelledby="vt-2" hidden>
+        <h3>Egypt Sticker Visa</h3>
+        <p class="for">A visa placed in your passport by an Egyptian embassy or consulate before you travel.</p>
+        <div class="vcols">
+          <div><h4>What you will need</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Original passport and photographs</li><li><svg class="i"><use href="#i-check"/></svg>Completed visa application form</li><li><svg class="i"><use href="#i-check"/></svg>Bank statement and employment or business documents</li><li><svg class="i"><use href="#i-check"/></svg>Flight reservation and hotel booking</li></ul></div>
+          <div><h4>How it works</h4><ol class="vsteps"><li>Request a price or send your application</li><li>We give you a document checklist for your case</li><li>We prepare your application and booking documents</li><li>You submit; we guide you through to collection</li></ol></div>
+        </div>
+        <div class="btns"><button class="btn btn--line" type="button" data-form="sticker-price">Request Price</button><button class="btn btn--primary" type="button" data-form="sticker-apply">Apply Now</button></div>
+      </div>
+      <div class="vpanel" id="vp-3" role="tabpanel" aria-labelledby="vt-3" hidden>
+        <h3>Egypt Student Visa</h3>
+        <p class="for">For students admitted to, or applying to, a university or institute in Egypt.</p>
+        <div class="vcols">
+          <div><h4>What you will need</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Admission or nomination letter</li><li><svg class="i"><use href="#i-check"/></svg>Passport and photographs</li><li><svg class="i"><use href="#i-check"/></svg>Academic certificates</li><li><svg class="i"><use href="#i-check"/></svg>Proof of funds or sponsorship</li></ul></div>
+          <div><h4>How it works</h4><ol class="vsteps"><li>Tell us your university and admission status</li><li>We help with admission if you have not applied yet</li><li>We prepare your student visa file</li><li>We book your flight and guide your arrival</li></ol></div>
+        </div>
+        <div class="btns"><button class="btn btn--line" type="button" data-form="student-price">Request Price</button><button class="btn btn--primary" type="button" data-form="student-apply">Apply Now</button><button class="btn btn--line" type="button" data-form="admission">Admission Processing Enquiry</button></div>
+      </div>
+      <p class="small" style="margin-top:14px">Prices depend on the visa type, your nationality and the processing route, so we confirm them for your case.</p>
+    </div>
+    <div class="pic"><img src="{{ r }}assets/img/visa-800.webp" srcset="{{ r }}assets/img/visa-480.webp 480w, {{ r }}assets/img/visa-800.webp 800w" sizes="(max-width:960px) 94vw, 560px" width="800" height="600" loading="lazy" decoding="async" alt="The Pyramids of Giza rising above the desert near Cairo, Egypt"></div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="faq" aria-labelledby="faq-title">
+  <div class="wrap two">
+    <div><h2 id="faq-title">Egypt visa questions</h2><p class="lead">Not sure which visa fits your trip? <a href="{{ r }}travel-consultation/">Ask for a consultation</a>.</p></div>
+    {% include faq.html %}
+  </div>
+</section>

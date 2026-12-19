@@ -1,4 +1,10 @@
-# GitHub Pages (Jekyll) settings
-# Keep internal project documents out of the published website.
+# AL WASEEM GLOBAL SOLUTIONS - built automatically by GitHub Pages (Jekyll).
+title: AL WASEEM Global Solutions
+url: "https://alwaseemcreations.github.io"
+baseurl: "/al-waseem"
 exclude:
   - project-docs
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

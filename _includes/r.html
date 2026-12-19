@@ -1,0 +1,1 @@
+{%- if page.url == "/" -%}{%- assign r = "" -%}{%- elsif page.url == "/404.html" -%}{%- assign r = site.baseurl | append: "/" -%}{%- else -%}{%- assign r = "../" -%}{%- endif -%}{%- assign home = r | default: "./" -%}

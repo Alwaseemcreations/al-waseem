@@ -1,0 +1,14 @@
+---
+layout: default
+key: "404"
+page_name: "Not found"
+crumb: "Page not found"
+noindex: true
+title: "Page not found | AL WASEEM Global Solutions"
+description: "This page could not be found."
+h1: "Page not found"
+lead: "The page you were looking for has moved or does not exist."
+---
+{%- include r.html -%}
+{% capture cta %}<a class="btn btn--wa" href="{{ home }}">Go to the home page</a><a class="btn btn--ghost" href="{{ r }}contact/">Contact us</a>{% endcapture %}
+{% include page-header.html cta=cta %}

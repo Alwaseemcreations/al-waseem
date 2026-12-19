@@ -1,0 +1,30 @@
+- id: need-visa
+  q: "Do Nigerian passport holders need a visa for Egypt?"
+  a:
+    - "In general, yes. The right route depends on your situation. It may be an embassy (sticker) visa, an airline pre-clearance with a visa issued on arrival, or a student visa after admission. Rules can change, so contact us with your details and we will explain the current options."
+- id: oktb
+  q: "What does “OK to Board” mean?"
+  a:
+    - "OK to Board (OKTB) is a pre-clearance approval that must be provided to the airline before a passenger is allowed to check in or board a flight to Egypt, where this requirement applies."
+    - "It is issued after the Egypt visa approval has been granted. If you are travelling with an Egypt Visa on Arrival, Al Waseem can assist you with obtaining the required Egypt visa approval and subsequent OK to Board clearance."
+    - "Our team will guide you through the process and help ensure that the necessary documents are ready before your departure."
+- id: visa-cost
+  q: "How much does an Egypt visa cost?"
+  a:
+    - "Prices depend on the visa type, your nationality and the processing route, so we confirm the current price for your case. Use “Request Price” on the visa you need, or message us on WhatsApp."
+- id: flight-vs-ticket
+  q: "What is the difference between a flight reservation and a ticket?"
+  a:
+    - "A reservation holds a proposed itinerary for a limited time and cannot be used to fly. A ticket is issued after payment and confirmation, and is what you travel with. We provide both on request and always confirm fares at the time of quotation."
+- id: admission
+  q: "Can you help me get admission to a university in Egypt?"
+  a:
+    - "Yes. We help you understand your options, prepare your documents and submit your application through the official channel, including the Ministry of Higher Education’s Study in Egypt portal where it applies."
+- id: documents
+  q: "How do I send my passport and supporting documents?"
+  a:
+    - "The Apply Now forms collect your passport details as text so we can start your application. Scanned copies, photographs and certificates are sent directly to our team on WhatsApp after we reply. The website does not upload or keep any files."
+- id: contact
+  q: "How can I contact AL WASEEM?"
+  a:
+    - "WhatsApp or call us on +234 814 994 5127 (Nigeria) or +20 127 999 4345 (Egypt), or email alwaseemglobalsolutions@gmail.com."

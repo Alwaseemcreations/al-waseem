@@ -1,0 +1,40 @@
+---
+layout: default
+key: "packages"
+page_name: "Tour Packages"
+crumb: "Egypt Tourism Packages"
+img: "tours"
+service: "Egypt Tour Packages"
+title: "Egypt Tour Packages: Standard, Premium & VIP | AL WASEEM"
+description: "Egypt tour packages from Nigeria: Standard, Premium and VIP trips with flights, visa assistance, hotels and sightseeing. Pick your dates and get a quote."
+h1: "Egypt Tourism Packages"
+lead: "Standard, Premium and VIP trips to Egypt, with flights, visa and accommodation arranged together around your dates."
+cta: "data-scroll=\"tour-package\""
+---
+{%- include r.html -%}
+{% capture cta %}<button class="btn btn--wa" type="button" data-scroll="tour-package"><svg class="i"><use href="#i-whatsapp"/></svg> Get a package quote</button>{% endcapture %}
+{% include page-header.html cta=cta %}
+
+<section class="sec" id="packages" aria-labelledby="packages-title">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="packages-title">Choose your package</h2><p class="lead">Each package can be adjusted. Final inclusions and prices are confirmed in your quote.</p></div></div>
+    <div class="pkgs" data-packages></div>
+    <div class="card-form" id="tour-package">
+      <h2 class="h3">Request a tour package quote</h2>
+      <p class="small" style="margin-bottom:18px">Select your travel dates and we will work out the length of your stay.</p>
+      <div data-mount="tour"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="excursions" aria-labelledby="exc-title">
+  <div class="wrap two">
+    <div class="pic"><img src="{{ r }}assets/img/visa-800.webp" srcset="{{ r }}assets/img/visa-480.webp 480w, {{ r }}assets/img/visa-800.webp 800w" sizes="(max-width:960px) 94vw, 560px" width="800" height="600" loading="lazy" decoding="async" alt="The Pyramids of Giza rising above the desert"></div>
+    <div>
+      <h2 id="exc-title">Sightseeing &amp; excursions</h2>
+      <p class="lead">Already in Egypt, or only need a few days out? Book excursions on their own.</p>
+      <ul class="tags" style="margin-top:16px"><li>Pyramids &amp; Cairo</li><li>Nile cruise (Luxor – Aswan)</li><li>Luxor &amp; Aswan</li><li>Hurghada &amp; Red Sea</li><li>Desert safari</li><li>Custom itinerary</li></ul>
+      <div class="btns"><button class="btn btn--primary" type="button" data-form="excursion">Plan an excursion</button><a class="btn btn--line" href="{{ r }}hotels/">Hotels &amp; airport transfers</a></div>
+    </div>
+  </div>
+</section>

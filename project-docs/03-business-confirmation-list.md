@@ -34,3 +34,7 @@
 | 18 | Tour package inclusions (Standard, Premium, VIP) | Your proposed inclusions, as supplied | Final inclusions when ready |
 | 19 | Airport transfers: airports covered | Cairo, Sphinx (Giza), Alexandria, Hurghada, Sharm El Sheikh, Luxor, Aswan | Remove any you don't cover |
 | 20 | Fields in the Apply Now forms (gender, date of birth, passport place of issue, etc.) | As listed in the delivery guide | Anything to add or drop |
+| 21 | About Us page: "Our purpose" and the four "commitment to you" points (clear requirements first, prices confirmed before you proceed, WhatsApp updates, documents shared only with our team) | Written from what you have told me; no new claims | Confirm each point is true for how you work, or reword |
+| 22 | Sightseeing & excursions list (Pyramids & Cairo, Nile cruise, Luxor & Aswan, Hurghada & Red Sea, desert safari, custom) | Shown on the Tour Packages page with its own enquiry form | Remove any you don't arrange |
+| 23 | Hotel destinations shown on the Hotels page (Cairo, Giza, Alexandria, Luxor & Aswan, Hurghada, Sharm El Sheikh, Lagos, Abuja, Dubai) | Examples only; customers can type any city | Swap in the cities you book most |
+| 24 | Page names and addresses (`/egypt-visa/`, `/egypt-tour-packages/`, `/study-in-egypt/`, `/flights/`, `/hotels/`, `/travel-consultation/`, `/about/`, `/contact/`) | Chosen for search; changing them later breaks shared links | Confirm before publishing |

@@ -1,0 +1,15 @@
+<section class="phead" aria-labelledby="page-title">
+  {%- if page.img == "hero" %}
+  <img class="phead__bg" src="{{ r }}assets/img/hero-1024.webp" srcset="{{ r }}assets/img/hero-640.webp 640w, {{ r }}assets/img/hero-1024.webp 1024w" sizes="100vw" width="1024" height="768" alt="" fetchpriority="high">
+  {%- elsif page.img %}
+  <img class="phead__bg" src="{{ r }}assets/img/{{ page.img }}-800.webp" srcset="{{ r }}assets/img/{{ page.img }}-480.webp 480w, {{ r }}assets/img/{{ page.img }}-800.webp 800w" sizes="100vw" width="800" height="600" alt="" fetchpriority="high">
+  {%- endif %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ home }}">Home</a></li><li aria-current="page">{{ page.crumb }}</li></ol></nav>
+    <h1 id="page-title">{{ page.h1 }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+    {%- if include.cta %}
+    <div class="btns">{{ include.cta }}</div>
+    {%- endif %}
+  </div>
+</section>

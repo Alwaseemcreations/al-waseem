@@ -1,0 +1,32 @@
+---
+layout: default
+key: "contact"
+page_name: "Contact"
+crumb: "Contact Us"
+img: "hero"
+title: "Contact Us | AL WASEEM Global Solutions"
+description: "Contact AL WASEEM GLOBAL SOLUTIONS on WhatsApp or by phone in Nigeria (+234 814 994 5127) and Egypt (+20 127 999 4345), or by email."
+h1: "Contact Us"
+lead: "WhatsApp is the fastest way to reach us. You can also call or email our teams in Nigeria and Egypt."
+cta: "data-scroll=\"message\""
+---
+{%- include r.html -%}
+{% include page-header.html %}
+
+<section class="sec dark" id="contact" aria-labelledby="ch-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="ch-title">Phone, WhatsApp and email</h2>
+    {% include contact-cards.html %}
+  </div>
+</section>
+
+<section class="sec" id="message" aria-labelledby="m-title">
+  <div class="wrap two">
+    <div>
+      <h2 id="m-title">Send us a message</h2>
+      <p class="lead">Tell us what you need and we will reply on WhatsApp.</p>
+      <p>For a specific service you can also go straight to <a href="{{ r }}egypt-visa/">Egypt visas</a>, <a href="{{ r }}egypt-tour-packages/">tour packages</a>, <a href="{{ r }}study-in-egypt/">student travel</a> or <a href="{{ r }}flights/">flights</a>.</p>
+    </div>
+    <div class="card-form"><div data-mount="general"></div></div>
+  </div>
+</section>

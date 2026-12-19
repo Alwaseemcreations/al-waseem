@@ -1,0 +1,13 @@
+<form data-service="Hotel Reservation" novalidate>
+        <div class="row">
+          <div class="fld c4"><label for="h-city">City</label><input id="h-city" name="City" list="hotelcities" required maxlength="60" placeholder="e.g. Cairo"><span class="err">Enter a city.</span></div>
+          <div class="fld c2 half"><label for="h-in">Check-in</label><input id="h-in" name="Check-in" type="date" required><span class="err">Choose a date from today.</span></div>
+          <div class="fld c2 half"><label for="h-out">Check-out</label><input id="h-out" name="Check-out" type="date" required data-after="h-in" data-strict><span class="err">Must be after check-in.</span></div>
+          <div class="fld c2 half"><label for="h-guests">Guests</label><select id="h-guests" name="Guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          <div class="fld c2 half"><label for="h-rooms">Rooms</label><select id="h-rooms" name="Rooms"><option selected>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+          <div class="fld c4"><label for="h-budget">Budget <span class="opt">(optional)</span></label><select id="h-budget" name="Budget"><option value="">Any budget</option><option>Budget</option><option>Mid-range (3–4 star)</option><option>Upscale (4–5 star)</option><option>Luxury (5 star)</option></select></div>
+          <div class="fld c4"><label for="h-wa">Your WhatsApp number</label><input id="h-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
+          <div class="sub c4"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Get hotel options</button></div>
+        </div>
+        <p class="pnote"><svg class="i"><use href="#i-bed-double"/></svg> Options shared based on availability</p>
+      </form>

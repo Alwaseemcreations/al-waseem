@@ -1,0 +1,60 @@
+---
+layout: default
+key: "flights"
+page_name: "Flights"
+crumb: "Flight Reservations"
+img: "flights"
+service: "Flight Reservations and Ticketing"
+title: "Flight Reservations & Tickets: Nigeria to Egypt | AL WASEEM"
+description: "Flight reservations and issued tickets for domestic Nigerian routes and international flights, including Lagos, Abuja and Kano to Cairo. Request a quote on WhatsApp."
+h1: "Flight Reservations & Tickets"
+lead: "Domestic flights within Nigeria and international flights, including Nigeria to Egypt. Request a quotation with or without a visa application."
+faq: [flight-vs-ticket]
+cta: "data-open=\"flight\""
+---
+{%- include r.html -%}
+{% include page-header.html %}
+
+<section class="sec" id="flights" aria-labelledby="fs-title">
+  <div class="wrap">
+    <div class="card-form" id="p-flight">
+      <h2 class="h3" id="fs-title">Search any route</h2>
+      <p class="small" style="margin-bottom:12px">Type a city or airport. We reply on WhatsApp with flight options.</p>
+      {% include form-flight.html %}
+    </div>
+    <div style="margin-top:56px">
+    <h3>Popular routes</h3>
+    <div class="routes" id="routes"></div>
+    <div class="two" style="margin-top:48px">
+      <div>
+        <h3>What we arrange</h3>
+        <ul class="flist">
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Domestic flights</b> between Nigerian cities such as Lagos, Abuja, Kano and Port Harcourt.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>International flights</b> to Cairo and other destinations, one way or return.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Flight quotations</b> without a visa application: just tell us your route and dates.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Flight reservations</b> for itineraries and visa applications.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Issued tickets</b> on request once your itinerary is confirmed.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reservation or ticket?</h3>
+        <table class="compare">
+          <thead><tr><td></td><th scope="col">Reservation</th><th scope="col">Issued ticket</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Use</th><td>Holds an itinerary, e.g. for a visa application</td><td>Confirmed seat for travel</td></tr>
+            <tr><th scope="row">Can you fly with it?</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Validity</th><td>Limited time</td><td>Per fare rules</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="faq" aria-labelledby="faq-title">
+  <div class="wrap two">
+    <div><h2 id="faq-title">Flight questions</h2><p class="lead">Need a visa as well? See <a href="{{ r }}egypt-visa/">Egypt visa services</a>.</p></div>
+    {% include faq.html %}
+  </div>
+</section>

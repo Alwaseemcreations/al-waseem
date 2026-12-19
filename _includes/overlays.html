@@ -1,0 +1,54 @@
+<!-- ================= WHATSAPP CHAT WIDGET ================= -->
+<button class="chat-btn" type="button" id="chat-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="chat"><svg><use href="#i-whatsapp"/></svg></button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat with AL WASEEM on WhatsApp">
+  <div class="chat__h"><img src="{{ r }}assets/mark.svg" alt="" width="40" height="40"><div><b>AL WASEEM</b><small>Replies on WhatsApp</small></div><button type="button" id="chat-x" aria-label="Close chat"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="chat__b">
+    <div class="bubble">Hello! How can we help you today? Choose a topic to start a WhatsApp chat.</div>
+    <div class="chat__topics" id="chat-topics"></div>
+    <div class="chat__line"><span>Send to:</span><button type="button" data-line="ng" aria-pressed="true">Nigeria</button><button type="button" data-line="eg" aria-pressed="false">Egypt</button></div>
+  </div>
+</div>
+
+<!-- Mobile action bar -->
+<nav class="mbar" aria-label="Quick actions">
+  <a class="m-call" href="tel:+2348149945127" data-track="call_click" data-label="ng_mbar"><svg class="i"><use href="#i-phone"/></svg> Call</a>
+  <button class="m-wa" type="button" id="m-wa" aria-controls="chat" aria-expanded="false"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</button>
+  <button class="m-enq" type="button" {{ page.cta | default: 'data-form="general"' }}><svg class="i"><use href="#i-file-text"/></svg> Enquire</button>
+</nav>
+
+<!-- Service form sheet (forms are generated from FORMS in the script) -->
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sh-head"><div><h2 id="sheet-title">Enquiry</h2><p id="sheet-intro"></p></div><button class="sh-x" type="button" id="sheet-x" aria-label="Close form"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="sheet-mount"></div>
+</dialog>
+
+<!-- Enquiry confirmation -->
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog" class="dlg">
+    <h2 id="confirm-title">Review your enquiry</h2>
+    <p class="small" style="margin:0">This message will open in WhatsApp, ready to send.</p>
+    <pre id="confirm-msg"></pre>
+    <fieldset><legend>Send to</legend>
+      <label class="r"><input type="radio" name="line" value="ng" checked> Nigeria · +234 814 994 5127</label>
+      <label class="r"><input type="radio" name="line" value="eg"> Egypt · +20 127 999 4345</label>
+    </fieldset>
+    <div class="btns">
+      <button class="btn btn--line" value="cancel" type="submit">Edit details</button>
+      <a class="btn btn--wa" id="confirm-go" href="https://wa.me/2348149945127" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg> Open WhatsApp</a>
+    </div>
+  </form>
+</dialog>
+
+<div class="consent" id="consent" role="region" aria-label="Cookie consent">
+  <p>We would like to use Google Analytics cookies to understand how visitors use this website. Enquiry details are never collected.</p>
+  <div class="btns"><button class="btn btn--primary btn--sm" type="button" data-consent="yes">Accept</button><button class="btn btn--line btn--sm" type="button" data-consent="no">Decline</button></div>
+</div>
+
+<datalist id="nationalities"><option value="Nigerian"><option value="Egyptian"><option value="Ghanaian"><option value="Cameroonian"><option value="Nigerien"><option value="Chadian"><option value="Sudanese"><option value="Senegalese"><option value="Beninese"><option value="Togolese"><option value="British"><option value="American"></datalist>
+<datalist id="countries"><option value="Nigeria"><option value="Egypt"><option value="Ghana"><option value="Cameroon"><option value="Niger"><option value="Chad"><option value="Sudan"><option value="Senegal"><option value="Benin"><option value="Togo"></datalist>
+<datalist id="courses"><option value="Medicine"><option value="Pharmacy"><option value="Dentistry"><option value="Nursing"><option value="Engineering"><option value="Computer Science"><option value="Business Administration"><option value="Islamic Studies"><option value="Arabic Language"><option value="Sharia &amp; Law"><option value="Postgraduate (Master’s / PhD)"></datalist>
+<datalist id="hotelcities"><option value="Cairo"><option value="Giza"><option value="Alexandria"><option value="Luxor"><option value="Aswan"><option value="Hurghada"><option value="Sharm El Sheikh"><option value="Lagos"><option value="Abuja"><option value="Dubai"></datalist>
+<datalist id="unilist"></datalist>
+
+<noscript><p style="text-align:center;padding:16px;background:#F7F5EF">JavaScript is off, so the enquiry panel cannot prepare messages. Message us directly on WhatsApp: <a href="https://wa.me/2348149945127">+234 814 994 5127</a> or <a href="https://wa.me/201279994345">+20 127 999 4345</a>.</p></noscript>
+

@@ -1,0 +1,33 @@
+<form data-service="Flight Reservation" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Trip type">
+          <label><input type="radio" name="Trip type" value="One way" checked><span>One way</span></label>
+          <label><input type="radio" name="Trip type" value="Return"><span>Return</span></label>
+        </div>
+        <div class="row">
+          <div class="c5 full">
+            <div class="route">
+              <div class="fld"><label for="f-from">From</label><input id="f-from" name="Departure city" data-airport required autocomplete="off" placeholder="City or airport" maxlength="60"><span class="err">Enter a departure city.</span></div>
+              <button class="swap" type="button" id="swap" aria-label="Swap departure and destination"><svg><use href="#i-arrow-left-right"/></svg></button>
+              <div class="fld"><label for="f-to">To</label><input id="f-to" name="Destination" data-airport required autocomplete="off" placeholder="City or airport" maxlength="60"><span class="err">Enter a destination.</span></div>
+            </div>
+          </div>
+          <div class="fld c2 half"><label for="f-date">Depart</label><input id="f-date" name="Travel date" type="date" required><span class="err">Choose a date from today.</span></div>
+          <div class="fld c2 half" id="ret-wrap" hidden><label for="f-ret">Return</label><input id="f-ret" name="Return date" type="date" data-after="f-date"><span class="err">Must be after departure.</span></div>
+          <div class="fld c3" id="pax-wrap">
+            <span class="lbl" id="pax-l">Travellers &amp; class</span>
+            <button class="pax-btn" type="button" id="pax-btn" aria-expanded="false" aria-controls="pax" aria-labelledby="pax-l pax-sum"><span id="pax-sum">1 adult · Economy</span><svg class="i"><use href="#i-users"/></svg></button>
+            <input type="hidden" name="Passengers" id="pax-val" value="1 adult · Economy">
+            <div class="pax" id="pax" role="group" aria-label="Travellers and class">
+              <div class="pr"><div>Adults<small>12+ years</small></div><div class="step"><button type="button" data-k="ad" data-d="-1" aria-label="Fewer adults">−</button><output id="n-ad" aria-live="polite">1</output><button type="button" data-k="ad" data-d="1" aria-label="More adults">+</button></div></div>
+              <div class="pr"><div>Children<small>2–11 years</small></div><div class="step"><button type="button" data-k="ch" data-d="-1" aria-label="Fewer children">−</button><output id="n-ch" aria-live="polite">0</output><button type="button" data-k="ch" data-d="1" aria-label="More children">+</button></div></div>
+              <div class="pr"><div>Infants<small>Under 2</small></div><div class="step"><button type="button" data-k="in" data-d="-1" aria-label="Fewer infants">−</button><output id="n-in" aria-live="polite">0</output><button type="button" data-k="in" data-d="1" aria-label="More infants">+</button></div></div>
+              <label class="sr-only" for="cabin">Cabin class</label>
+              <select id="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select>
+              <button class="btn btn--primary btn--sm btn--block done" type="button" id="pax-done">Done</button>
+            </div>
+          </div>
+          <div class="fld c7"><label for="f-wa">Your WhatsApp number</label><input id="f-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
+          <div class="sub c5"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Get flight options</button></div>
+        </div>
+        <p class="pnote"><svg class="i"><use href="#i-ticket"/></svg> Reservations and issued tickets on request</p>
+      </form>

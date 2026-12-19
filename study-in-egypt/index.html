@@ -1,0 +1,76 @@
+---
+layout: default
+key: "study"
+page_name: "Student Travel"
+crumb: "Student Travel to Egypt"
+img: "study"
+service: "Study in Egypt and Student Travel"
+title: "Study in Egypt: Student Travel & Admission | AL WASEEM"
+description: "Study in Egypt with AL WASEEM: student travel package with flight and student visa, university explorer and admission processing support for Nigerian students."
+h1: "Student Travel to Egypt"
+lead: "Admission support, student visa, flight and arrival guidance for Nigerian and international students heading to Egypt."
+faq: [admission, documents, need-visa]
+cta: "data-form=\"student-package\""
+---
+{%- include r.html -%}
+{% capture cta %}<button class="btn btn--wa" type="button" data-form="admission"><svg class="i"><use href="#i-whatsapp"/></svg> Admission Processing Enquiry</button><a class="btn btn--ghost" href="#student-package">Student travel package</a>{% endcapture %}
+{% include page-header.html cta=cta %}
+
+<section class="sec" id="study" aria-labelledby="study-title">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="study-title">From application to arrival</h2></div><a class="btn btn--line" href="{{ r }}egypt-visa/?visa=student">Student visa details</a></div>
+    <ol class="timeline">
+      <li><span class="ic"><svg><use href="#i-message-circle"/></svg></span><h3>Tell us your goals</h3><p>Course, level of study and the qualifications you hold.</p></li>
+      <li><span class="ic"><svg><use href="#i-landmark"/></svg></span><h3>Choose a university</h3><p>Compare suitable universities and their entry requirements.</p></li>
+      <li><span class="ic"><svg><use href="#i-file-text"/></svg></span><h3>Apply</h3><p>We prepare and submit your application, including through the official <a href="https://admission.study-in-egypt.gov.eg/" target="_blank" rel="noopener">Study in Egypt portal</a>.</p></li>
+      <li><span class="ic"><svg><use href="#i-plane"/></svg></span><h3>Visa &amp; travel</h3><p>Student visa, flight booking and guidance for your arrival.</p></li>
+    </ol>
+
+    <h3 id="uni-title">Explore universities in Egypt</h3>
+    <div class="ux-bar">
+      <label class="sr-only" for="u-q">Search universities</label>
+      <input id="u-q" type="search" placeholder="Search by name or city">
+      <div class="chipset" role="group" aria-label="University type">
+        <button class="chip" type="button" data-type="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-type="Public" aria-pressed="false">Public</button>
+        <button class="chip" type="button" data-type="Al-Azhar" aria-pressed="false">Al-Azhar</button>
+        <button class="chip" type="button" data-type="Private" aria-pressed="false">Private</button>
+      </div>
+    </div>
+    <ul class="unis" id="unis" aria-labelledby="uni-title" aria-live="polite"></ul>
+    <p class="small" style="margin-top:14px">Not listed? We also help with applications to other Egyptian universities and institutes.</p>
+
+    </div>
+</section>
+
+<section class="sec sec--alt" id="student-package-sec" aria-labelledby="sp-title">
+  <div class="wrap">
+    <div class="two" id="student-package">
+      <div>
+        <h2 id="sp-title">Egypt Student Travel Package</h2>
+        <p class="lead">Everything you need to travel to Egypt for your studies, arranged together.</p>
+        <ul class="check" style="margin-top:18px">
+          <li><svg class="i"><use href="#i-check"/></svg>Flight ticket cost</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Student visa cost</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Visa processing assistance</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Travel guidance before you leave and on arrival</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Assistance with relevant travel documentation</li>
+        </ul>
+        <div class="btns" style="margin-top:22px"><button class="btn btn--primary" type="button" data-form="student-package">Request package price</button></div>
+      </div>
+      <div class="fee">
+        <h3>Admission processing fees</h3>
+        <p>Admission processing fees vary depending on your preferred university and programme. Contact our team for the applicable fees and further information.</p>
+        <p class="small" style="color:#cfe0d6">Admission processing is quoted separately from the student travel package.</p>
+        <div class="btns"><button class="btn btn--wa" type="button" data-form="admission"><svg class="i"><use href="#i-whatsapp"/></svg> Admission Processing Enquiry</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap two">
+    <div><h2 id="faq-title">Student questions</h2><p class="lead">Ask us anything about studying in Egypt on WhatsApp.</p></div>
+    {% include faq.html %}
+  </div>
+</section>
