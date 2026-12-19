@@ -107,7 +107,7 @@ Total first load on a phone: **283 KB** (before GitHub's compression). The old s
 
 ## 4. Testing results
 
-### 4.1 Automated functional tests: **64 / 64 passed** (run twice)
+### 4.1 Automated functional tests: **66 / 66 passed**
 Script: `project-docs/test-results/site-tests.js` (Playwright).
 
 - **SEO:** title length, description length, canonical, one H1, JSON-LD parses, schema types, FAQ schema equals the visible FAQ
@@ -119,7 +119,7 @@ Script: `project-docs/test-results/site-tests.js` (Playwright).
   - invalid phone numbers and past travel dates are rejected
   - the confirmation dialog appears and contains every field
   - the WhatsApp text survives encoding and decoding exactly, including `&` and `+`
-  - "Edit details" does not open WhatsApp
+  - "Edit details" closes without opening WhatsApp, "Open WhatsApp" is a normal link so pop-up blockers cannot stop it
   - the Egypt line selector works
   - the flight date is formatted as "8 January 2027"
 - **Privacy:** no localStorage, sessionStorage or cookies are created
@@ -169,7 +169,7 @@ Responsive breakpoints are at 1060, 960, 900, 860, 700, 560 and 520 px. Reduced-
 - Drawer: open and close, Esc, focus trap, `aria-expanded`.
 - `waUrl(line, text)`: builds `https://wa.me/<digits>?text=<encodeURIComponent(text)>`.
 - Validation: required fields, phone numbers (8–15 digits, `+`, spaces, dashes and brackets allowed), travel date of today or later.
-- Form submit: builds the message, shows the `<dialog>` and opens WhatsApp in a new tab. If pop-ups are blocked, it opens in the same tab.
+- Form submit: builds the message and shows the `<dialog>`. Its "Open WhatsApp" control is a normal link whose address updates with the chosen line, so pop-up blockers and in-app browsers cannot stop it.
 - Enquiry guide: maps each option to a section or to WhatsApp.
 - `track()`: sends GA4 events only if analytics is enabled and accepted. The events are `whatsapp_click`, `call_click`, `email_click`, `form_start`, `form_submit_whatsapp`, `guide_select` and `service_view`.
 

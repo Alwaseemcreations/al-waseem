@@ -937,7 +937,7 @@ dialog::backdrop{background:rgba(7,61,39,.55)}
     </fieldset>
     <div class="btns">
       <button class="btn btn--ghost" value="cancel" type="submit">Edit details</button>
-      <button class="btn btn--wa" id="confirm-go" value="go" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Open WhatsApp</button>
+      <a class="btn btn--wa" id="confirm-go" href="https://wa.me/2348149945127" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg> Open WhatsApp</a>
     </div>
   </form>
 </dialog>
@@ -1080,23 +1080,21 @@ const CONFIG = {
       $("#confirm-msg").textContent = msg;
       const def = CONFIG.defaultLine[service] || "ng";
       $$('input[name="line"]', dlg).forEach((r) => (r.checked = r.value === def));
+      refreshLink();
       if (typeof dlg.showModal === "function") dlg.showModal();
-      else if (confirm(msg + "\n\nOpen WhatsApp?")) openWhatsApp(def);   // very old browsers
+      else window.location.href = go.href;   // very old browsers without <dialog>
     });
   });
 
-  function openWhatsApp(line) {
-    if (!pending) return;
-    track("form_submit_whatsapp", { service: pending.service, line: line });
-    const url = waUrl(line, pending.msg);
-    const w = window.open(url, "_blank", "noopener");
-    if (!w) window.location.href = url;   // pop-up blocked: open in the same tab
-  }
-  dlg.addEventListener("close", () => {
-    if (dlg.returnValue === "go") {
-      const line = ($('input[name="line"]:checked', dlg) || {}).value || "ng";
-      openWhatsApp(line);
-    }
+  // The "Open WhatsApp" control is a normal link (works even where pop-ups are blocked).
+  // Its address is refreshed whenever the message or the selected line changes.
+  const go = $("#confirm-go");
+  function currentLine() { return ($('input[name="line"]:checked', dlg) || {}).value || "ng"; }
+  function refreshLink() { if (pending) go.href = waUrl(currentLine(), pending.msg); }
+  $$('input[name="line"]', dlg).forEach((r) => r.addEventListener("change", refreshLink));
+  go.addEventListener("click", () => {
+    if (pending) track("form_submit_whatsapp", { service: pending.service, line: currentLine() });
+    setTimeout(() => dlg.close("sent"), 0);
   });
 
   /* ---------- Interactive enquiry guide ---------- */

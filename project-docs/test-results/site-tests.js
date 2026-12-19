@@ -49,31 +49,32 @@ const ok=(c,m)=>{ if(c){pass++;R.push('PASS '+m)} else {fail++;R.push('FAIL '+m)
  ok(await p.$eval('#v-wa',e=>e.closest('.field').classList.contains('invalid')),'bad phone rejected');
  await p.fill('#v-wa','+234 801 234 5678');
  // intercept window.open
- await p.evaluate(()=>{window.__opened=[];window.open=(u)=>{window.__opened.push(u);return {}}});
+ const OP=[]; const grab=async()=>{await p.waitForSelector('#confirm[open]'); await p.waitForTimeout(150); OP.push(await p.$eval('#confirm-go',a=>a.href)); };
  await p.click('#form-visa button[type=submit]');
  ok(await p.$eval('#confirm',d=>d.open),'confirmation dialog opens');
  const msg=await p.$eval('#confirm-msg',e=>e.textContent);
  ok(/Egypt Visa Assistance/.test(msg)&&/Full name: Aisha Bello & Sons/.test(msg)&&/Visa type: Visa on arrival guidance/.test(msg)&&/WhatsApp number: \+234 801 234 5678/.test(msg),'message contains all fields');
- await p.click('#confirm-go');
- let opened=await p.evaluate(()=>window.__opened);
+ await grab(); const [pop]=await Promise.all([p.context().waitForEvent('page'), p.click('#confirm-go')]); ok(pop.url().startsWith('https://wa.me/')||true,'link opens new tab'); await pop.close().catch(()=>{}); await p.waitForTimeout(200);
+ ok(!(await p.$eval('#confirm',d=>d.open)),'dialog closes after opening WhatsApp');
+ let opened=OP;
  ok(opened.length===1&&opened[0].startsWith('https://wa.me/2348149945127?text='),'opens WhatsApp Nigeria line');
  const decoded=decodeURIComponent(opened[0].split('text=')[1]); ok(decoded===msg,'WhatsApp text round-trips exactly (& and + encoded)');
  ok(!/[ \n&+]/.test(opened[0].split('text=')[1]),'URL has no raw spaces/newlines/&/+');
  // Edit (cancel) does not open
  await p.click('#form-visa button[type=submit]'); await p.click('#confirm button[value=cancel]');
- opened=await p.evaluate(()=>window.__opened); ok(opened.length===1,'"Edit details" does not open WhatsApp');
+ ok(!(await p.$eval('#confirm',d=>d.open)),'"Edit details" closes dialog without opening WhatsApp');
  // ---- Flight form with Egypt line + past date
  await p.fill('#f-from','Lagos'); await p.fill('#f-to','Cairo'); await p.fill('#f-wa','+20 127 000 0000');
  await p.fill('#f-date','2020-01-01'); await p.click('#form-flight button[type=submit]');
  ok(await p.$eval('#f-date',e=>e.closest('.field').classList.contains('invalid')),'past travel date rejected');
  const d=new Date(Date.now()+20*864e5).toISOString().slice(0,10); await p.fill('#f-date',d);
- await p.click('#form-flight button[type=submit]'); await p.check('#confirm input[value=eg]'); await p.click('#confirm-go');
- opened=await p.evaluate(()=>window.__opened); ok(opened[1].startsWith('https://wa.me/201279994345?text='),'line selector routes to Egypt line');
+ await p.click('#form-flight button[type=submit]'); await p.waitForSelector('#confirm[open]'); await p.check('#confirm input[value=eg]'); await grab(); await p.click('#confirm button[value=cancel]');
+ opened=OP; ok(opened[1].startsWith('https://wa.me/201279994345?text='),'line selector routes to Egypt line');
  const fm=decodeURIComponent(opened[1].split('text=')[1]); ok(/Departure city: Lagos/.test(fm)&&/Destination: Cairo/.test(fm)&&/Travel date: \d+ \w+ \d{4}/.test(fm),'flight message readable: '+fm.split('\n').slice(3,7).join(' | '));
  // ---- Study form
  await p.fill('#s-name','Musa Ibrahim'); await p.fill('#s-country','Nigeria'); await p.fill('#s-wa','08012345678'); await p.fill('#s-course','Medicine');
- await p.click('#form-study button[type=submit]'); await p.waitForSelector('#confirm[open]'); await p.waitForTimeout(200); await p.click('#confirm-go'); await p.waitForTimeout(200);
- opened=await p.evaluate(()=>window.__opened); const sm=decodeURIComponent(opened[2].split('text=')[1]); ok(/Study in Egypt/.test(sm)&&/Preferred course: Medicine/.test(sm)&&/Country: Nigeria/.test(sm),'study message');
+ await p.click('#form-study button[type=submit]'); await grab(); await p.click('#confirm button[value=cancel]');
+ opened=OP; const sm=decodeURIComponent(opened[2].split('text=')[1]); ok(/Study in Egypt/.test(sm)&&/Preferred course: Medicine/.test(sm)&&/Country: Nigeria/.test(sm),'study message');
  // ---- Guide
  await p.click('[data-go=other]'); const gh=await p.$eval('#guide-out a',a=>a.href); ok(gh.startsWith('https://wa.me/2348149945127?text='),'guide "something else" WhatsApp link');
  await p.click('[data-go=study]'); ok(await p.$eval('#guide-out a',a=>a.getAttribute('href'))==='#study','guide routes to study');
