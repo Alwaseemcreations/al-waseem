@@ -6,13 +6,13 @@
   "@graph": [
     {
       "@type": "TravelAgency",
-      "@id": "https://alwaseemcreations.github.io/al-waseem/#organization",
+      "@id": "{{ root_url }}#organization",
       "name": "AL WASEEM GLOBAL SOLUTIONS",
       "alternateName": "Al Waseem Global Solutions",
       "slogan": "Your Bridge to Global Connections",
-      "url": "https://alwaseemcreations.github.io/al-waseem/",
-      "logo": "https://alwaseemcreations.github.io/al-waseem/assets/logo.png",
-      "image": "https://alwaseemcreations.github.io/al-waseem/assets/og-image.jpg",
+      "url": "{{ root_url }}",
+      "logo": "{{ root_url }}assets/logo.png",
+      "image": "{{ root_url }}assets/og-image.jpg",
       "description": "Travel and international education services company providing Egypt visa assistance (Visa on Arrival with OK to Board, sticker and student visas), flight reservations and ticketing, Study in Egypt admission support, student travel packages, Egypt tour packages, hotel reservations and airport transfers, particularly between Nigeria and Egypt.",
       "email": "alwaseemglobalsolutions@gmail.com",
       "telephone": "+2348149945127",
@@ -28,25 +28,25 @@
         "@type": "OfferCatalog",
         "name": "Travel and education services",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Visa Assistance", "url": "https://alwaseemcreations.github.io/al-waseem/#visa" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flight Reservations and Ticketing", "url": "https://alwaseemcreations.github.io/al-waseem/#flights" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Study in Egypt Admission Assistance", "url": "https://alwaseemcreations.github.io/al-waseem/#study" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Student Travel Package", "url": "https://alwaseemcreations.github.io/al-waseem/#student-package" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Tour Packages", "url": "https://alwaseemcreations.github.io/al-waseem/#packages" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hotel Reservations", "url": "https://alwaseemcreations.github.io/al-waseem/#hotels" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airport Pickup and Transfers in Egypt", "url": "https://alwaseemcreations.github.io/al-waseem/#tourism" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Travel Consultation", "url": "https://alwaseemcreations.github.io/al-waseem/#tourism" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Sightseeing and Excursions", "url": "https://alwaseemcreations.github.io/al-waseem/#tours" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Visa Assistance", "url": "{{ root_url }}egypt-visa/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flight Reservations and Ticketing", "url": "{{ root_url }}flights/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Study in Egypt Admission Assistance", "url": "{{ root_url }}study-in-egypt/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Student Travel Package", "url": "{{ root_url }}study-in-egypt/#student-package" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Tour Packages", "url": "{{ root_url }}egypt-tour-packages/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hotel Reservations", "url": "{{ root_url }}hotels/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airport Pickup and Transfers in Egypt", "url": "{{ root_url }}hotels/#transfers" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Travel Consultation", "url": "{{ root_url }}travel-consultation/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Sightseeing and Excursions", "url": "{{ root_url }}egypt-tour-packages/#excursions" } }
         ]
       }
     },
     {
       "@type": "WebSite",
-      "@id": "https://alwaseemcreations.github.io/al-waseem/#website",
-      "url": "https://alwaseemcreations.github.io/al-waseem/",
+      "@id": "{{ root_url }}#website",
+      "url": "{{ root_url }}",
       "name": "AL WASEEM Global Solutions",
       "inLanguage": "en-NG",
-      "publisher": { "@id": "https://alwaseemcreations.github.io/al-waseem/#organization" }
+      "publisher": { "@id": "{{ root_url }}#organization" }
     },
     {
       "@type": "WebPage",
@@ -55,8 +55,8 @@
       "name": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
       "inLanguage": "en-NG",
-      "isPartOf": { "@id": "https://alwaseemcreations.github.io/al-waseem/#website" },
-      "about": { "@id": "https://alwaseemcreations.github.io/al-waseem/#organization" }
+      "isPartOf": { "@id": "{{ root_url }}#website" },
+      "about": { "@id": "{{ root_url }}#organization" }
     }{% unless page.url == "/" or page.noindex %},
     {
       "@type": "BreadcrumbList",
@@ -69,7 +69,7 @@
       "@type": "Service",
       "name": {{ page.service | jsonify }},
       "url": "{{ canon }}",
-      "provider": { "@id": "https://alwaseemcreations.github.io/al-waseem/#organization" },
+      "provider": { "@id": "{{ root_url }}#organization" },
       "areaServed": [ { "@type": "Country", "name": "Nigeria" }, { "@type": "Country", "name": "Egypt" } ]
     }{% endif %}{% if page.faq %},
     {

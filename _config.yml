@@ -1,7 +1,8 @@
 # AL WASEEM GLOBAL SOLUTIONS - built automatically by GitHub Pages (Jekyll).
 title: AL WASEEM Global Solutions
-url: "https://alwaseemcreations.github.io"
-baseurl: "/al-waseem"
+# The site address. To change domain, edit these two lines (and the CNAME file).
+url: "https://alwaseemglobal.com.ng"
+baseurl: ""
 exclude:
   - project-docs
   - README.md

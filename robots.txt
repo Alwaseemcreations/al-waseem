@@ -1,7 +1,4 @@
-# Note: search engines only read robots.txt at the root of the host
-# (https://alwaseemcreations.github.io/robots.txt). This copy is kept for
-# reference; submit the sitemap directly in Google Search Console.
 User-agent: *
 Allow: /
 
-Sitemap: https://alwaseemcreations.github.io/al-waseem/sitemap.xml
+Sitemap: https://alwaseemglobal.com.ng/sitemap.xml
