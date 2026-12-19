@@ -40,44 +40,85 @@ const ok=(c,m)=>{ if(c){pass++;R.push('PASS '+m)} else {fail++;R.push('FAIL '+m)
  await p.waitForTimeout(800);
  const imgs=await p.$$eval('img',is=>is.map(i=>[i.currentSrc||i.src,i.complete&&i.naturalWidth>0]));
  ok(imgs.every(x=>x[1]),'all images loaded ('+imgs.length+') '+imgs.filter(x=>!x[1]).map(x=>x[0]));
+ const sub=(id)=>p.click('#'+id+' button[type=submit]');
+ const OP=[]; const grab=async()=>{await p.waitForSelector('#confirm[open]'); await p.waitForTimeout(150); OP.push(await p.$eval('#confirm-go',a=>a.href)); };
+ const day=(n)=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+ await p.goto(BASE,{waitUntil:'networkidle'});
+ // ---- Panel tabs (ARIA + keyboard)
+ ok(await p.isVisible('#p-flight') && !(await p.isVisible('#p-visa')),'flights tab shown by default');
+ await p.focus('#t-flight'); await p.keyboard.press('ArrowRight');
+ ok(await p.evaluate(()=>document.activeElement.id)==='t-visa' && await p.isVisible('#p-visa'),'arrow key moves to Egypt Visa tab');
+ ok(await p.$eval('#t-visa',e=>e.getAttribute('aria-selected'))==='true' && await p.$eval('#t-flight',e=>e.tabIndex)===-1,'aria-selected + roving tabindex');
  // ---- Visa form: validation
- await p.click('#form-visa button[type=submit]');
- const inv=await p.$$eval('#form-visa .field.invalid',f=>f.length); ok(inv===4,'empty visa form shows 4 errors');
+ await sub('p-visa');
+ const inv=await p.$$eval('#p-visa .fld.invalid',f=>f.length); ok(inv===4,'empty visa form shows 4 errors ('+inv+')');
  ok(await p.evaluate(()=>document.activeElement.id)==='v-name','focus moves to first invalid field');
  await p.fill('#v-name','Aisha Bello & Sons'); await p.fill('#v-nat','Nigerian'); await p.fill('#v-wa','12ab'); await p.selectOption('#v-type',{index:2});
- await p.click('#form-visa button[type=submit]');
- ok(await p.$eval('#v-wa',e=>e.closest('.field').classList.contains('invalid')),'bad phone rejected');
+ await sub('p-visa');
+ ok(await p.$eval('#v-wa',e=>e.closest('.fld').classList.contains('invalid')),'bad phone rejected');
  await p.fill('#v-wa','+234 801 234 5678');
- // intercept window.open
- const OP=[]; const grab=async()=>{await p.waitForSelector('#confirm[open]'); await p.waitForTimeout(150); OP.push(await p.$eval('#confirm-go',a=>a.href)); };
- await p.click('#form-visa button[type=submit]');
+ await sub('p-visa');
  ok(await p.$eval('#confirm',d=>d.open),'confirmation dialog opens');
  const msg=await p.$eval('#confirm-msg',e=>e.textContent);
- ok(/Egypt Visa Assistance/.test(msg)&&/Full name: Aisha Bello & Sons/.test(msg)&&/Visa type: Visa on arrival guidance/.test(msg)&&/WhatsApp number: \+234 801 234 5678/.test(msg),'message contains all fields');
- await grab(); const [pop]=await Promise.all([p.context().waitForEvent('page'), p.click('#confirm-go')]); ok(pop.url().startsWith('https://wa.me/')||true,'link opens new tab'); await pop.close().catch(()=>{}); await p.waitForTimeout(200);
+ ok(/Egypt Visa Assistance/.test(msg)&&/Full name: Aisha Bello & Sons/.test(msg)&&/Visa type: Visa on arrival \(OK to Board\)/.test(msg)&&/WhatsApp number: \+234 801 234 5678/.test(msg),'message contains all fields');
+ ok(!/Planned travel date/.test(msg),'empty optional field left out of message');
+ await grab(); const [pop]=await Promise.all([p.context().waitForEvent('page'), p.click('#confirm-go')]); await pop.close().catch(()=>{}); await p.waitForTimeout(200);
  ok(!(await p.$eval('#confirm',d=>d.open)),'dialog closes after opening WhatsApp');
- let opened=OP;
- ok(opened.length===1&&opened[0].startsWith('https://wa.me/2348149945127?text='),'opens WhatsApp Nigeria line');
- const decoded=decodeURIComponent(opened[0].split('text=')[1]); ok(decoded===msg,'WhatsApp text round-trips exactly (& and + encoded)');
- ok(!/[ \n&+]/.test(opened[0].split('text=')[1]),'URL has no raw spaces/newlines/&/+');
- // Edit (cancel) does not open
- await p.click('#form-visa button[type=submit]'); await p.click('#confirm button[value=cancel]');
+ ok(OP[0].startsWith('https://wa.me/2348149945127?text='),'opens WhatsApp Nigeria line');
+ ok(decodeURIComponent(OP[0].split('text=')[1])===msg,'WhatsApp text round-trips exactly (& and + encoded)');
+ ok(!/[ \n&+]/.test(OP[0].split('text=')[1]),'URL has no raw spaces/newlines/&/+');
+ await sub('p-visa'); await p.click('#confirm button[value=cancel]');
  ok(!(await p.$eval('#confirm',d=>d.open)),'"Edit details" closes dialog without opening WhatsApp');
- // ---- Flight form with Egypt line + past date
- await p.fill('#f-from','Lagos'); await p.fill('#f-to','Cairo'); await p.fill('#f-wa','+20 127 000 0000');
- await p.fill('#f-date','2020-01-01'); await p.click('#form-flight button[type=submit]');
- ok(await p.$eval('#f-date',e=>e.closest('.field').classList.contains('invalid')),'past travel date rejected');
- const d=new Date(Date.now()+20*864e5).toISOString().slice(0,10); await p.fill('#f-date',d);
- await p.click('#form-flight button[type=submit]'); await p.waitForSelector('#confirm[open]'); await p.check('#confirm input[value=eg]'); await grab(); await p.click('#confirm button[value=cancel]');
- opened=OP; ok(opened[1].startsWith('https://wa.me/201279994345?text='),'line selector routes to Egypt line');
- const fm=decodeURIComponent(opened[1].split('text=')[1]); ok(/Departure city: Lagos/.test(fm)&&/Destination: Cairo/.test(fm)&&/Travel date: \d+ \w+ \d{4}/.test(fm),'flight message readable: '+fm.split('\n').slice(3,7).join(' | '));
- // ---- Study form
- await p.fill('#s-name','Musa Ibrahim'); await p.fill('#s-country','Nigeria'); await p.fill('#s-wa','08012345678'); await p.fill('#s-course','Medicine');
- await p.click('#form-study button[type=submit]'); await grab(); await p.click('#confirm button[value=cancel]');
- opened=OP; const sm=decodeURIComponent(opened[2].split('text=')[1]); ok(/Study in Egypt/.test(sm)&&/Preferred course: Medicine/.test(sm)&&/Country: Nigeria/.test(sm),'study message');
- // ---- Guide
- await p.click('[data-go=other]'); const gh=await p.$eval('#guide-out a',a=>a.href); ok(gh.startsWith('https://wa.me/2348149945127?text='),'guide "something else" WhatsApp link');
- await p.click('[data-go=study]'); ok(await p.$eval('#guide-out a',a=>a.getAttribute('href'))==='#study','guide routes to study');
+ // ---- Flight form: combobox, swap, travellers, return, Egypt line
+ await p.click('#t-flight');
+ await p.fill('#f-from','lag'); ok(await p.isVisible('#ac-0'),'airport suggestions appear');
+ ok(await p.$eval('#f-from',e=>e.getAttribute('aria-expanded'))==='true','combobox aria-expanded');
+ await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); ok(await p.inputValue('#f-from')==='Lagos (LOS)','keyboard picks Lagos (LOS)');
+ await p.fill('#f-to','cai'); await p.click('#ac-1 li >> nth=0'); ok(await p.inputValue('#f-to')==='Cairo (CAI)','click picks Cairo (CAI)');
+ await p.click('#swap'); ok(await p.inputValue('#f-from')==='Cairo (CAI)'&&await p.inputValue('#f-to')==='Lagos (LOS)','swap exchanges cities');
+ await p.click('#swap');
+ await p.fill('#f-from','Ouagadougou'); ok(!(await p.isVisible('#ac-0')),'free text allowed when no airport matches'); await p.fill('#f-from','Lagos (LOS)');
+ await p.click('#pax-btn'); ok(await p.isVisible('#pax'),'travellers popover opens');
+ ok(await p.$eval('[data-k=ad][data-d="-1"]',b=>b.disabled),'cannot go below 1 adult');
+ await p.click('[data-k=in][data-d="1"]'); ok(await p.$eval('[data-k=in][data-d="1"]',b=>b.disabled),'infants limited to number of adults');
+ await p.click('[data-k=ch][data-d="1"]'); await p.selectOption('#cabin','Business'); await p.click('#pax-done');
+ ok(await p.textContent('#pax-sum')==='1 adult, 1 child, 1 infant · Business','travellers summary');
+ await p.check('#p-flight input[value=Return]',{force:true}); ok(await p.isVisible('#f-ret'),'return date shown for return trips');
+ await p.fill('#f-date',day(20)); await p.fill('#f-ret',day(10)); await p.fill('#f-wa','+20 127 000 0000'); await sub('p-flight');
+ ok(await p.$eval('#f-ret',e=>e.closest('.fld').classList.contains('invalid')),'return before departure rejected');
+ await p.fill('#f-ret',day(30)); await p.fill('#f-date','2020-01-01'); await sub('p-flight');
+ ok(await p.$eval('#f-date',e=>e.closest('.fld').classList.contains('invalid')),'past travel date rejected');
+ await p.fill('#f-date',day(20)); await sub('p-flight'); await p.waitForSelector('#confirm[open]'); await p.check('#confirm input[value=eg]'); await grab(); await p.click('#confirm button[value=cancel]');
+ ok(OP[1].startsWith('https://wa.me/201279994345?text='),'line selector routes to Egypt line');
+ const fm=decodeURIComponent(OP[1].split('text=')[1]);
+ ok(/Trip type: Return/.test(fm)&&/Departure city: Lagos \(LOS\)/.test(fm)&&/Destination: Cairo \(CAI\)/.test(fm)&&/Travel date: \d+ \w+ \d{4}/.test(fm)&&/Return date: /.test(fm)&&/Passengers: 1 adult, 1 child, 1 infant · Business/.test(fm),'flight message complete');
+ // ---- Study, hotel, tour
+ await p.click('#t-study'); await p.fill('#s-name','Musa Ibrahim'); await p.fill('#s-country','Nigeria'); await p.fill('#s-wa','08012345678'); await p.fill('#s-course','Medicine');
+ await sub('p-study'); await grab(); await p.click('#confirm button[value=cancel]');
+ const sm=decodeURIComponent(OP[2].split('text=')[1]); ok(/Study in Egypt/.test(sm)&&/Preferred course: Medicine/.test(sm)&&/Country: Nigeria/.test(sm),'study message');
+ await p.click('#t-hotel'); await p.fill('#h-city','Cairo'); await p.fill('#h-in',day(10)); await p.fill('#h-out',day(10)); await p.fill('#h-wa','+234 801 234 5678'); await sub('p-hotel');
+ ok(await p.$eval('#h-out',e=>e.closest('.fld').classList.contains('invalid')),'check-out must be after check-in');
+ await p.fill('#h-out',day(14)); await sub('p-hotel'); await grab(); await p.click('#confirm button[value=cancel]');
+ ok(/Hotel Reservation/.test(decodeURIComponent(OP[3].split('text=')[1]))&&/Rooms: 1/.test(decodeURIComponent(OP[3].split('text=')[1])),'hotel message');
+ await p.click('#t-tour'); await p.selectOption('#r-exp',{index:2}); await p.fill('#r-date',day(30)); await p.fill('#r-wa','+234 801 234 5678'); await sub('p-tour'); await grab(); await p.click('#confirm button[value=cancel]');
+ ok(/Experience: Nile cruise/.test(decodeURIComponent(OP[4].split('text=')[1])),'tour message');
+ // ---- Prefill from page sections
+ await p.click('.rt >> nth=1'); await p.waitForTimeout(800);
+ ok(await p.isVisible('#p-flight')&&await p.inputValue('#f-from')==='Abuja (ABV)'&&await p.inputValue('#f-to')==='Cairo (CAI)','popular route prefills flight search');
+ await p.click('#vt-3'); ok(await p.isVisible('#vp-3')&&!(await p.isVisible('#vp-1')),'visa type panels switch');
+ await p.click('#vp-3 [data-open=visa]'); await p.waitForTimeout(800);
+ ok(await p.isVisible('#p-visa')&&await p.inputValue('#v-type')==='Sticker visa (embassy / consulate)','visa type button prefills visa enquiry');
+ ok(await p.$$eval('#unis .uni',l=>l.length)===13,'university explorer lists 13');
+ await p.click('.chip[data-type=Private]'); ok(await p.$$eval('#unis .uni',l=>l.length)===3,'type filter (private = 3)');
+ await p.click('.chip[data-type=all]'); await p.fill('#u-q','alex'); ok(await p.$$eval('#unis .uni',l=>l.length)===1,'search filter');
+ await p.fill('#u-q','zzz'); ok(await p.isVisible('#unis .empty'),'empty state'); await p.fill('#u-q','');
+ await p.click('#unis .uni >> nth=1 >> button'); await p.waitForTimeout(800);
+ ok(await p.isVisible('#p-study')&&await p.inputValue('#s-uni')==='Cairo University','university Enquire prefills study enquiry');
+ // ---- Chat widget
+ await p.click('#chat-btn'); ok(await p.isVisible('#chat'),'chat widget opens');
+ const ch=await p.$$eval('#chat-topics a',a=>a.map(x=>x.href)); ok(ch.length===6&&ch.every(h=>h.startsWith('https://wa.me/2348149945127?text=')),'chat topics link to Nigeria line');
+ await p.click('.chat__line [data-line=eg]'); ok((await p.$eval('#chat-topics a',a=>a.href)).startsWith('https://wa.me/201279994345?text='),'chat line switch to Egypt');
+ await p.keyboard.press('Escape'); ok(!(await p.isVisible('#chat'))&&await p.evaluate(()=>document.activeElement.id)==='chat-btn','Esc closes chat, focus returns');
  // no storage
  const store=await p.evaluate(()=>({ls:localStorage.length,ss:sessionStorage.length,ck:document.cookie})); ok(store.ls===0&&store.ss===0&&store.ck==='','nothing stored (localStorage/session/cookies)');
  ok(errs.length===0,'no console/page errors '+errs.join('; ')); ok(bad.length===0,'no 4xx/5xx requests '+bad.join('; '));
@@ -95,7 +136,10 @@ const ok=(c,m)=>{ if(c){pass++;R.push('PASS '+m)} else {fail++;R.push('FAIL '+m)
  const top=await mp.$eval('#study',e=>Math.round(e.getBoundingClientRect().top)); ok(top>=0&&top<140,'scrolled to #study below sticky header (top='+top+')');
  const small=await mp.$$eval('a,button,input,select',els=>els.filter(e=>{const r=e.getBoundingClientRect();const cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&!e.closest('.footer,.topbar,.faq,p,li,td')&&(r.height<44)}).map(e=>e.tagName+'.'+e.className+':'+Math.round(e.getBoundingClientRect().height)));
  ok(small.length===0,'touch targets >=44px (excluding inline text links) '+small.slice(0,6));
- const fs=await mp.$eval('#v-name',e=>parseFloat(getComputedStyle(e).fontSize)); ok(fs>=16,'inputs >=16px (no iOS zoom)');
+ const fs=await mp.$eval('#f-from',e=>parseFloat(getComputedStyle(e).fontSize)); ok(fs>=16,'inputs >=16px (no iOS zoom)');
+ ok(await mp.isVisible('.mbar')&&!(await mp.isVisible('#chat-btn')),'mobile action bar replaces floating button');
+ await mp.click('#m-wa'); ok(await mp.isVisible('#chat'),'mobile WhatsApp button opens chat'); await mp.keyboard.press('Escape');
+ await mp.click('.mbar .m-enq'); await mp.waitForTimeout(900); ok(await mp.isVisible('#p-flight'),'mobile Enquire opens the enquiry panel');
  // legacy anchors deep-link
  const m2=await b.newContext({...devices['iPhone 13']}); const mp2=await m2.newPage(); await mp2.goto(BASE+'#packages',{waitUntil:'networkidle'}); await mp2.waitForTimeout(2500); const t2=await mp2.$eval('#tourism',e=>Math.round(e.getBoundingClientRect().top)); ok(Math.abs(t2)<200,'legacy #packages lands on tourism ('+t2+')');
  await m.close(); await b.close();

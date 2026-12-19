@@ -25,24 +25,34 @@ A single-page website at the **same address** (`https://alwaseemcreations.github
 | Section | Anchor | Notes |
 |---|---|---|
 | Top bar: both phone numbers and email | — | Email is hidden on small phones (it still appears in the menu, contact section and footer) |
-| Header: SVG logo, navigation, Call and WhatsApp buttons | — | Collapses to a hamburger menu below 1060 px |
-| Hero: tagline, H1, call to action, independence notice | `#hero` | Cairo skyline image, about 39 KB on phones |
-| Three **equal** primary service tiles | — | Visa · Flights · Study |
-| Services overview | `#services` | Lists all 5 services |
-| **Egypt Visa Assistance**: 4 categories, what we do / cannot do, official-source notice, **form** | `#visa` | Form: full name, nationality, WhatsApp number, visa type |
-| **Flight Reservations & Tickets**: domestic and international, reservation vs ticket table, **form** | `#flights` | Form: departure city, destination, travel date, WhatsApp number |
-| **Study in Egypt**: 4-step process, official portal link, universities, non-affiliation notice, **form** | `#study` | Form: full name, country, WhatsApp number, preferred course |
-| Hotels & Tours (secondary) | `#tourism` (also `#packages`, `#hotels`, `#tours`) | WhatsApp enquiry buttons only. No prices or inclusions. |
+| Header: SVG logo, navigation, Call and WhatsApp buttons | — | Collapses to a hamburger menu below 1080 px |
+| Hero with the **tabbed enquiry panel**: Flights · Egypt Visa · Study in Egypt · Hotels · Tours | `#hero`, panel `#guide` | Booking-style search panel; each tab is a short form that ends in WhatsApp |
+| Fact strip | — | WhatsApp lines in both countries, all visa types, reservations and tickets, university applications |
+| Services: five photo cards | `#services` | Each card jumps to its section |
+| **Egypt Visa Assistance**: visa-type switcher (tourist, visa on arrival / OK to Board, sticker, student) with "documents usually requested" and "how we help" lists | `#visa` | Each type has a button that opens the visa tab with that type already selected |
+| **Flight Reservations & Tickets**: 8 popular-route cards, what we arrange, reservation vs ticket table | `#flights` | A route card fills in the flight search (e.g. Lagos (LOS) → Cairo (CAI)) |
+| **Study in Egypt**: 4-step timeline and a **university explorer** (13 universities, search, Public / Al-Azhar / Private filter, official website links) | `#study` | "Enquire" on a university opens the study tab with that university filled in |
+| Hotels & Tours | `#tourism` (also `#packages`, `#hotels`, `#tours`) | Destination tags and buttons that open the Hotels or Tours tab. No prices. |
 | How It Works | `#how` | 4 steps |
-| Why AL WASEEM | `#why` | 6 points, all verifiable. No statistics or reviews. |
-| Interactive enquiry guide | `#guide` | Routes the visitor to the right form |
-| About | `#about` | Includes the "not an embassy, government authority, university or airline" statement |
-| FAQ (9 questions) | `#faq` | Mirrored in FAQPage structured data |
+| Why AL WASEEM | `#why` | 4 points, all verifiable. No statistics or reviews. |
+| About | `#about` | |
+| FAQ (7 questions) | `#faq` | Mirrored in FAQPage structured data |
 | Contact: Nigeria, Egypt and email | `#contact` | Both numbers have WhatsApp and Call buttons |
 | Footer: privacy notice and service terms | `#privacy`, `#terms` | Collapsible |
-| Floating WhatsApp button and enquiry confirmation dialog | — | The dialog lets the customer choose the Nigeria or Egypt line |
+| WhatsApp chat widget | — | Floating button opens a small chat card with 6 topics and a Nigeria / Egypt line switch |
+| Mobile action bar | — | On phones: Call · WhatsApp · Enquire, fixed at the bottom of the screen |
 
-**Enquiry flow:** customer fills in a form → validation → a **"Review your enquiry"** dialog shows the exact message → the customer chooses the Nigeria or Egypt line → WhatsApp opens with the message pre-filled through the official `https://wa.me/<number>?text=` format. **Nothing is stored, sent or logged by the website.** There is no backend, database, login or cookie, and analytics stay off until you enable them.
+**Enquiry panel fields**
+
+| Tab | Required | Optional / extras |
+|---|---|---|
+| Flights | departure city, destination, travel date, WhatsApp number | one way / return with return date, travellers (adults, children, infants) and cabin class, airport suggestions with IATA codes, swap button |
+| Egypt Visa | full name, nationality, visa type, WhatsApp number | planned travel date |
+| Study in Egypt | full name, country, preferred course, WhatsApp number | level of study, preferred university |
+| Hotels | city, check-in, check-out, WhatsApp number | guests, rooms |
+| Tours | experience, preferred date, WhatsApp number | travellers |
+
+**Enquiry flow:** customer fills in a tab of the enquiry panel → validation → a **"Review your enquiry"** dialog shows the exact message → the customer chooses the Nigeria or Egypt line → WhatsApp opens with the message pre-filled through the official `https://wa.me/<number>?text=` format. **Nothing is stored, sent or logged by the website.** There is no backend, database, login or cookie, and analytics stay off until you enable them.
 
 ---
 
@@ -63,12 +73,12 @@ al-waseem/
 │   ├── logo.png             ← raster logo used in structured data
 │   ├── mark.svg             ← "A" monogram only
 │   ├── og-image.jpg         ← 1200×630 social-share image
-│   ├── fonts/               ← Plus Jakarta Sans + Fraunces (self-hosted, 62 KB total)
+│   ├── fonts/               ← Outfit (headings) + Plus Jakarta Sans (text), self-hosted, 59 KB total
 │   └── img/                 ← 7 photos × 2–3 sizes, WebP
 └── project-docs/            ← reports, tests, Lighthouse results (NOT published)
 ```
 
-Total first load on a phone: **283 KB** (before GitHub's compression). The old site loaded about 2.5 MB of images plus Font Awesome.
+Total page weight measured by Lighthouse on a phone: **463 KB** (before GitHub's compression), most of it photos. The old site loaded about 2.5 MB of images plus Font Awesome.
 
 ---
 
@@ -107,37 +117,42 @@ Total first load on a phone: **283 KB** (before GitHub's compression). The old s
 
 ## 4. Testing results
 
-### 4.1 Automated functional tests: **66 / 66 passed**
+### 4.1 Automated functional tests: **97 / 97 passed**
 Script: `project-docs/test-results/site-tests.js` (Playwright).
 
 - **SEO:** title length, description length, canonical, one H1, JSON-LD parses, schema types, FAQ schema equals the visible FAQ
 - **Anchors:** all 17 anchors exist (including every legacy anchor), every internal link resolves, no duplicate IDs
 - **Images:** all have alt text and width/height, and all 10 load
 - **Links:** every `wa.me` link uses a valid number and correct encoding, `tel:` and `mailto:` links are valid, `target=_blank` links use `rel=noopener`
+- **Enquiry panel:** tabs switch with mouse and arrow keys, with correct `aria-selected` and roving focus
 - **Forms:**
-  - an empty form shows 4 errors and moves focus to the first field
-  - invalid phone numbers and past travel dates are rejected
-  - the confirmation dialog appears and contains every field
+  - an empty visa form shows 4 errors and moves focus to the first field
+  - invalid phone numbers, past dates, a return date before departure and a check-out before check-in are rejected
+  - the review dialog appears and contains every filled field; empty optional fields are left out
   - the WhatsApp text survives encoding and decoding exactly, including `&` and `+`
-  - "Edit details" closes without opening WhatsApp, "Open WhatsApp" is a normal link so pop-up blockers cannot stop it
+  - "Edit details" closes without opening WhatsApp; "Open WhatsApp" is a normal link so pop-up blockers cannot stop it
   - the Egypt line selector works
-  - the flight date is formatted as "8 January 2027"
+  - all five tabs (flights, visa, study, hotels, tours) produce a correct message
+- **Flight search:** airport suggestions appear, can be picked by keyboard or mouse, free text is still allowed, swap works, the travellers counter enforces at least 1 adult and no more infants than adults
+- **Prefill:** a popular route, a visa type button and a university "Enquire" button each open the right tab with the right values
+- **University explorer:** lists 13, filters by type and by search, shows an empty state
+- **Chat widget:** opens, has 6 topics on the Nigeria line, switches to the Egypt line, closes on Esc and returns focus
 - **Privacy:** no localStorage, sessionStorage or cookies are created
 - **Errors:** no console errors, no failed requests, no 4xx/5xx responses
 - **Keyboard:** the skip link is the first Tab stop; the mobile menu opens, sets `aria-expanded`, closes on Esc and on link tap, and traps focus
-- **Mobile:** touch targets are at least 44 px, inputs use a 16 px font (no iOS zoom), and the legacy `#packages` deep link works
+- **Mobile:** touch targets are at least 44 px, inputs use a 16 px font (no iOS zoom), the bottom action bar replaces the floating button and its WhatsApp and Enquire buttons work, and the legacy `#packages` deep link works
 
 ### 4.2 Lighthouse (Lighthouse 13, local server)
 | | Performance | Accessibility | Best Practices | SEO | LCP | CLS | Page weight |
 |---|---|---|---|---|---|---|---|
-| **Mobile** (slow 4G, mid-range phone) | **99** | **100** | **100** | **100** | 2.0 s | 0.025 | 283 KB |
-| **Desktop** | **100** | **100** | **100** | **100** | 0.5 s | 0.023 | 348 KB |
+| **Mobile** (slow 4G, mid-range phone) | **97** | **100** | **100** | **100** | 2.6 s | 0 | 463 KB |
+| **Desktop** | **100** | **100** | **100** | **100** | 0.6 s | 0 | 500 KB |
 
 The full reports are `project-docs/test-results/lighthouse-*.html`. The only remaining suggestions are about caching and compression, and they come from the local test server. GitHub Pages applies gzip and caching automatically.
 
 ### 4.3 Devices and browsers
 - **Tested** with the Chromium engine in Pixel 7 (Android), iPhone 13 (Safari user agent and viewport), 820 px tablet and 1440 px desktop profiles. There was no horizontal overflow and no layout errors.
-- **Not tested on real Safari or Firefox engines** (they aren't available in this environment). The code uses only widely supported features: CSS grid, `<dialog>` (Safari 15.4+, Firefox 98+, Chrome 37+), `<details>` and WebP (all current browsers). Very old browsers fall back to a simple confirm box. **Please open the preview on your own iPhone and Android phone before approving.**
+- **Not tested on real Safari or Firefox engines** (they aren't available in this environment). The code uses only widely supported features: CSS grid, `<dialog>` (Safari 15.4+, Firefox 98+, Chrome 37+), `<details>` and WebP (all current browsers). Very old browsers without `<dialog>` go straight to WhatsApp. **Please open the preview on your own iPhone and Android phone before approving.**
 - **Colour contrast:** all text meets WCAG AA (4.5:1 or higher).
 
 ---
@@ -152,28 +167,35 @@ The full reports are `project-docs/test-results/lighthouse-*.html`. The only rem
 1. *Design tokens:* all colours, fonts, radii and shadows live in `:root`. **Change the brand colours here only.**
 2. *Base:* typography, buttons, focus styles, skip link.
 3. *Header and navigation:* sticky header and mobile drawer.
-4. *Hero:* background image with a green overlay, and the three equal tiles.
-5. *Services overview.*
-6. *Service sections* (visa, flights, study) and the form card.
-7. *Secondary services.*
-8. *How It Works, Why, enquiry guide.*
-9. *About, FAQ, contact.*
-10. *Footer, policies, floating button, dialog, consent banner.*
+4. *Hero and enquiry panel:* tabs, form grid, airport suggestions, travellers popover.
+5. *Services:* photo cards.
+6. *Visa:* visa-type switcher and checklists.
+7. *Flights:* popular routes and the comparison table.
+8. *Study:* timeline and university explorer.
+9. *Hotels & Tours, How It Works, Why, FAQ, contact.*
+10. *Footer, chat widget, mobile action bar, dialog, consent banner.*
 
-Responsive breakpoints are at 1060, 960, 900, 860, 700, 560 and 520 px. Reduced-motion preferences are respected.
+Responsive breakpoints are at 1080, 960, 900, 860, 700, 600, 560 and 520 px. Reduced-motion preferences are respected.
 
-**Icons:** an inline SVG sprite at the top of `<body>`. Use one with `<svg class="i"><use href="#i-phone"/></svg>`. The available names are: plane, graduation-cap, bed-double, stamp, landmark, ticket, phone, mail, map-pin, check, arrow-right, menu, x, shield-check, clock, file-text, message-circle, help-circle, calendar, lock, compass, sun-medium, globe, users, info, layers, whatsapp.
+**Icons:** an inline SVG sprite at the top of `<body>`. Use one with `<svg class="i"><use href="#i-phone"/></svg>`. The available names are: arrow-left-right, plane, graduation-cap, bed-double, stamp, landmark, ticket, phone, mail, map-pin, check, arrow-right, menu, x, shield-check, clock, file-text, message-circle, help-circle, calendar, lock, compass, sun-medium, globe, users, info, layers, whatsapp.
 
 **JavaScript (bottom of the file):**
-- `CONFIG`: the **only place to edit** WhatsApp numbers, the default line per form and the GA4 ID.
+- **Data you can edit** (top of the script):
+  - `CONFIG`: WhatsApp numbers, the default line and the GA4 ID.
+  - `AIRPORTS`: `[code, city, country]` used for flight suggestions. Add a line to add an airport.
+  - `ROUTES`: the popular-route cards, as pairs of airport codes.
+  - `UNIS`: `[name, city, type, website]` for the university explorer. The type must be `Public`, `Al-Azhar` or `Private`.
+  - `TOPICS`: the chat widget's topic buttons and their opening messages.
 - Drawer: open and close, Esc, focus trap, `aria-expanded`.
+- `tabs()`: accessible tabs (arrow keys, Home, End) for the enquiry panel and the visa types.
+- `openPanel()`: any element with `data-open="flight|visa|study|hotel|tour"` opens that tab and scrolls to it; `data-visa`, `data-uni`, `data-from` and `data-to` pre-fill fields.
+- Airport combobox: ARIA combobox with keyboard support; free text is allowed for cities not in the list.
 - `waUrl(line, text)`: builds `https://wa.me/<digits>?text=<encodeURIComponent(text)>`.
-- Validation: required fields, phone numbers (8–15 digits, `+`, spaces, dashes and brackets allowed), travel date of today or later.
+- Validation: required fields, phone numbers (8–15 digits, `+`, spaces, dashes and brackets allowed), dates of today or later, return after departure, check-out after check-in.
 - Form submit: builds the message and shows the `<dialog>`. Its "Open WhatsApp" control is a normal link whose address updates with the chosen line, so pop-up blockers and in-app browsers cannot stop it.
-- Enquiry guide: maps each option to a section or to WhatsApp.
-- `track()`: sends GA4 events only if analytics is enabled and accepted. The events are `whatsapp_click`, `call_click`, `email_click`, `form_start`, `form_submit_whatsapp`, `guide_select` and `service_view`.
+- `track()`: sends GA4 events only if analytics is enabled and accepted. The events are `whatsapp_click`, `call_click`, `email_click`, `panel_tab`, `chat_open`, `form_start`, `form_submit_whatsapp` and `service_view`.
 
-**Forms are plain HTML.** To add a field, copy a `<div class="field">…</div>` block. The `name` attribute becomes the label in the WhatsApp message.
+**Forms are plain HTML.** To add a field, copy a `<div class="fld">…</div>` block. The `name` attribute becomes the label in the WhatsApp message.
 
 **FAQ:** when you edit a question in the HTML, edit the same text in the `FAQPage` block of the JSON-LD in `<head>`. They must match.
 
@@ -234,11 +256,13 @@ All edits can be done in the GitHub web editor: open the file → pencil icon �
 | Task | What to edit |
 |---|---|
 | Change a WhatsApp number | `CONFIG.whatsapp` in the script **and** the static `wa.me/...` links (search for `2348149945127` or `201279994345`) and the `tel:` links |
-| Route a form to the Egypt line by default | `CONFIG.defaultLine`: set `"Study in Egypt": "eg"`, for example |
+| Make the Egypt line the default | `CONFIG.defaultLine`: set it to `"eg"` |
+| Add an airport, popular route or university | `AIRPORTS`, `ROUTES` or `UNIS` at the top of the script |
 | Fix the verification code | Delete the wrong `google-site-verification` line in `<head>` |
 | Change brand colours | `:root` tokens at the top of `<style>` |
 | Replace a photo with your own | Export your photo as WebP at **800×600** (and 480×360) for service images, or 1600×1000, 1024×768 and 640×800 for the hero. Use the same file names in `assets/img/` and update the `alt` text. Free tool: https://squoosh.app |
 | Add an FAQ | Copy a `<details>` block in `#faq` **and** add the matching entry to the JSON-LD `FAQPage` |
+| Change visa document checklists | The `vp-1` … `vp-4` panels in `#visa` |
 | Update the sitemap date | Change `<lastmod>` in `sitemap.xml` after significant content changes |
 | Enable analytics | Section 8 |
 
@@ -248,7 +272,8 @@ Avoid: renaming or removing the section IDs listed in 3.1, moving the site to an
 
 ## 10. Image and font credits and licences
 - **Photos:** Unsplash, under the Unsplash License (free for commercial use, no attribution required). They are placeholders, and the footer says so. Image IDs: hero `1572252009286-268acec5ca0a`, visa `1539650116574-8efeb43e2750`, flights `1436491865332-7a61a109cc05`, study `1541339907198-e08756dedf3f`, hotels `1566073771259-6a8506099945`, tours `1503177119275-0aa32b3a9368`, about `1556388158-158ea5ccacbd`. The photographers' names weren't recorded because Unsplash's pages couldn't be browsed from this environment.
-- **Fonts:** Plus Jakarta Sans and Fraunces, SIL Open Font License, self-hosted.
+- **Fonts:** Outfit and Plus Jakarta Sans, SIL Open Font License, self-hosted.
+- **University links:** each university's own official website. Listing a university does not imply a partnership.
 - **Icons:** Lucide (ISC licence). WhatsApp glyph from Simple Icons (CC0). The WhatsApp name and logo are trademarks of Meta and are used only to identify the chat channel.
 - **Logo:** traced from your supplied PNG files.
 

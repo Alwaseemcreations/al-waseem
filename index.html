@@ -7,8 +7,9 @@
 <!-- =====================================================================
      AL WASEEM GLOBAL SOLUTIONS — single-page website
      Hosting: GitHub Pages — https://alwaseemcreations.github.io/al-waseem/
-     Structure: one HTML file with embedded CSS + JS; images, logo and fonts in /assets.
-     Edit contact details and WhatsApp routing in the CONFIG object near the end of this file.
+     One HTML file with embedded CSS + JavaScript; images, logo and fonts in /assets.
+     Contact numbers, WhatsApp routing, airports, routes and universities are edited
+     in the DATA / CONFIG section near the end of this file.
      ===================================================================== -->
 
 <title>Egypt Visa, Flights &amp; Study in Egypt | AL WASEEM Global Solutions</title>
@@ -19,13 +20,13 @@
 <meta name="format-detection" content="telephone=no">
 
 <!-- Google Search Console verification.
-     Both tags are kept on purpose: the first is the original code (June 2026); the second is the
-     later, possibly mistyped version. An unmatched tag is ignored by Google. Once you confirm the
-     exact code in Search Console (Settings > Ownership verification), keep only that one. -->
+     Both tags are kept on purpose: the first is the original code (June 2026), the second the
+     later, possibly mistyped version. Google ignores a tag that does not match. Once the exact
+     code is confirmed in Search Console (Settings > Ownership verification), keep only that one. -->
 <meta name="google-site-verification" content="yCwC2DzSWVgzUV1KIp03nUsmvmSLjEffkry-ozKtowk">
 <meta name="google-site-verification" content="yCwCDzSWvgzUV1K1p03nUsmvmSLjEffkry-ozKtowk">
 
-<!-- Open Graph / social previews -->
+<!-- Social previews -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AL WASEEM Global Solutions">
 <meta property="og:title" content="AL WASEEM Global Solutions — Egypt Visa, Flights &amp; Study in Egypt">
@@ -41,16 +42,15 @@
 <meta name="twitter:description" content="Egypt visa assistance, flight reservations and Study in Egypt admission support between Nigeria and Egypt.">
 <meta name="twitter:image" content="https://alwaseemcreations.github.io/al-waseem/assets/og-image.jpg">
 
-<!-- Icons -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 
-<!-- Performance: preload the body font and the hero image -->
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-640.webp" imagesrcset="assets/img/hero-640.webp 640w, assets/img/hero-1024.webp 1024w, assets/img/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 
-<!-- Structured data (only verified business facts) -->
+<!-- Structured data (verified business facts only) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,8 +82,8 @@
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Visa Assistance", "url": "https://alwaseemcreations.github.io/al-waseem/#visa" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flight Reservations and Ticketing", "url": "https://alwaseemcreations.github.io/al-waseem/#flights" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Study in Egypt Admission Assistance", "url": "https://alwaseemcreations.github.io/al-waseem/#study" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hotel Reservations", "url": "https://alwaseemcreations.github.io/al-waseem/#tourism" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Tourism and Travel Experiences", "url": "https://alwaseemcreations.github.io/al-waseem/#tourism" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hotel Reservations", "url": "https://alwaseemcreations.github.io/al-waseem/#hotels" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Egypt Tours and Travel Experiences", "url": "https://alwaseemcreations.github.io/al-waseem/#tours" } }
         ]
       }
     },
@@ -99,12 +99,10 @@
       "@type": "FAQPage",
       "@id": "https://alwaseemcreations.github.io/al-waseem/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "Is AL WASEEM an embassy, a government office or an airline?", "acceptedAnswer": { "@type": "Answer", "text": "No. AL WASEEM GLOBAL SOLUTIONS is an independent travel and education services company. We help you prepare and follow official processes, but visas are issued by the Egyptian authorities, admission is granted by universities, and tickets are governed by airlines." } },
-        { "@type": "Question", "name": "Can you guarantee that my Egypt visa will be approved?", "acceptedAnswer": { "@type": "Answer", "text": "No one can honestly guarantee a visa. Decisions are made by the Egyptian authorities and depend on your nationality, documents and circumstances. We help you choose the right route and prepare a complete, accurate application." } },
         { "@type": "Question", "name": "Do Nigerian passport holders need a visa for Egypt?", "acceptedAnswer": { "@type": "Answer", "text": "In general, yes. The right route depends on your situation. It may be an embassy (sticker) visa, an airline pre-clearance with a visa issued on arrival, or a student visa after admission. Rules can change, so contact us with your details and we will explain the current options." } },
-        { "@type": "Question", "name": "What does “OK to Board” mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is a pre-clearance that some airlines require before they allow certain passport holders to board a flight to Egypt. It is not itself a visa; entry is still decided by Egyptian immigration on arrival. We explain when it applies and help with the airline’s requirements." } },
+        { "@type": "Question", "name": "What does “OK to Board” mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is a pre-clearance that some airlines require before they allow certain passport holders to board a flight to Egypt. We check whether it applies to you, book the right flight and hotel, and handle the airline’s pre-clearance request." } },
         { "@type": "Question", "name": "What is the difference between a flight reservation and a ticket?", "acceptedAnswer": { "@type": "Answer", "text": "A reservation holds a proposed itinerary for a limited time and cannot be used to fly. A ticket is issued after payment and confirmation, and is what you travel with. We provide both on request and always confirm fares at the time of quotation." } },
-        { "@type": "Question", "name": "Can you help me get admission to a university in Egypt?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We help you understand your options, prepare your documents and submit your application through the official channel, including the Ministry of Higher Education’s Study in Egypt portal where it applies. The admission decision is made by the university." } },
+        { "@type": "Question", "name": "Can you help me get admission to a university in Egypt?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We help you understand your options, prepare your documents and submit your application through the official channel, including the Ministry of Higher Education’s Study in Egypt portal where it applies." } },
         { "@type": "Question", "name": "Should I send my passport or certificates through this website?", "acceptedAnswer": { "@type": "Answer", "text": "No. The website forms only collect a few basic details to start the conversation. If documents are needed, we will request them privately after speaking with you." } },
         { "@type": "Question", "name": "Is the information I type into the forms stored?", "acceptedAnswer": { "@type": "Answer", "text": "No. The forms do not send or save anything. They prepare a WhatsApp message on your own device, which you review and choose whether to send." } },
         { "@type": "Question", "name": "How can I contact AL WASEEM?", "acceptedAnswer": { "@type": "Answer", "text": "WhatsApp or call us on +234 814 994 5127 (Nigeria) or +20 127 999 4345 (Egypt), or email alwaseemglobalsolutions@gmail.com." } }
@@ -116,305 +114,353 @@
 
 <style>
 /* =====================================================================
-   1. DESIGN TOKENS
+   1. TOKENS
    ===================================================================== */
+@font-face{font-family:"Outfit";src:url(assets/fonts/outfit.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(assets/fonts/fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
-  --green:#0B5D3B;          /* primary — Forest Green */
-  --green-deep:#073D27;     /* dark surfaces */
-  --emerald:#0E7A4F;        /* accent / hover (5.3:1 on white) */
-  --mint:#E8F3EC;           /* tinted surfaces */
-  --ivory:#FAF7F0;          /* section background */
-  --white:#FFFFFF;
-  --gold:#C9A55A;           /* decorative lines only */
-  --gold-on-dark:#D9B76A;   /* text on dark green */
-  --gold-on-light:#7A5E1C;  /* text on ivory/white */
-  --ink:#1F2A24;            /* body text */
-  --muted:#56615A;          /* secondary text */
-  --line:#E4E1D8;
+  --green:#0B5D3B;        /* Forest Green — primary */
+  --green-dk:#073D27;     /* dark surfaces */
+  --green-xdk:#052B1C;    /* footer / top bar */
+  --emerald:#0E7A4F;      /* hover / links */
+  --mint:#E9F4EE;         /* tinted surfaces */
+  --ivory:#F7F5EF;        /* alternate section background */
+  --gold:#C9A55A;         /* focus ring / thin accents */
+  --gold-lt:#E2C78A;      /* accent text on dark green */
+  --ink:#16211B; --muted:#55615A; --line:#E3E6E2;
   --wa:#25D366; --wa-ink:#0B3B2A;
-  --radius:14px; --radius-sm:10px;
-  --shadow:0 10px 30px rgba(7,61,39,.08);
-  --shadow-lg:0 24px 60px rgba(7,61,39,.16);
-  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --wrap:1180px;
-  --header-h:72px;
+  --r:12px; --r-lg:18px;
+  --sh:0 8px 24px rgba(5,43,28,.08);
+  --sh-lg:0 24px 60px rgba(5,43,28,.20);
+  --head:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --wrap:1200px; --hh:72px;
 }
 
 /* =====================================================================
    2. BASE
    ===================================================================== */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 10px);-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;font-family:var(--font);font-size:1rem;line-height:1.65;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+body{margin:0;font:400 1rem/1.6 var(--body);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--emerald)}
-a:hover{color:var(--green)}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.18;color:var(--green-deep);margin:0 0 .6em;letter-spacing:-.01em}
-h1{font-size:clamp(2rem,4.6vw,3.35rem)}
-h2{font-size:clamp(1.65rem,3.2vw,2.4rem)}
-h3{font-size:1.22rem}
-h4{font-size:1rem;margin:0 0 .5em}
-p{margin:0 0 1em}
-ul{margin:0;padding:0}
+a{color:var(--emerald)} a:hover{color:var(--green)}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.12;color:var(--green-dk);margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em} ul,ol{margin:0;padding:0}
+button,input,select{font:inherit;color:inherit}
 svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:absolute;left:-999px;top:8px;z-index:1000;background:var(--green);color:#fff;padding:10px 16px;border-radius:8px}
 .skip:focus{left:8px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
-.section{padding:clamp(64px,9vw,104px) 0}
-.section--ivory{background:var(--ivory)}
-.section--mint{background:var(--mint)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-on-light);margin-bottom:14px}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
-.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}
-.head{max-width:720px;margin-bottom:44px}
-.head--center{text-align:center;margin-inline:auto}
-.head--center .lead{margin-inline:auto}
-.head--center .eyebrow::after{content:"";width:28px;height:2px;background:var(--gold)}
+.wrap{width:min(100% - 36px,var(--wrap));margin-inline:auto}
+.sec{padding:clamp(60px,8vw,100px) 0}
+.sec--alt{background:var(--ivory)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:36px}
+.sec-head>div{max-width:680px}
+.sec-head p{margin:0}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid transparent;font:600 .95rem/1.2 var(--font);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn--primary{background:var(--green);color:#fff}
-.btn--primary:hover{background:var(--emerald);color:#fff}
-.btn--wa{background:var(--wa);color:var(--wa-ink)}
-.btn--wa:hover{background:#3ddc78;color:var(--wa-ink)}
-.btn--ghost{background:transparent;color:var(--green);border-color:var(--green)}
-.btn--ghost:hover{background:var(--green);color:#fff}
-.btn--light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
-.btn--light:hover{background:#fff;color:var(--green-deep)}
-.btn--sm{min-height:44px;padding:9px 16px;font-size:.88rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:10px;border:2px solid transparent;font:700 .95rem/1.2 var(--body);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn--primary{background:var(--green);color:#fff} .btn--primary:hover{background:var(--emerald);color:#fff}
+.btn--wa{background:var(--wa);color:var(--wa-ink)} .btn--wa:hover{background:#3ddc78;color:var(--wa-ink)}
+.btn--line{background:#fff;color:var(--green);border-color:var(--green)} .btn--line:hover{background:var(--green);color:#fff}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)} .btn--ghost:hover{background:#fff;color:var(--green-dk)}
+.btn--sm{min-height:44px;padding:9px 16px;font-size:.9rem}
 .btn--block{width:100%}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
 
 /* =====================================================================
-   3. HEADER & NAVIGATION
+   3. HEADER
    ===================================================================== */
-.topbar{background:var(--green-deep);color:#dfe9e3;font-size:.84rem}
-.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end;padding:7px 0}
-.topbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.topbar a:hover{color:var(--gold-on-dark)}
-.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-.header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);gap:20px}
-.brand{display:flex;align-items:center;flex:none;min-height:48px}
-.brand img{height:46px;width:auto}
-.nav{display:flex;align-items:center;gap:4px}
-.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:8px}
-.nav a:hover{color:var(--green);background:var(--mint)}
-.header-cta{display:flex;gap:10px;align-items:center}
-.menu-btn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);cursor:pointer}
+.topbar{background:var(--green-xdk);color:#cfe0d6;font-size:.84rem}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;padding:7px 0}
+.topbar .grp{display:flex;flex-wrap:wrap;gap:4px 20px}
+.topbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:28px}
+.topbar a:hover{color:var(--gold-lt)}
+.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--hh);gap:18px}
+.brand{display:flex;align-items:center;min-height:48px;flex:none}
+.brand img{height:48px;width:auto}
+.nav{display:flex;gap:2px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--mint);color:var(--green)}
+.hcta{display:flex;gap:8px;align-items:center}
+.menu-btn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green);cursor:pointer}
 .menu-btn svg{width:24px;height:24px}
-.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer{position:fixed;inset:0;z-index:80;display:none}
 .drawer.open{display:block}
-.drawer__scrim{position:absolute;inset:0;background:rgba(7,61,39,.45)}
-.drawer__panel{position:absolute;top:0;right:0;height:100%;width:min(86vw,360px);background:#fff;padding:22px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;box-shadow:var(--shadow-lg)}
-.drawer__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.drawer__panel a.nl{display:block;padding:14px 8px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:1.05rem}
+.drawer__scrim{position:absolute;inset:0;background:rgba(5,43,28,.5)}
+.drawer__panel{position:absolute;top:0;right:0;height:100%;width:min(86vw,360px);background:#fff;padding:20px;display:flex;flex-direction:column;overflow-y:auto}
+.drawer__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.drawer__panel a.nl{display:block;padding:14px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:1.05rem}
 .drawer__panel .btns{margin-top:18px;flex-direction:column}
-@media (max-width:1060px){.nav{display:none}.menu-btn{display:inline-flex}.header-cta .btn--ghost{display:none}}
-@media (max-width:560px){.header-cta .btn--wa span{display:none}.header-cta .btn--wa{width:48px;padding:0}.brand img{height:40px}.topbar .wrap{justify-content:center;gap:4px 16px}.topbar{font-size:.8rem}.topbar .t-email{display:none}.topbar .lbl{display:none}}
+@media (max-width:1080px){.nav{display:none}.menu-btn{display:inline-flex}.hcta .btn--line{display:none}}
+@media (max-width:600px){.hcta .btn--wa{display:none}.brand img{height:42px}.topbar .t-hide{display:none}.topbar .wrap{justify-content:center}}
 
 /* =====================================================================
-   4. HERO
+   4. HERO + ENQUIRY PANEL
    ===================================================================== */
-.hero{position:relative;color:#fff;background:var(--green-deep);isolation:isolate;overflow:hidden}
-.hero picture,.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(7,61,39,.95) 0%,rgba(7,61,39,.86) 42%,rgba(7,61,39,.45) 100%)}
-.hero__inner{padding:clamp(64px,10vw,120px) 0 clamp(150px,16vw,190px)}
-.hero .eyebrow{color:var(--gold-on-dark)}
-.hero .eyebrow::before{background:var(--gold-on-dark)}
-.hero h1{color:#fff;max-width:18ch}
-.hero .lead{color:#E3EEE8;max-width:56ch;font-size:1.12rem}
-.hero .btns{margin-top:28px}
-.hero__note{margin-top:22px;font-size:.88rem;color:#CFE0D6;display:flex;gap:8px;align-items:flex-start;max-width:60ch}
-/* Three equal primary service tiles, overlapping the hero */
-.tiles{position:relative;z-index:2;margin-top:calc(-1 * clamp(110px,12vw,140px))}
-.tiles__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tile{background:#fff;border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow-lg);border-top:4px solid var(--green);display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
-.tile:hover{transform:translateY(-3px);color:var(--ink)}
-.tile__icon{width:48px;height:48px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center}
-.tile__icon svg{width:24px;height:24px}
-.tile h2{font-size:1.3rem;margin:4px 0 0}
-.tile p{margin:0;color:var(--muted);font-size:.95rem}
-.tile .more{margin-top:auto;font-weight:700;color:var(--emerald);display:inline-flex;align-items:center;gap:6px;padding-top:6px}
-@media (max-width:860px){.tiles__grid{grid-template-columns:1fr}.tile{flex-direction:row;flex-wrap:wrap;align-items:center}.tile>div{flex:1 1 200px}.tile .more{margin-top:0}}
+.hero{position:relative;isolation:isolate;color:#fff;background:var(--green-dk)}
+.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,43,28,.72) 0%,rgba(5,43,28,.55) 45%,rgba(5,43,28,.9) 100%)}
+.hero__in{padding:clamp(44px,7vw,88px) 0 clamp(36px,5vw,64px)}
+.hero h1{color:#fff;max-width:20ch;margin-bottom:.35em}
+.hero .lead{color:#e4efe8;max-width:58ch;margin-bottom:28px}
+.hero .tag{display:inline-block;font:600 1rem var(--head);color:var(--gold-lt);margin-bottom:12px}
+
+.panel{background:#fff;color:var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:#fafbfa;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:0 20px;border:0;border-bottom:3px solid transparent;background:none;font:700 .95rem var(--body);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab svg{width:20px;height:20px}
+.tab:hover{color:var(--green)}
+.tab[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green);background:#fff}
+.tabpanel{padding:20px 22px 22px}
+.tabpanel[hidden]{display:none}
+.row{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media (max-width:900px){.row>*{grid-column:span 6}.row>.c12,.row>.full{grid-column:span 12}}
+@media (max-width:560px){.row>*{grid-column:span 12}.row>.half{grid-column:span 6}}
+.fld{position:relative}
+.fld label,.fld .lbl{display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select,.pax-btn{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #C5CDC8;border-radius:10px;font:600 1rem var(--body);color:var(--ink);background:#fff}
+.fld input::placeholder{color:#7d8882;font-weight:500}
+.fld input:focus,.fld select:focus,.pax-btn:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(11,93,59,.18)}
+.fld .err{display:none;font-size:.8rem;color:#A12622;margin-top:4px;font-weight:600}
+.fld.invalid input,.fld.invalid select{border-color:#A12622}
+.fld.invalid .err{display:block}
+.opt{font-weight:500;color:#6b766f}
+.seg{display:inline-flex;background:var(--mint);border-radius:10px;padding:4px;gap:4px;margin-bottom:14px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:12px 18px;border-radius:8px;font-weight:700;font-size:.9rem;color:var(--green)}
+.seg input:checked+span{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.seg input:focus-visible+span{outline:3px solid var(--gold)}
+.route{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:end}
+.swap{width:44px;height:52px;border:1.5px solid #C5CDC8;border-radius:10px;background:#fff;color:var(--green);cursor:pointer;display:grid;place-items:center}
+.swap:hover{background:var(--mint)}
+.swap svg{width:20px;height:20px}
+/* Airport autocomplete */
+.ac{position:absolute;left:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh-lg);z-index:30;max-height:300px;overflow-y:auto;list-style:none;padding:6px;display:none;width:max(100%,280px)}
+.ac.show{display:block}
+.ac li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer}
+.ac li[aria-selected="true"],.ac li:hover{background:var(--mint)}
+.ac small{color:var(--muted)} .ac .code{font:700 .85rem var(--head);color:var(--green)}
+/* Travellers popover */
+.pax-btn{text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pax-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pax{position:absolute;right:0;top:100%;margin-top:4px;width:min(320px,88vw);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-lg);z-index:30;padding:14px;display:none}
+.pax.show{display:block}
+.pax .pr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.pax .pr small{display:block;color:var(--muted);font-size:.78rem;font-weight:500}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;font-size:1.2rem;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:20px;text-align:center;font-weight:700}
+.pax select{margin-top:12px;width:100%;min-height:44px;border:1.5px solid #C5CDC8;border-radius:10px;padding:8px 10px;font-weight:600;background:#fff}
+.pax .done{margin-top:12px}
+.sub .btn{min-height:52px}
+.sub-end{grid-column:9 / span 4}
+#ret-wrap[hidden]+#pax-wrap{grid-column:span 5}
+.pnote{margin:14px 0 0;font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+@media (max-width:900px){.row>.sub,.row>.sub-end{grid-column:span 12}#ret-wrap[hidden]+#pax-wrap{grid-column:span 6}}
+@media (max-width:560px){.tabpanel{padding:16px}#ret-wrap[hidden]+#pax-wrap{grid-column:span 12}}
+
+.facts{background:var(--green-dk);color:#dce9e1;border-top:1px solid rgba(255,255,255,.08)}
+.facts ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:16px 0;font-size:.92rem}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{color:var(--gold-lt)}
 
 /* =====================================================================
-   5. SERVICES OVERVIEW
+   5. SERVICES (photo cards)
    ===================================================================== */
-.overview{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-.svc-list{display:grid;gap:12px}
-.svc-list a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);text-decoration:none;color:var(--ink);background:#fff;transition:border-color .2s,background .2s}
-.svc-list a:hover{border-color:var(--green);background:var(--mint)}
-.svc-list .tag{margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-on-light)}
-.svc-list .ic{width:40px;height:40px;border-radius:10px;background:var(--mint);color:var(--green);display:grid;place-items:center;flex:none}
-@media (max-width:860px){.overview{grid-template-columns:1fr}}
+.svc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.scard{grid-column:span 2;position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff;text-decoration:none;isolation:isolate;background:var(--green-dk)}
+.scard.wide{grid-column:span 3;min-height:260px}
+.scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.scard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,43,28,0) 25%,rgba(5,43,28,.92) 100%)}
+.scard:hover img{transform:scale(1.04)}
+.scard .in{padding:22px}
+.scard h3{color:#fff;font-size:1.45rem;margin-bottom:6px}
+.scard p{margin:0 0 12px;color:#e3eee8;font-size:.95rem}
+.scard .go{font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--gold-lt)}
+.scard:hover{color:#fff}
+@media (max-width:900px){.scard,.scard.wide{grid-column:span 6;min-height:250px}}
 
 /* =====================================================================
-   6. SERVICE SECTIONS (visa / flights / study)
+   6. VISA
    ===================================================================== */
-.svc{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:start}
-.svc--flip{grid-template-columns:.85fr 1.15fr}
-.svc--flip .svc__main{order:2}
-.svc__media{border-radius:var(--radius);overflow:hidden;margin-bottom:28px;aspect-ratio:4/3;background:var(--mint)}
-.svc__media img{width:100%;height:100%;object-fit:cover}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px}
-.section--ivory .card{background:#fff}
-.card h3{font-family:var(--font);font-size:1.02rem;font-weight:700;margin-bottom:6px;color:var(--green-deep);display:flex;gap:8px;align-items:center}
-.card p{margin:0;font-size:.93rem;color:var(--muted)}
-.ticks{list-style:none;display:grid;gap:10px;margin:18px 0}
-.ticks li{display:flex;gap:10px;align-items:flex-start}
-.ticks svg{color:var(--emerald);margin-top:4px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
-.split>div{border-radius:var(--radius-sm);padding:18px 20px}
-.split .yes{background:var(--mint)}
-.split .no{background:#F5F1E6}
-.split h3{font-family:var(--font);font-size:.95rem;font-weight:700;margin-bottom:8px}
-.split ul{list-style:none;display:grid;gap:6px;font-size:.92rem}
-.split li{padding-left:18px;position:relative}
-.split li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green)}
-.split .no li::before{background:var(--gold-on-light)}
-.notice{display:flex;gap:12px;align-items:flex-start;background:#fff;border-left:4px solid var(--gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;font-size:.9rem;color:var(--muted);margin:20px 0}
-.section--ivory .notice{background:#fff}
-.notice svg{color:var(--gold-on-light);margin-top:3px}
-.notice p{margin:0}
-.compare{width:100%;border-collapse:collapse;margin:20px 0;font-size:.93rem;background:#fff;border-radius:var(--radius-sm);overflow:hidden}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:960px){.two{grid-template-columns:1fr}}
+.pic{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--mint)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.vtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.vtab{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.92rem;color:var(--green-dk);cursor:pointer}
+.vtab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.vpanel{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.vpanel[hidden]{display:none}
+.vpanel h3{margin-bottom:6px}
+.vpanel .for{color:var(--muted);margin-bottom:14px}
+.vcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:600px){.vcols{grid-template-columns:1fr}}
+.vcols h4{font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:8px}
+.check{list-style:none;display:grid;gap:7px;font-size:.94rem}
+.check li{display:flex;gap:9px;align-items:flex-start}
+.check svg{color:var(--emerald);margin-top:3px}
+.vpanel .btns{margin-top:18px}
+.small{font-size:.85rem;color:var(--muted)}
+
+/* =====================================================================
+   7. FLIGHTS
+   ===================================================================== */
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:10px}
+.rt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s;min-height:72px}
+.rt:hover{border-color:var(--green);box-shadow:var(--sh)}
+.rt .cities{font-weight:700;color:var(--green-dk);display:block}
+.rt .codes{font:700 .85rem var(--head);color:var(--muted);letter-spacing:.06em}
+.rt svg{color:var(--green);width:20px;height:20px}
+.compare{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:.94rem;background:#fff;border:1px solid var(--line)}
 .compare th,.compare td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-.compare thead th{background:var(--green);color:#fff;font-weight:600}
-.compare tbody th{font-weight:600;color:var(--green-deep);width:28%}
-.steps{counter-reset:s;list-style:none;display:grid;gap:14px;margin:20px 0;padding:0}
-.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
-.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
-.steps strong{display:block;color:var(--green-deep)}
-.unis{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;list-style:none}
-.unis li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:600;color:var(--green-deep)}
-@media (max-width:960px){.svc,.svc--flip{grid-template-columns:1fr}.svc--flip .svc__main{order:0}}
-@media (max-width:560px){.cards,.split{grid-template-columns:1fr}.compare tbody th{width:auto}}
-
-/* Enquiry form card */
-.form-card{position:sticky;top:calc(var(--header-h) + 20px);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:clamp(22px,3vw,30px);border-top:5px solid var(--green)}
-.form-card h3{font-size:1.35rem;margin-bottom:4px}
-.form-card .sub{color:var(--muted);font-size:.92rem;margin-bottom:18px}
-.field{margin-bottom:14px}
-.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--green-deep)}
-.field input,.field select{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid #CBD2CC;border-radius:10px;font:500 1rem var(--font);color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
-.field input:focus,.field select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(11,93,59,.18)}
-.field .hint{display:block;font-size:.8rem;color:var(--muted);margin-top:5px}
-.field .err{display:none;font-size:.82rem;color:#A12622;margin-top:5px;font-weight:600}
-.field.invalid input,.field.invalid select{border-color:#A12622}
-.field.invalid .err{display:block}
-.form-privacy{display:flex;gap:8px;font-size:.8rem;color:var(--muted);margin:14px 0 0}
-.form-privacy svg{color:var(--emerald);margin-top:2px}
+.compare thead th{background:var(--mint);color:var(--green-dk)}
+.compare tbody th{color:var(--green-dk);width:30%}
+.flist{list-style:none;display:grid;gap:10px;margin:18px 0}
+.flist li{display:flex;gap:10px;align-items:flex-start}
+.flist svg{color:var(--green);margin-top:3px}
 
 /* =====================================================================
-   7. SECONDARY SERVICES (hotels & tourism)
+   8. STUDY
    ===================================================================== */
-.second{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.xcard{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.xcard__img{aspect-ratio:16/9;background:var(--mint)}
-.xcard__img img{width:100%;height:100%;object-fit:cover}
-.xcard__body{padding:24px;display:flex;flex-direction:column;gap:6px;flex:1}
-.xcard__body p{color:var(--muted);margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:4px 0 16px}
-.chips li{background:var(--ivory);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;color:var(--green-deep)}
-.xcard .btns{margin-top:auto}
-@media (max-width:860px){.second{grid-template-columns:1fr}}
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 48px}
+.timeline li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.timeline .ic{width:42px;height:42px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;margin-bottom:12px}
+.timeline .ic svg{width:22px;height:22px}
+.timeline h3{font-size:1.05rem;margin-bottom:4px}
+.timeline p{margin:0;font-size:.92rem;color:var(--muted)}
+@media (max-width:900px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.timeline{grid-template-columns:1fr}}
+.ux-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.ux-bar input{flex:1 1 240px;min-height:48px;border:1.5px solid #C5CDC8;border-radius:10px;padding:10px 14px;font-weight:600;background:#fff}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.9rem;color:var(--green-dk);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green-dk);border-color:var(--green-dk);color:#fff}
+.unis{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;list-style:none}
+.uni{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px}
+.uni h4{font-size:1.08rem;margin:0}
+.uni .meta{font-size:.86rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.uni .type{font-weight:700;color:var(--green)}
+.uni .acts{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center;justify-content:space-between}
+.uni .acts a{font-size:.9rem}
+.uni .acts button{background:none;border:0;padding:10px 0;font-weight:700;color:var(--green);cursor:pointer;font-size:.9rem;min-height:44px}
+.empty{padding:18px;color:var(--muted)}
 
 /* =====================================================================
-   8. HOW IT WORKS · WHY · GUIDE
+   9. HOTELS & TOURS · HOW · WHY · FAQ · CONTACT
    ===================================================================== */
-.dark{background:var(--green-deep);color:#E3EEE8}
-.dark h2,.dark h3{color:#fff}
-.dark .eyebrow{color:var(--gold-on-dark)}
-.dark .eyebrow::before,.dark .eyebrow::after{background:var(--gold-on-dark)}
-.dark .lead{color:#CFE0D6}
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;counter-reset:h;padding:0;margin:0}
-.how li{counter-increment:h;border-top:2px solid rgba(217,183,106,.5);padding-top:20px}
-.how li::before{content:"0" counter(h);display:block;font-family:var(--serif);font-size:2rem;color:var(--gold-on-dark);margin-bottom:8px}
-.how h3{font-family:var(--font);font-size:1.05rem;font-weight:700}
-.how p{font-size:.94rem;margin:0}
-@media (max-width:900px){.how{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.how{grid-template-columns:1fr}}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.why .card{padding:24px}
-.why .ic{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;margin-bottom:14px}
-.why .ic svg{width:22px;height:22px}
-@media (max-width:900px){.why{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.why{grid-template-columns:1fr}}
-.guide{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(24px,4vw,40px);text-align:center}
-.guide__opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.guide__opts button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#fff;font:600 .95rem var(--font);color:var(--green-deep);cursor:pointer;transition:border-color .2s,background .2s}
-.guide__opts button:hover,.guide__opts button[aria-pressed="true"]{border-color:var(--green);background:var(--mint)}
-.guide__opts svg{width:26px;height:26px;color:var(--green)}
-.guide__out{margin-top:22px;padding:18px;border-radius:var(--radius-sm);background:var(--ivory);text-align:left;display:none}
-.guide__out.show{display:block}
-.guide__out p{margin:0 0 12px}
-@media (max-width:700px){.guide__opts{grid-template-columns:repeat(2,1fr)}}
-
-/* =====================================================================
-   9. ABOUT · FAQ · CONTACT
-   ===================================================================== */
-.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
-.about__media{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;position:relative;background:var(--mint)}
-.about__media img{width:100%;height:100%;object-fit:cover}
-.about__media .badge{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(7,61,39,.92);color:#fff;padding:14px 16px;border-radius:12px;font-family:var(--serif);font-size:1.05rem}
-@media (max-width:900px){.about{grid-template-columns:1fr}}
-.faq{max-width:860px;margin-inline:auto}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:12px}
-.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;color:var(--green-deep);position:relative}
+.ht{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.htc{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.htc .pic{aspect-ratio:16/9;border-radius:0}
+.htc .in{padding:22px;display:flex;flex-direction:column}
+.htc p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 18px}
+.tags li{background:var(--mint);color:var(--green-dk);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:600}
+.htc .btns{margin-top:auto}
+@media (max-width:860px){.ht{grid-template-columns:1fr}}
+.dark{background:var(--green-dk);color:#dce9e1}
+.dark h2{color:#fff} .dark .lead{color:#cfe0d6}
+.how{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.how li{display:flex;gap:14px;align-items:flex-start}
+.how .ic{flex:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--gold-lt);display:grid;place-items:center}
+.how .ic svg{width:22px;height:22px}
+.how h3{font-size:1.05rem;color:#fff;margin-bottom:4px}
+.how p{margin:0;font-size:.92rem;color:#cfe0d6}
+@media (max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.how{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;list-style:none}
+.why li{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.why svg{color:var(--green);width:22px;height:22px;margin-top:2px;flex:none}
+.why b{display:block;color:var(--green-dk);font-family:var(--head);font-size:1.08rem;margin-bottom:2px}
+.why span{color:var(--muted);font-size:.95rem}
+@media (max-width:700px){.why{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font:700 1.08rem var(--head);color:var(--green-dk);position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:400;color:var(--green)}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6rem;font-weight:400;color:var(--green)}
 .faq details[open] summary::after{content:"\2212"}
-.faq .a{padding:0 20px 18px;color:var(--muted)}
-.faq .a p:last-child{margin:0}
-.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.ccard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:24px}
-.ccard h3{font-family:var(--font);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-on-dark);margin-bottom:10px}
-.ccard .big{font-size:1.2rem;overflow-wrap:anywhere;font-weight:700;color:#fff;margin-bottom:14px;word-break:break-word}
-.ccard .btns{gap:8px}
+.faq .a{padding:0 0 20px;color:var(--muted)}
+.faq .a p{margin:0}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:var(--r-lg);padding:22px}
+.cc h3{font:700 .8rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px}
+.cc .big{font:700 1.3rem var(--head);color:#fff;margin-bottom:14px;overflow-wrap:anywhere}
+.cc .big.sm{font-size:1.02rem}
 @media (max-width:900px){.contact{grid-template-columns:1fr}}
 
 /* =====================================================================
-   10. FOOTER · POLICIES · FLOATING BUTTON · DIALOG
+   10. FOOTER · CHAT WIDGET · MOBILE BAR · DIALOG
    ===================================================================== */
-.footer{background:#05301F;color:#C6D6CC;padding:56px 0 28px;font-size:.92rem}
-.footer a{color:#fff;text-decoration:none}
-.footer a:hover{color:var(--gold-on-dark);text-decoration:underline}
-.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;margin-bottom:36px}
-.footer h2{font-family:var(--font);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-on-dark);margin-bottom:14px}
+.footer{background:var(--green-xdk);color:#b9ccc0;padding:52px 0 26px;font-size:.92rem}
+.footer a{color:#fff;text-decoration:none} .footer a:hover{color:var(--gold-lt);text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:30px;margin-bottom:30px}
+.footer h2{font:700 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px}
 .footer ul{list-style:none;display:grid;gap:8px}
-.footer .logo{height:52px;width:auto;margin-bottom:14px}
-.policies{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:grid;gap:10px}
-.policies details{background:rgba(255,255,255,.04);border-radius:10px}
-.policies summary{cursor:pointer;padding:14px 16px;font-weight:700;color:#fff}
-.policies .a{padding:0 16px 14px;font-size:.88rem}
-.policies .a ul{list-style:disc;padding-left:20px;display:block}
-.policies .a li{margin-bottom:6px}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:24px;font-size:.84rem;color:#9FB5A8}
-@media (max-width:900px){.footer__grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.footer__grid{grid-template-columns:1fr}}
-.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:var(--wa-ink);text-decoration:none;font-weight:700;border-radius:999px;padding:12px 18px 12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22);min-height:56px}
-.fab svg{width:28px;height:28px}
-.fab:hover{color:var(--wa-ink);background:#3ddc78}
-@media (max-width:560px){.fab span{display:none}.fab{padding:14px;right:14px;bottom:14px}}
-dialog{border:none;border-radius:var(--radius);padding:0;width:min(94vw,520px);box-shadow:var(--shadow-lg);color:var(--ink)}
-dialog::backdrop{background:rgba(7,61,39,.55)}
-.dlg{padding:26px}
-.dlg h2{font-size:1.4rem;margin-bottom:6px}
-.dlg pre{white-space:pre-wrap;word-break:break-word;background:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:14px;font:500 .9rem/1.55 var(--font);max-height:42vh;overflow:auto;margin:14px 0}
-.dlg fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 16px}
-.dlg legend{font-weight:700;font-size:.88rem;padding:0 6px;color:var(--green-deep)}
+.footer .logo{height:54px;width:auto;margin-bottom:12px}
+.pol{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;display:grid;gap:8px}
+.pol details{background:rgba(255,255,255,.04);border-radius:10px}
+.pol summary{cursor:pointer;padding:13px 16px;font-weight:700;color:#fff}
+.pol .a{padding:0 16px 14px;font-size:.88rem}
+.pol .a ul{list-style:disc;padding-left:20px;display:block}
+.pol .a li{margin-bottom:6px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px;font-size:.84rem;color:#9db3a6}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+.chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;border:0;background:var(--wa);color:var(--wa-ink);box-shadow:0 10px 28px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+.chat-btn svg{width:32px;height:32px}
+.chat{position:fixed;right:20px;bottom:94px;z-index:61;width:min(360px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:var(--sh-lg);overflow:hidden;display:none}
+.chat.show{display:block}
+.chat__h{background:var(--green);color:#fff;padding:14px 12px 14px 18px;display:flex;gap:12px;align-items:center}
+.chat__h img{width:40px;height:40px;background:#fff;border-radius:50%;padding:6px}
+.chat__h b{display:block;font-family:var(--head);font-size:1.05rem}
+.chat__h small{color:#cfe0d6}
+.chat__h button{margin-left:auto;background:none;border:0;color:#fff;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
+.chat__b{padding:16px;background:#EFEAE2}
+.bubble{background:#fff;border-radius:0 12px 12px 12px;padding:12px 14px;font-size:.94rem;box-shadow:0 1px 1px rgba(0,0,0,.08);margin-bottom:12px}
+.chat__topics{display:grid;gap:8px}
+.chat__topics a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--green-dk);font-weight:700;font-size:.93rem;min-height:44px}
+.chat__topics a svg{color:#128C4B}
+.chat__topics a:hover{background:var(--mint)}
+.chat__line{display:flex;gap:6px;margin-top:12px;font-size:.84rem;align-items:center;flex-wrap:wrap;color:var(--ink)}
+.chat__line button{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.chat__line button[aria-pressed="true"]{background:var(--green);color:#fff}
+.mbar{display:none}
+@media (max-width:700px){
+  .chat-btn{display:none}
+  .chat{bottom:80px;right:12px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:10px;font-weight:700;font-size:.92rem;text-decoration:none;border:0;cursor:pointer}
+  .mbar .m-call{background:var(--mint);color:var(--green)}
+  .mbar .m-wa{background:var(--wa);color:var(--wa-ink)}
+  .mbar .m-enq{background:var(--green);color:#fff}
+  body{padding-bottom:72px}
+}
+dialog{border:none;border-radius:var(--r-lg);padding:0;width:min(94vw,520px);box-shadow:var(--sh-lg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,43,28,.55)}
+.dlg{padding:24px}
+.dlg h2{font-size:1.45rem;margin-bottom:4px}
+.dlg pre{white-space:pre-wrap;word-break:break-word;background:#EFEAE2;border-radius:10px;padding:14px;font:500 .9rem/1.55 var(--body);max-height:40vh;overflow:auto;margin:14px 0}
+.dlg fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 16px}
+.dlg legend{font-weight:700;font-size:.86rem;padding:0 6px;color:var(--green-dk)}
 .dlg label.r{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
 .dlg input[type=radio]{width:20px;height:20px;accent-color:var(--green)}
 .dlg .btns{justify-content:flex-end}
-.dlg .small{font-size:.82rem;color:var(--muted);margin:0}
-.consent{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;max-width:560px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:18px;display:none;font-size:.9rem}
+.consent{position:fixed;left:12px;right:12px;bottom:84px;z-index:70;max-width:540px;background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-lg);padding:18px;display:none;font-size:.9rem}
 .consent.show{display:block}
 .consent p{margin:0 0 12px}
 </style>
@@ -423,6 +469,7 @@ dialog::backdrop{background:rgba(7,61,39,.55)}
 <body>
 <!-- Icon sprite: Lucide (ISC licence) + WhatsApp glyph (Simple Icons, CC0) -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
 <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol>
 <symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
 <symbol id="i-bed-double" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/> <path d="M12 4v6"/> <path d="M2 18h20"/></symbol>
@@ -453,21 +500,21 @@ dialog::backdrop{background:rgba(7,61,39,.55)}
 </svg>
 <a class="skip" href="#main">Skip to main content</a>
 
-<!-- =================== TOP BAR =================== -->
+<!-- ================= TOP BAR ================= -->
 <div class="topbar">
   <div class="wrap">
-    <a href="tel:+2348149945127" data-track="call_click" data-label="nigeria_topbar"><svg class="i"><use href="#i-phone"/></svg> <span class="lbl">Nigeria</span> +234 814 994 5127</a>
-    <a href="tel:+201279994345" data-track="call_click" data-label="egypt_topbar"><svg class="i"><use href="#i-phone"/></svg> <span class="lbl">Egypt</span> +20 127 999 4345</a>
-    <a class="t-email" href="mailto:alwaseemglobalsolutions@gmail.com" data-track="email_click" data-label="topbar"><svg class="i"><use href="#i-mail"/></svg> alwaseemglobalsolutions@gmail.com</a>
+    <div class="grp">
+      <a href="tel:+2348149945127" data-track="call_click" data-label="ng_topbar"><svg class="i"><use href="#i-phone"/></svg> <span class="t-hide">Nigeria</span> +234 814 994 5127</a>
+      <a href="tel:+201279994345" data-track="call_click" data-label="eg_topbar"><svg class="i"><use href="#i-phone"/></svg> <span class="t-hide">Egypt</span> +20 127 999 4345</a>
+    </div>
+    <a class="t-hide" href="mailto:alwaseemglobalsolutions@gmail.com" data-track="email_click" data-label="topbar"><svg class="i"><use href="#i-mail"/></svg> alwaseemglobalsolutions@gmail.com</a>
   </div>
 </div>
 
-<!-- =================== HEADER =================== -->
+<!-- ================= HEADER ================= -->
 <header class="header">
   <div class="wrap">
-    <a class="brand" href="#hero" aria-label="AL WASEEM Global Solutions — home">
-      <img src="assets/logo.svg" alt="AL WASEEM Global Solutions" width="117" height="46">
-    </a>
+    <a class="brand" href="#hero" aria-label="AL WASEEM Global Solutions — home"><img src="assets/logo.svg" alt="AL WASEEM Global Solutions" width="122" height="48"></a>
     <nav class="nav" aria-label="Main">
       <a href="#visa">Egypt Visa</a>
       <a href="#flights">Flights</a>
@@ -477,20 +524,19 @@ dialog::backdrop{background:rgba(7,61,39,.55)}
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="header-cta">
-      <a class="btn btn--ghost btn--sm" href="tel:+2348149945127" data-track="call_click" data-label="nigeria_header"><svg class="i"><use href="#i-phone"/></svg> Call</a>
-      <a class="btn btn--wa btn--sm" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="header" aria-label="Chat with us on WhatsApp"><svg class="i"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+    <div class="hcta">
+      <a class="btn btn--line btn--sm" href="tel:+2348149945127" data-track="call_click" data-label="ng_header"><svg class="i"><use href="#i-phone"/></svg> Call us</a>
+      <a class="btn btn--wa btn--sm" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="header"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 
-<!-- Mobile navigation drawer -->
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__scrim" data-close></div>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer__top">
-      <img src="assets/logo.svg" alt="" width="102" height="40">
+      <img src="assets/logo.svg" alt="" width="107" height="42">
       <button class="menu-btn" type="button" data-close aria-label="Close menu" style="display:inline-flex"><svg><use href="#i-x"/></svg></button>
     </div>
     <a class="nl" href="#visa">Egypt Visa Assistance</a>
@@ -503,320 +549,352 @@ dialog::backdrop{background:rgba(7,61,39,.55)}
     <a class="nl" href="#contact">Contact</a>
     <div class="btns">
       <a class="btn btn--wa" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="menu"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp Us</a>
-      <a class="btn btn--primary" href="tel:+2348149945127" data-track="call_click" data-label="nigeria_menu"><svg class="i"><use href="#i-phone"/></svg> Call Nigeria</a>
-      <a class="btn btn--ghost" href="tel:+201279994345" data-track="call_click" data-label="egypt_menu"><svg class="i"><use href="#i-phone"/></svg> Call Egypt</a>
+      <a class="btn btn--primary" href="tel:+2348149945127" data-track="call_click" data-label="ng_menu"><svg class="i"><use href="#i-phone"/></svg> Call Nigeria</a>
+      <a class="btn btn--line" href="tel:+201279994345" data-track="call_click" data-label="eg_menu"><svg class="i"><use href="#i-phone"/></svg> Call Egypt</a>
     </div>
   </div>
 </div>
 
 <main id="main">
 
-<!-- =================== HERO =================== -->
+<!-- ================= HERO + ENQUIRY PANEL ================= -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
-  <picture>
-    <img class="hero__img" src="assets/img/hero-1024.webp" srcset="assets/img/hero-640.webp 640w, assets/img/hero-1024.webp 1024w, assets/img/hero-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="" fetchpriority="high">
-  </picture>
-  <div class="wrap hero__inner">
-    <p class="eyebrow">Your Bridge to Global Connections</p>
-    <h1 id="hero-title">Egypt Visa Assistance, Flight Reservations &amp; Study in Egypt</h1>
-    <p class="lead">AL WASEEM GLOBAL SOLUTIONS helps travellers and students move confidently between Nigeria, Egypt and beyond, with clear guidance, organised applications and quick responses on WhatsApp.</p>
-    <div class="btns">
-      <a class="btn btn--wa" href="#guide"><svg class="i"><use href="#i-whatsapp"/></svg> Start an Enquiry</a>
-      <a class="btn btn--light" href="tel:+2348149945127" data-track="call_click" data-label="nigeria_hero"><svg class="i"><use href="#i-phone"/></svg> Call +234 814 994 5127</a>
+  <img class="hero__bg" src="assets/img/hero-1024.webp" srcset="assets/img/hero-640.webp 640w, assets/img/hero-1024.webp 1024w, assets/img/hero-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="" fetchpriority="high">
+  <div class="wrap hero__in">
+    <span class="tag">Your Bridge to Global Connections</span>
+    <h1 id="hero-title">Egypt Visa, Flight Booking &amp; Study in Egypt</h1>
+    <p class="lead">Plan your trip or studies between Nigeria, Egypt and beyond. Tell us what you need below and continue with our team on WhatsApp.</p>
+
+    <div class="panel" id="guide">
+      <div class="tabs" role="tablist" aria-label="What do you need?">
+        <button class="tab" type="button" role="tab" id="t-flight" aria-controls="p-flight" aria-selected="true"><svg><use href="#i-plane"/></svg>Flights</button>
+        <button class="tab" type="button" role="tab" id="t-visa" aria-controls="p-visa" aria-selected="false" tabindex="-1"><svg><use href="#i-stamp"/></svg>Egypt Visa</button>
+        <button class="tab" type="button" role="tab" id="t-study" aria-controls="p-study" aria-selected="false" tabindex="-1"><svg><use href="#i-graduation-cap"/></svg>Study in Egypt</button>
+        <button class="tab" type="button" role="tab" id="t-hotel" aria-controls="p-hotel" aria-selected="false" tabindex="-1"><svg><use href="#i-bed-double"/></svg>Hotels</button>
+        <button class="tab" type="button" role="tab" id="t-tour" aria-controls="p-tour" aria-selected="false" tabindex="-1"><svg><use href="#i-compass"/></svg>Tours</button>
+      </div>
+
+      <!-- Flights -->
+      <div class="tabpanel" id="p-flight" role="tabpanel" aria-labelledby="t-flight"><form data-service="Flight Reservation" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Trip type">
+          <label><input type="radio" name="Trip type" value="One way" checked><span>One way</span></label>
+          <label><input type="radio" name="Trip type" value="Return"><span>Return</span></label>
+        </div>
+        <div class="row">
+          <div class="c5 full">
+            <div class="route">
+              <div class="fld"><label for="f-from">From</label><input id="f-from" name="Departure city" data-airport required autocomplete="off" placeholder="City or airport" maxlength="60"><span class="err">Enter a departure city.</span></div>
+              <button class="swap" type="button" id="swap" aria-label="Swap departure and destination"><svg><use href="#i-arrow-left-right"/></svg></button>
+              <div class="fld"><label for="f-to">To</label><input id="f-to" name="Destination" data-airport required autocomplete="off" placeholder="City or airport" maxlength="60"><span class="err">Enter a destination.</span></div>
+            </div>
+          </div>
+          <div class="fld c2 half"><label for="f-date">Depart</label><input id="f-date" name="Travel date" type="date" required><span class="err">Choose a date from today.</span></div>
+          <div class="fld c2 half" id="ret-wrap" hidden><label for="f-ret">Return</label><input id="f-ret" name="Return date" type="date"><span class="err">Must be after departure.</span></div>
+          <div class="fld c3" id="pax-wrap">
+            <span class="lbl" id="pax-l">Travellers &amp; class</span>
+            <button class="pax-btn" type="button" id="pax-btn" aria-expanded="false" aria-controls="pax" aria-labelledby="pax-l pax-sum"><span id="pax-sum">1 adult · Economy</span><svg class="i"><use href="#i-users"/></svg></button>
+            <input type="hidden" name="Passengers" id="pax-val" value="1 adult · Economy">
+            <div class="pax" id="pax" role="group" aria-label="Travellers and class">
+              <div class="pr"><div>Adults<small>12+ years</small></div><div class="step"><button type="button" data-k="ad" data-d="-1" aria-label="Fewer adults">−</button><output id="n-ad" aria-live="polite">1</output><button type="button" data-k="ad" data-d="1" aria-label="More adults">+</button></div></div>
+              <div class="pr"><div>Children<small>2–11 years</small></div><div class="step"><button type="button" data-k="ch" data-d="-1" aria-label="Fewer children">−</button><output id="n-ch" aria-live="polite">0</output><button type="button" data-k="ch" data-d="1" aria-label="More children">+</button></div></div>
+              <div class="pr"><div>Infants<small>Under 2</small></div><div class="step"><button type="button" data-k="in" data-d="-1" aria-label="Fewer infants">−</button><output id="n-in" aria-live="polite">0</output><button type="button" data-k="in" data-d="1" aria-label="More infants">+</button></div></div>
+              <label class="sr-only" for="cabin">Cabin class</label>
+              <select id="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select>
+              <button class="btn btn--primary btn--sm btn--block done" type="button" id="pax-done">Done</button>
+            </div>
+          </div>
+          <div class="fld c7"><label for="f-wa">Your WhatsApp number</label><input id="f-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
+          <div class="sub c5"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Get flight options</button></div>
+        </div>
+        <p class="pnote"><svg class="i"><use href="#i-ticket"/></svg> Reservations and issued tickets on request</p>
+      </form></div>
+
+      <!-- Visa -->
+      <div class="tabpanel" id="p-visa" role="tabpanel" aria-labelledby="t-visa" hidden><form data-service="Egypt Visa Assistance" novalidate>
+        <div class="row">
+          <div class="fld c4"><label for="v-name">Full name</label><input id="v-name" name="Full name" autocomplete="name" required maxlength="80"><span class="err">Enter your full name.</span></div>
+          <div class="fld c4"><label for="v-nat">Nationality</label><input id="v-nat" name="Nationality" list="nationalities" required maxlength="60" placeholder="e.g. Nigerian"><span class="err">Enter your nationality.</span></div>
+          <div class="fld c4"><label for="v-type">Visa type</label>
+            <select id="v-type" name="Visa type" required>
+              <option value="">Select visa type</option>
+              <option>Tourist visa</option>
+              <option>Visa on arrival (OK to Board)</option>
+              <option>Sticker visa (embassy / consulate)</option>
+              <option>Student visa</option>
+              <option>Not sure — please advise</option>
+            </select><span class="err">Choose a visa type.</span></div>
+          <div class="fld c4"><label for="v-date">Planned travel date <span class="opt">(optional)</span></label><input id="v-date" name="Planned travel date" type="date"><span class="err">Choose a date from today.</span></div>
+          <div class="fld c4"><label for="v-wa">Your WhatsApp number</label><input id="v-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
+          <div class="sub c4"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Start visa enquiry</button></div>
+        </div>
+        <p class="pnote"><svg class="i"><use href="#i-lock"/></svg> No passport details needed at this stage</p>
+      </form></div>
+
+      <!-- Study -->
+      <div class="tabpanel" id="p-study" role="tabpanel" aria-labelledby="t-study" hidden><form data-service="Study in Egypt" novalidate>
+        <div class="row">
+          <div class="fld c4"><label for="s-name">Full name</label><input id="s-name" name="Full name" autocomplete="name" required maxlength="80"><span class="err">Enter your full name.</span></div>
+          <div class="fld c4"><label for="s-country">Country</label><input id="s-country" name="Country" list="countries" required maxlength="60" placeholder="e.g. Nigeria"><span class="err">Enter your country.</span></div>
+          <div class="fld c4"><label for="s-course">Preferred course</label><input id="s-course" name="Preferred course" list="courses" required maxlength="80" placeholder="e.g. Medicine"><span class="err">Enter your preferred course.</span></div>
+          <div class="fld c3"><label for="s-level">Level <span class="opt">(optional)</span></label><select id="s-level" name="Level of study"><option value="">Select level</option><option>Undergraduate (Bachelor’s)</option><option>Postgraduate (Master’s / PhD)</option><option>Arabic language programme</option><option>Not sure yet</option></select></div>
+          <div class="fld c3"><label for="s-uni">Preferred university <span class="opt">(optional)</span></label><input id="s-uni" name="Preferred university" list="unilist" maxlength="80" placeholder="Any"></div>
+          <div class="fld c3"><label for="s-wa">Your WhatsApp number</label><input id="s-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
+          <div class="sub c3"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Start study enquiry</button></div>
+        </div>
+        <p class="pnote"><svg class="i"><use href="#i-lock"/></svg> Certificates are shared privately later</p>
+      </form></div>
+
+      <!-- Hotels -->
+      <div class="tabpanel" id="p-hotel" role="tabpanel" aria-labelledby="t-hotel" hidden><form data-service="Hotel Reservation" novalidate>
+        <div class="row">
+          <div class="fld c4"><label for="h-city">City</label><input id="h-city" name="City" list="hotelcities" required maxlength="60" placeholder="e.g. Cairo"><span class="err">Enter a city.</span></div>
+          <div class="fld c2 half"><label for="h-in">Check-in</label><input id="h-in" name="Check-in" type="date" required><span class="err">Choose a date from today.</span></div>
+          <div class="fld c2 half"><label for="h-out">Check-out</label><input id="h-out" name="Check-out" type="date" required><span class="err">Must be after check-in.</span></div>
+          <div class="fld c2 half"><label for="h-guests">Guests</label><select id="h-guests" name="Guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          <div class="fld c2 half"><label for="h-rooms">Rooms</label><select id="h-rooms" name="Rooms"><option selected>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+          <div class="fld c8"><label for="h-wa">Your WhatsApp number</label><input id="h-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
+          <div class="sub c4"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Get hotel options</button></div>
+        </div>
+        <p class="pnote"><svg class="i"><use href="#i-bed-double"/></svg> Options shared based on availability</p>
+      </form></div>
+
+      <!-- Tours -->
+      <div class="tabpanel" id="p-tour" role="tabpanel" aria-labelledby="t-tour" hidden><form data-service="Egypt Tours" novalidate>
+        <div class="row">
+          <div class="fld c4"><label for="r-exp">Experience</label><select id="r-exp" name="Experience" required><option value="">Select an experience</option><option>Pyramids &amp; Cairo</option><option>Nile cruise (Luxor – Aswan)</option><option>Luxor &amp; Aswan</option><option>Hurghada &amp; Red Sea</option><option>Desert safari</option><option>Custom itinerary</option></select><span class="err">Choose an experience.</span></div>
+          <div class="fld c3 half"><label for="r-date">Preferred date</label><input id="r-date" name="Preferred date" type="date" required><span class="err">Choose a date from today.</span></div>
+          <div class="fld c2 half"><label for="r-pax">Travellers</label><select id="r-pax" name="Travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          <div class="fld c3"><label for="r-wa">Your WhatsApp number</label><input id="r-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
+          <div class="sub c4 sub-end"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Plan my tour</button></div>
+        </div>
+        <p class="pnote"><svg class="i"><use href="#i-compass"/></svg> Itineraries planned around your dates</p>
+      </form></div>
     </div>
-    <p class="hero__note"><svg class="i"><use href="#i-info"/></svg> We are an independent service company. Visa, admission and airline decisions are made by the relevant authorities, universities and airlines.</p>
+  </div>
+  <div class="facts">
+    <ul class="wrap">
+      <li><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp lines in Nigeria &amp; Egypt</li>
+      <li><svg class="i"><use href="#i-stamp"/></svg> All Egypt visa types</li>
+      <li><svg class="i"><use href="#i-ticket"/></svg> Reservations &amp; issued tickets</li>
+      <li><svg class="i"><use href="#i-graduation-cap"/></svg> Egyptian university applications</li>
+    </ul>
   </div>
 </section>
 
-<!-- Three primary services — equal prominence -->
-<div class="tiles" aria-label="Main services">
-  <div class="wrap tiles__grid">
-    <a class="tile" href="#visa">
-      <span class="tile__icon"><svg><use href="#i-stamp"/></svg></span>
-      <div><h2>Egypt Visa Assistance</h2><p>Tourist, visa on arrival guidance, sticker and student visas.</p></div>
-      <span class="more">Explore visa help <svg class="i"><use href="#i-arrow-right"/></svg></span>
-    </a>
-    <a class="tile" href="#flights">
-      <span class="tile__icon"><svg><use href="#i-plane"/></svg></span>
-      <div><h2>Flight Reservations</h2><p>Domestic and international reservations and ticketing on request.</p></div>
-      <span class="more">Request a flight <svg class="i"><use href="#i-arrow-right"/></svg></span>
-    </a>
-    <a class="tile" href="#study">
-      <span class="tile__icon"><svg><use href="#i-graduation-cap"/></svg></span>
-      <div><h2>Study in Egypt</h2><p>University admission application support for international students.</p></div>
-      <span class="more">Plan your studies <svg class="i"><use href="#i-arrow-right"/></svg></span>
-    </a>
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="services-title">Our services</h2><p class="lead">Visa, flights and admission support, plus hotels and tours to complete your journey.</p></div>
+    </div>
+    <div class="svc-grid">
+      <a class="scard" href="#visa"><img src="assets/img/visa-800.webp" srcset="assets/img/visa-480.webp 480w, assets/img/visa-800.webp 800w" sizes="(max-width:900px) 94vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="The Pyramids of Giza in the desert near Cairo"><div class="in"><h3>Egypt Visa Assistance</h3><p>Tourist, visa on arrival, sticker and student visas.</p><span class="go">Visa options <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
+      <a class="scard" href="#flights"><img src="assets/img/flights-800.webp" srcset="assets/img/flights-480.webp 480w, assets/img/flights-800.webp 800w" sizes="(max-width:900px) 94vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="Aircraft wing above the clouds"><div class="in"><h3>Flight Reservations</h3><p>Domestic and international flights, reserved or ticketed.</p><span class="go">Find a flight <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
+      <a class="scard" href="#study"><img src="assets/img/study-800.webp" srcset="assets/img/study-480.webp 480w, assets/img/study-800.webp 800w" sizes="(max-width:900px) 94vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="Graduates throwing their caps in the air"><div class="in"><h3>Study in Egypt</h3><p>Admission applications to Egyptian universities.</p><span class="go">Explore universities <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
+      <a class="scard wide" href="#hotels"><img src="assets/img/hotels-800.webp" srcset="assets/img/hotels-480.webp 480w, assets/img/hotels-800.webp 800w" sizes="(max-width:900px) 94vw, 600px" width="800" height="600" loading="lazy" decoding="async" alt="Hotel pool and terrace at dusk"><div class="in"><h3>Hotel Reservations</h3><p>Stays in Cairo, Alexandria, the Red Sea and beyond.</p><span class="go">Hotels <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
+      <a class="scard wide" href="#tours"><img src="assets/img/tours-800.webp" srcset="assets/img/tours-480.webp 480w, assets/img/tours-800.webp 800w" sizes="(max-width:900px) 94vw, 600px" width="800" height="600" loading="lazy" decoding="async" alt="Camel riders in front of a pyramid at Giza"><div class="in"><h3>Tours &amp; Experiences</h3><p>Pyramids, Nile cruises, Luxor, Aswan and the Red Sea.</p><span class="go">Tours <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
+    </div>
   </div>
-</div>
+</section>
 
-<!-- =================== SERVICES OVERVIEW =================== -->
-<section class="section" id="services" aria-labelledby="services-title">
-  <div class="wrap overview">
+<!-- ================= EGYPT VISA ================= -->
+<section class="sec sec--alt" id="visa" aria-labelledby="visa-title">
+  <div class="wrap two">
     <div>
-      <p class="eyebrow">Our Services</p>
-      <h2 id="services-title">Travel and education support, organised in one place</h2>
-      <p class="lead">Whether you are visiting Egypt, travelling for business, or starting a degree in Cairo, we help you understand the process, prepare properly and move forward with the right information.</p>
-      <p>Each enquiry starts with a short form. You review your message, then send it to us on WhatsApp. <strong>We never ask for passports or documents through this website.</strong></p>
-    </div>
-    <nav class="svc-list" aria-label="All services">
-      <a href="#visa"><span class="ic"><svg class="i"><use href="#i-stamp"/></svg></span> Egypt Visa Assistance <span class="tag">Main</span></a>
-      <a href="#flights"><span class="ic"><svg class="i"><use href="#i-plane"/></svg></span> Flight Reservations &amp; Tickets <span class="tag">Main</span></a>
-      <a href="#study"><span class="ic"><svg class="i"><use href="#i-graduation-cap"/></svg></span> Study in Egypt <span class="tag">Main</span></a>
-      <a href="#hotels"><span class="ic"><svg class="i"><use href="#i-bed-double"/></svg></span> Hotel Reservations</a>
-      <a href="#tours"><span class="ic"><svg class="i"><use href="#i-compass"/></svg></span> Tourism &amp; Travel Experiences</a>
-    </nav>
-  </div>
-</section>
-
-<!-- =================== 1. EGYPT VISA ASSISTANCE =================== -->
-<section class="section section--ivory" id="visa" aria-labelledby="visa-title">
-  <div class="wrap svc">
-    <div class="svc__main">
-      <p class="eyebrow">Main Service · 01</p>
       <h2 id="visa-title">Egypt Visa Assistance</h2>
-      <p class="lead">Help with choosing the right Egypt visa route for your nationality and purpose of travel, preparing your documents correctly and following the official process.</p>
-      <div class="svc__media"><img src="assets/img/visa-800.webp" srcset="assets/img/visa-480.webp 480w, assets/img/visa-800.webp 800w" sizes="(max-width:960px) 92vw, 640px" width="800" height="600" loading="lazy" decoding="async" alt="The Pyramids of Giza rising above the desert near Cairo, Egypt"></div>
-
-      <h3>Visa categories we assist with</h3>
-      <div class="cards">
-        <div class="card"><h3><svg class="i"><use href="#i-sun-medium"/></svg> Tourist visa</h3><p>Guidance on the correct tourist route for your passport, whether that is an embassy application, e-Visa or entry on arrival, and help preparing the application.</p></div>
-        <div class="card"><h3><svg class="i"><use href="#i-plane"/></svg> Visa on arrival guidance</h3><p>For travellers whose airline requires pre-clearance before boarding (often called <em>“OK to Board”</em>), we explain the process and help with the airline requirements.</p></div>
-        <div class="card"><h3><svg class="i"><use href="#i-stamp"/></svg> Sticker visa</h3><p>Support for visas issued in your passport by an Egyptian embassy or consulate: checklist, form completion and submission guidance.</p></div>
-        <div class="card"><h3><svg class="i"><use href="#i-graduation-cap"/></svg> Student visa</h3><p>For students with an Egyptian university admission: document preparation and guidance on entry and the residence steps that follow.</p></div>
+      <p class="lead">We help Nigerian and international travellers choose the right Egypt visa route, prepare the documents properly and follow the application through.</p>
+      <div class="vtabs" role="tablist" aria-label="Visa types">
+        <button class="vtab" type="button" role="tab" id="vt-1" aria-controls="vp-1" aria-selected="true">Tourist visa</button>
+        <button class="vtab" type="button" role="tab" id="vt-2" aria-controls="vp-2" aria-selected="false" tabindex="-1">Visa on arrival (OK to Board)</button>
+        <button class="vtab" type="button" role="tab" id="vt-3" aria-controls="vp-3" aria-selected="false" tabindex="-1">Sticker visa</button>
+        <button class="vtab" type="button" role="tab" id="vt-4" aria-controls="vp-4" aria-selected="false" tabindex="-1">Student visa</button>
       </div>
-
-      <div class="split">
-        <div class="yes"><h3>What AL WASEEM does</h3><ul><li>Assesses which route fits your situation</li><li>Explains the official requirements</li><li>Helps prepare and review your documents</li><li>Guides your submission and keeps you updated</li></ul></div>
-        <div class="no"><h3>What we cannot do</h3><ul><li>Issue visas or entry permits</li><li>Guarantee approval or processing times</li><li>Override embassy, immigration or airline decisions</li><li>Act on behalf of any government</li></ul></div>
+      <div class="vpanel" id="vp-1" role="tabpanel" aria-labelledby="vt-1">
+        <h3>Tourist visa</h3>
+        <p class="for">For holidays, family visits and short trips to Egypt.</p>
+        <div class="vcols">
+          <div><h4>Documents usually requested</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Passport valid for at least 6 months</li><li><svg class="i"><use href="#i-check"/></svg>Recent passport photographs</li><li><svg class="i"><use href="#i-check"/></svg>Flight reservation and hotel booking</li><li><svg class="i"><use href="#i-check"/></svg>Recent bank statement</li></ul></div>
+          <div><h4>How we help</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Confirm the right route for your passport</li><li><svg class="i"><use href="#i-check"/></svg>Prepare and review your application</li><li><svg class="i"><use href="#i-check"/></svg>Arrange the flight and hotel bookings</li></ul></div>
+        </div>
+        <div class="btns"><button class="btn btn--primary" type="button" data-open="visa" data-visa="Tourist visa">Start tourist visa enquiry</button></div>
       </div>
-
-      <div class="notice"><svg class="i"><use href="#i-info"/></svg><p>Eligibility, requirements, fees and processing times are set by the Egyptian authorities and can change. They also depend on your nationality and circumstances. Electronic visas are only issued through the official <a href="https://visa2egypt.gov.eg/eVisa/" target="_blank" rel="noopener">Egypt e-Visa portal</a>. Our own service fee is separate from any government or airline fee, and we confirm it with you before you proceed.</p></div>
+      <div class="vpanel" id="vp-2" role="tabpanel" aria-labelledby="vt-2" hidden>
+        <h3>Visa on arrival (OK to Board)</h3>
+        <p class="for">For travellers whose airline needs pre-clearance before boarding a flight to Egypt, with the visa then issued on arrival.</p>
+        <div class="vcols">
+          <div><h4>Documents usually requested</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Clear copy of your passport data page</li><li><svg class="i"><use href="#i-check"/></svg>Return ticket with the operating airline</li><li><svg class="i"><use href="#i-check"/></svg>Hotel booking for your stay</li></ul></div>
+          <div><h4>How we help</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Check whether OK to Board applies to you</li><li><svg class="i"><use href="#i-check"/></svg>Book the right flight and hotel</li><li><svg class="i"><use href="#i-check"/></svg>Handle the airline pre-clearance request</li></ul></div>
+        </div>
+        <div class="btns"><button class="btn btn--primary" type="button" data-open="visa" data-visa="Visa on arrival (OK to Board)">Start OK to Board enquiry</button></div>
+      </div>
+      <div class="vpanel" id="vp-3" role="tabpanel" aria-labelledby="vt-3" hidden>
+        <h3>Sticker visa</h3>
+        <p class="for">A visa placed in your passport by an Egyptian embassy or consulate.</p>
+        <div class="vcols">
+          <div><h4>Documents usually requested</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Original passport and photographs</li><li><svg class="i"><use href="#i-check"/></svg>Completed application form</li><li><svg class="i"><use href="#i-check"/></svg>Travel itinerary and accommodation</li><li><svg class="i"><use href="#i-check"/></svg>Financial and employment documents</li></ul></div>
+          <div><h4>How we help</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Prepare a complete document checklist</li><li><svg class="i"><use href="#i-check"/></svg>Fill in the application form with you</li><li><svg class="i"><use href="#i-check"/></svg>Guide the submission and collection</li></ul></div>
+        </div>
+        <div class="btns"><button class="btn btn--primary" type="button" data-open="visa" data-visa="Sticker visa (embassy / consulate)">Start sticker visa enquiry</button></div>
+      </div>
+      <div class="vpanel" id="vp-4" role="tabpanel" aria-labelledby="vt-4" hidden>
+        <h3>Student visa</h3>
+        <p class="for">For students admitted to a university or institute in Egypt.</p>
+        <div class="vcols">
+          <div><h4>Documents usually requested</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Admission or nomination letter</li><li><svg class="i"><use href="#i-check"/></svg>Passport and photographs</li><li><svg class="i"><use href="#i-check"/></svg>Academic certificates</li><li><svg class="i"><use href="#i-check"/></svg>Proof of funds or sponsorship</li></ul></div>
+          <div><h4>How we help</h4><ul class="check"><li><svg class="i"><use href="#i-check"/></svg>Prepare your student visa file</li><li><svg class="i"><use href="#i-check"/></svg>Book your flight to Egypt</li><li><svg class="i"><use href="#i-check"/></svg>Guide your residence steps after arrival</li></ul></div>
+        </div>
+        <div class="btns"><button class="btn btn--primary" type="button" data-open="visa" data-visa="Student visa">Start student visa enquiry</button></div>
+      </div>
+      <p class="small" style="margin-top:14px">We confirm the exact document list for your nationality and situation.</p>
     </div>
-
-    <aside class="form-card" aria-labelledby="visa-form-title">
-      <h3 id="visa-form-title">Egypt visa enquiry</h3>
-      <p class="sub">Four quick details. You can review your message before WhatsApp opens.</p>
-      <form id="form-visa" data-service="Egypt Visa Assistance" novalidate>
-        <div class="field"><label for="v-name">Full name</label><input id="v-name" name="Full name" autocomplete="name" required maxlength="80"><span class="err">Please enter your full name.</span></div>
-        <div class="field"><label for="v-nat">Nationality</label><input id="v-nat" name="Nationality" list="nationalities" autocomplete="country-name" required maxlength="60" placeholder="e.g. Nigerian"><span class="err">Please enter your nationality.</span></div>
-        <div class="field"><label for="v-wa">WhatsApp number</label><input id="v-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="hint">Include your country code.</span><span class="err">Please enter a valid WhatsApp number with country code.</span></div>
-        <div class="field"><label for="v-type">Visa type</label>
-          <select id="v-type" name="Visa type" required>
-            <option value="">Select visa type</option>
-            <option>Tourist visa</option>
-            <option>Visa on arrival guidance (OK to Board)</option>
-            <option>Sticker visa (embassy / consulate)</option>
-            <option>Student visa</option>
-            <option>Not sure — please advise</option>
-          </select><span class="err">Please choose a visa type.</span></div>
-        <button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Prepare WhatsApp enquiry</button>
-        <p class="form-privacy"><svg class="i"><use href="#i-lock"/></svg> Nothing is stored or sent by this website. Please do not share passport numbers or documents here.</p>
-      </form>
-    </aside>
+    <div class="pic"><img src="assets/img/visa-800.webp" srcset="assets/img/visa-480.webp 480w, assets/img/visa-800.webp 800w" sizes="(max-width:960px) 94vw, 560px" width="800" height="600" loading="lazy" decoding="async" alt="The Pyramids of Giza rising above the desert near Cairo, Egypt"></div>
   </div>
 </section>
 
-<!-- =================== 2. FLIGHT RESERVATIONS =================== -->
-<section class="section" id="flights" aria-labelledby="flights-title">
-  <div class="wrap svc svc--flip">
-    <div class="svc__main">
-      <p class="eyebrow">Main Service · 02</p>
-      <h2 id="flights-title">Flight Reservations &amp; Tickets</h2>
-      <p class="lead">Domestic flights within Nigeria and international flights, including routes between Nigeria and Egypt. Tell us where and when you want to travel and we will come back to you with available options.</p>
-      <div class="svc__media"><img src="assets/img/flights-800.webp" srcset="assets/img/flights-480.webp 480w, assets/img/flights-800.webp 800w" sizes="(max-width:960px) 92vw, 640px" width="800" height="600" loading="lazy" decoding="async" alt="View from an aircraft window of the wing above the clouds"></div>
-
-      <ul class="ticks">
-        <li><svg class="i"><use href="#i-check"/></svg><span><strong>Domestic flights:</strong> between Nigerian cities.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><strong>International flights:</strong> Nigeria ⇄ Egypt and other international routes.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><strong>Reservations and issued tickets:</strong> on request, after you confirm the itinerary.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><strong>Travel coordination:</strong> flights planned alongside your visa or study timeline.</span></li>
-      </ul>
-
-      <h3>Reservation or ticket — what is the difference?</h3>
-      <table class="compare">
-        <thead><tr><th scope="col"></th><th scope="col">Flight reservation</th><th scope="col">Issued ticket</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">What it is</th><td>A booking that holds a proposed itinerary</td><td>A paid and confirmed airline ticket</td></tr>
-          <tr><th scope="row">Can you fly with it?</th><td>No</td><td>Yes, subject to airline and entry rules</td></tr>
-          <tr><th scope="row">Validity</th><td>Time-limited; may be released by the airline</td><td>As per the fare rules of the ticket</td></tr>
-          <tr><th scope="row">Price</th><td colspan="2">Fares are set by airlines, change with availability, and are only confirmed when we quote them to you</td></tr>
-        </tbody>
-      </table>
-      <div class="notice"><svg class="i"><use href="#i-info"/></svg><p>We do not publish fares on this website because airline prices change constantly. Schedules, baggage allowances, changes and refunds follow each airline’s own rules.</p></div>
+<!-- ================= FLIGHTS ================= -->
+<section class="sec" id="flights" aria-labelledby="flights-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="flights-title">Flight Reservations &amp; Tickets</h2><p class="lead">Domestic flights within Nigeria and international flights, including Nigeria to Egypt. Pick a popular route or search any city.</p></div>
+      <button class="btn btn--primary" type="button" data-open="flight"><svg class="i"><use href="#i-plane"/></svg> Search any route</button>
     </div>
-
-    <aside class="form-card" aria-labelledby="flight-form-title">
-      <h3 id="flight-form-title">Flight request</h3>
-      <p class="sub">Send your route and date. We reply on WhatsApp with options.</p>
-      <form id="form-flight" data-service="Flight Reservation" novalidate>
-        <div class="field"><label for="f-from">Departure city</label><input id="f-from" name="Departure city" list="cities" required maxlength="60" placeholder="e.g. Lagos"><span class="err">Please enter your departure city.</span></div>
-        <div class="field"><label for="f-to">Destination</label><input id="f-to" name="Destination" list="cities" required maxlength="60" placeholder="e.g. Cairo"><span class="err">Please enter your destination.</span></div>
-        <div class="field"><label for="f-date">Travel date</label><input id="f-date" name="Travel date" type="date" required><span class="err">Please choose a travel date from today onwards.</span></div>
-        <div class="field"><label for="f-wa">WhatsApp number</label><input id="f-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="hint">Include your country code.</span><span class="err">Please enter a valid WhatsApp number with country code.</span></div>
-        <button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Prepare WhatsApp request</button>
-        <p class="form-privacy"><svg class="i"><use href="#i-lock"/></svg> Nothing is stored or sent by this website.</p>
-      </form>
-    </aside>
+    <h3>Popular routes</h3>
+    <div class="routes" id="routes"></div>
+    <div class="two" style="margin-top:48px">
+      <div>
+        <h3>What we arrange</h3>
+        <ul class="flist">
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Domestic flights</b> between Nigerian cities such as Lagos, Abuja, Kano and Port Harcourt.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>International flights</b> to Cairo and other destinations, one way or return.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Flight reservations</b> for itineraries and visa applications.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Issued tickets</b> on request once your itinerary is confirmed.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reservation or ticket?</h3>
+        <table class="compare">
+          <thead><tr><td></td><th scope="col">Reservation</th><th scope="col">Issued ticket</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Use</th><td>Holds an itinerary, e.g. for a visa application</td><td>Confirmed seat for travel</td></tr>
+            <tr><th scope="row">Can you fly with it?</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Validity</th><td>Limited time</td><td>Per fare rules</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- =================== 3. STUDY IN EGYPT =================== -->
-<section class="section section--ivory" id="study" aria-labelledby="study-title">
-  <div class="wrap svc">
-    <div class="svc__main">
-      <p class="eyebrow">Main Service · 03</p>
-      <h2 id="study-title">Study in Egypt</h2>
-      <p class="lead">Admission application support for Nigerian and other international students who want to study at universities in Egypt, from choosing a course to preparing for arrival.</p>
-      <div class="svc__media"><img src="assets/img/study-800.webp" srcset="assets/img/study-480.webp 480w, assets/img/study-800.webp 800w" sizes="(max-width:960px) 92vw, 640px" width="800" height="600" loading="lazy" decoding="async" alt="Graduates in academic gowns throwing their caps into the air"></div>
-
-      <h3>How admission assistance works</h3>
-      <ol class="steps">
-        <li><div><strong>Tell us your goals</strong>Your preferred course, level of study and the qualifications you hold.</div></li>
-        <li><div><strong>Understand your options</strong>We explain suitable universities and the requirements published by each institution.</div></li>
-        <li><div><strong>Prepare and apply</strong>We help you prepare your documents and submit your application through the official channel. For public universities, international applicants normally apply through the Ministry of Higher Education’s <a href="https://admission.study-in-egypt.gov.eg/" target="_blank" rel="noopener">Study in Egypt portal</a>.</div></li>
-        <li><div><strong>After the university decides</strong>We guide you on the student visa, flights and the steps that follow your arrival in Egypt.</div></li>
-      </ol>
-
-      <h3>Universities students often ask us about</h3>
-      <ul class="unis">
-        <li>Al-Azhar University</li><li>Cairo University</li><li>Ain Shams University</li><li>The American University in Cairo</li><li>Alexandria University</li><li>Other Egyptian universities</li>
-      </ul>
-      <div class="notice"><svg class="i"><use href="#i-info"/></svg><p>AL WASEEM is not a university and is not affiliated with the universities listed. Admission decisions, entry requirements, tuition and scholarships are set by each university and the Egyptian Ministry of Higher Education. We do not guarantee admission. Further academic information and documents are only requested privately, after you speak with us.</p></div>
+<!-- ================= STUDY IN EGYPT ================= -->
+<section class="sec sec--alt" id="study" aria-labelledby="study-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="study-title">Study in Egypt</h2><p class="lead">Admission support for Nigerian and international students, from choosing a course and university to arriving in Egypt.</p></div>
+      <button class="btn btn--primary" type="button" data-open="study"><svg class="i"><use href="#i-graduation-cap"/></svg> Start study enquiry</button>
     </div>
+    <ol class="timeline">
+      <li><span class="ic"><svg><use href="#i-message-circle"/></svg></span><h3>Tell us your goals</h3><p>Course, level of study and the qualifications you hold.</p></li>
+      <li><span class="ic"><svg><use href="#i-landmark"/></svg></span><h3>Choose a university</h3><p>Compare suitable universities and their entry requirements.</p></li>
+      <li><span class="ic"><svg><use href="#i-file-text"/></svg></span><h3>Apply</h3><p>We prepare and submit your application, including through the official <a href="https://admission.study-in-egypt.gov.eg/" target="_blank" rel="noopener">Study in Egypt portal</a>.</p></li>
+      <li><span class="ic"><svg><use href="#i-plane"/></svg></span><h3>Visa &amp; travel</h3><p>Student visa, flight booking and guidance for your arrival.</p></li>
+    </ol>
 
-    <aside class="form-card" aria-labelledby="study-form-title">
-      <h3 id="study-form-title">Study in Egypt enquiry</h3>
-      <p class="sub">Start with four details. We discuss the rest privately on WhatsApp.</p>
-      <form id="form-study" data-service="Study in Egypt" novalidate>
-        <div class="field"><label for="s-name">Full name</label><input id="s-name" name="Full name" autocomplete="name" required maxlength="80"><span class="err">Please enter your full name.</span></div>
-        <div class="field"><label for="s-country">Country</label><input id="s-country" name="Country" list="countries" autocomplete="country-name" required maxlength="60" placeholder="e.g. Nigeria"><span class="err">Please enter your country.</span></div>
-        <div class="field"><label for="s-wa">WhatsApp number</label><input id="s-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="hint">Include your country code.</span><span class="err">Please enter a valid WhatsApp number with country code.</span></div>
-        <div class="field"><label for="s-course">Preferred course</label><input id="s-course" name="Preferred course" list="courses" required maxlength="80" placeholder="e.g. Medicine, Islamic Studies"><span class="err">Please enter your preferred course.</span></div>
-        <button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Prepare WhatsApp enquiry</button>
-        <p class="form-privacy"><svg class="i"><use href="#i-lock"/></svg> Nothing is stored or sent by this website. Please do not upload certificates here.</p>
-      </form>
-    </aside>
+    <h3 id="uni-title">Explore universities in Egypt</h3>
+    <div class="ux-bar">
+      <label class="sr-only" for="u-q">Search universities</label>
+      <input id="u-q" type="search" placeholder="Search by name or city">
+      <div class="chipset" role="group" aria-label="University type">
+        <button class="chip" type="button" data-type="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-type="Public" aria-pressed="false">Public</button>
+        <button class="chip" type="button" data-type="Al-Azhar" aria-pressed="false">Al-Azhar</button>
+        <button class="chip" type="button" data-type="Private" aria-pressed="false">Private</button>
+      </div>
+    </div>
+    <ul class="unis" id="unis" aria-labelledby="uni-title" aria-live="polite"></ul>
+    <p class="small" style="margin-top:14px">Not listed? We also help with applications to other Egyptian universities and institutes.</p>
   </div>
 </section>
 
-<!-- =================== SECONDARY: HOTELS & TOURISM =================== -->
-<section class="section" id="tourism" aria-labelledby="tourism-title">
+<!-- ================= HOTELS & TOURS ================= -->
+<section class="sec" id="tourism" aria-labelledby="tourism-title">
   <span id="packages" aria-hidden="true"></span><!-- legacy anchor kept for existing links -->
   <div class="wrap">
-    <div class="head head--center">
-      <p class="eyebrow">More Services</p>
-      <h2 id="tourism-title">Hotels &amp; Egypt Travel Experiences</h2>
-      <p class="lead">Complete your trip with accommodation and sightseeing. Tell us your dates and preferences and we will share available options.</p>
-    </div>
-    <div class="second">
-      <article class="xcard" id="hotels">
-        <div class="xcard__img"><img src="assets/img/hotels-800.webp" srcset="assets/img/hotels-480.webp 480w, assets/img/hotels-800.webp 800w" sizes="(max-width:860px) 92vw, 580px" width="800" height="600" loading="lazy" decoding="async" alt="Hotel swimming pool and terrace lit at dusk"></div>
-        <div class="xcard__body">
+    <div class="sec-head"><div><h2 id="tourism-title">Hotels &amp; Egypt Tours</h2><p class="lead">Complete your trip with a place to stay and experiences planned around your dates.</p></div></div>
+    <div class="ht">
+      <article class="htc" id="hotels">
+        <div class="pic"><img src="assets/img/hotels-800.webp" srcset="assets/img/hotels-480.webp 480w, assets/img/hotels-800.webp 800w" sizes="(max-width:860px) 94vw, 590px" width="800" height="600" loading="lazy" decoding="async" alt="Hotel swimming pool and terrace lit at dusk"></div>
+        <div class="in">
           <h3>Hotel Reservations</h3>
-          <p>Hotel reservations in Egypt, Nigeria and other destinations, arranged around your budget, location and travel dates.</p>
-          <ul class="chips"><li>Cairo</li><li>Giza</li><li>Alexandria</li><li>Luxor &amp; Aswan</li><li>Red Sea</li></ul>
-          <div class="btns"><a class="btn btn--wa btn--sm" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20enquire%20about%20a%20*hotel%20reservation*.%0ACity%3A%20%0ACheck-in%20date%3A%20%0ACheck-out%20date%3A%20%0ANumber%20of%20guests%3A%20" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="hotels"><svg class="i"><use href="#i-whatsapp"/></svg> Enquire about hotels</a></div>
+          <p>Hotels in Egypt, Nigeria and other destinations, matched to your budget, location and dates.</p>
+          <ul class="tags"><li>Cairo</li><li>Giza</li><li>Alexandria</li><li>Luxor &amp; Aswan</li><li>Hurghada</li><li>Sharm El Sheikh</li></ul>
+          <div class="btns"><button class="btn btn--primary btn--sm" type="button" data-open="hotel">Find a hotel</button></div>
         </div>
       </article>
-      <article class="xcard" id="tours">
-        <div class="xcard__img"><img src="assets/img/tours-800.webp" srcset="assets/img/tours-480.webp 480w, assets/img/tours-800.webp 800w" sizes="(max-width:860px) 92vw, 580px" width="800" height="600" loading="lazy" decoding="async" alt="Camel riders crossing the desert in front of a pyramid at Giza"></div>
-        <div class="xcard__body">
-          <h3>Tourism &amp; Travel Experiences</h3>
-          <p>Sightseeing and travel experiences in Egypt, planned around your interests and schedule. Availability and inclusions are confirmed when you enquire.</p>
-          <ul class="chips"><li>Pyramids &amp; Cairo</li><li>Nile cruise</li><li>Luxor &amp; Aswan</li><li>Hurghada &amp; Red Sea</li><li>Desert safari</li></ul>
-          <div class="btns"><a class="btn btn--wa btn--sm" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20enquire%20about%20*Egypt%20tours%20and%20travel%20experiences*.%0AInterested%20in%3A%20%0ATravel%20dates%3A%20%0ANumber%20of%20travellers%3A%20" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="tours"><svg class="i"><use href="#i-whatsapp"/></svg> Enquire about tours</a></div>
+      <article class="htc" id="tours">
+        <div class="pic"><img src="assets/img/tours-800.webp" srcset="assets/img/tours-480.webp 480w, assets/img/tours-800.webp 800w" sizes="(max-width:860px) 94vw, 590px" width="800" height="600" loading="lazy" decoding="async" alt="Camel riders crossing the desert in front of a pyramid at Giza"></div>
+        <div class="in">
+          <h3>Tours &amp; Experiences</h3>
+          <p>Sightseeing in Egypt for visitors and students, from a day at the Pyramids to a week on the Nile.</p>
+          <ul class="tags"><li>Pyramids &amp; Cairo</li><li>Nile cruise</li><li>Luxor &amp; Aswan</li><li>Red Sea</li><li>Desert safari</li></ul>
+          <div class="btns"><button class="btn btn--primary btn--sm" type="button" data-open="tour">Plan a tour</button></div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- =================== HOW IT WORKS =================== -->
-<section class="section dark" id="how" aria-labelledby="how-title">
+<!-- ================= HOW IT WORKS ================= -->
+<section class="sec dark" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">How It Works</p>
-      <h2 id="how-title">A clear process from first message to travel</h2>
-    </div>
+    <div class="sec-head"><div><h2 id="how-title">How it works</h2></div></div>
     <ol class="how">
-      <li><h3>Send a short enquiry</h3><p>Use a form on this page or message us directly on WhatsApp.</p></li>
-      <li><h3>We review your needs</h3><p>We confirm the details, explain the requirements and agree the next steps with you.</p></li>
-      <li><h3>Documents, privately</h3><p>If documents are needed, we request them privately, never through this website.</p></li>
-      <li><h3>Application &amp; booking</h3><p>We help you submit, book and prepare, and we keep you informed until a decision or confirmation is made.</p></li>
+      <li><span class="ic"><svg><use href="#i-file-text"/></svg></span><div><h3>Send your request</h3><p>Use the enquiry panel or message us on WhatsApp.</p></div></li>
+      <li><span class="ic"><svg><use href="#i-message-circle"/></svg></span><div><h3>Talk to our team</h3><p>We confirm the details, the requirements and our fee.</p></div></li>
+      <li><span class="ic"><svg><use href="#i-shield-check"/></svg></span><div><h3>We do the work</h3><p>Applications, bookings and follow-up, with updates on WhatsApp.</p></div></li>
+      <li><span class="ic"><svg><use href="#i-plane"/></svg></span><div><h3>You travel</h3><p>Documents and tickets in hand, ready for your journey.</p></div></li>
     </ol>
   </div>
 </section>
 
-<!-- =================== WHY AL WASEEM =================== -->
-<section class="section section--ivory" id="why" aria-labelledby="why-title">
-  <div class="wrap">
-    <div class="head head--center">
-      <p class="eyebrow">Why AL WASEEM</p>
-      <h2 id="why-title">Focused, transparent and easy to reach</h2>
-    </div>
-    <div class="why">
-      <div class="card"><span class="ic"><svg><use href="#i-globe"/></svg></span><h3>Nigeria &amp; Egypt focus</h3><p>Our services are built around travel and study between Nigeria and Egypt, with international flights also available.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-phone"/></svg></span><h3>Contacts in both countries</h3><p>Reach us on a Nigerian or an Egyptian number, by WhatsApp or by phone call.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-layers"/></svg></span><h3>One point of contact</h3><p>Visa, flight, admission and accommodation enquiries are handled together, so your plans stay coordinated.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-shield-check"/></svg></span><h3>Honest about limits</h3><p>We explain clearly what we can do and which decisions belong to authorities, universities and airlines.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-lock"/></svg></span><h3>Privacy-first enquiries</h3><p>Our website forms store nothing. Personal documents are only shared privately, when they are needed.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-file-text"/></svg></span><h3>Official sources</h3><p>We point you to official government and university portals and help you follow their procedures correctly.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- =================== INTERACTIVE ENQUIRY GUIDE =================== -->
-<section class="section" id="guide" aria-labelledby="guide-title">
-  <div class="wrap">
-    <div class="guide">
-      <p class="eyebrow">Enquiry Guide</p>
-      <h2 id="guide-title">What do you need help with?</h2>
-      <p class="lead" style="margin-inline:auto">Choose an option and we will take you to the right place.</p>
-      <div class="guide__opts" role="group" aria-label="Choose a service">
-        <button type="button" data-go="visa" aria-pressed="false"><svg><use href="#i-stamp"/></svg>Egypt visa</button>
-        <button type="button" data-go="flights" aria-pressed="false"><svg><use href="#i-plane"/></svg>A flight</button>
-        <button type="button" data-go="study" aria-pressed="false"><svg><use href="#i-graduation-cap"/></svg>Studying in Egypt</button>
-        <button type="button" data-go="hotels" aria-pressed="false"><svg><use href="#i-bed-double"/></svg>A hotel</button>
-        <button type="button" data-go="tours" aria-pressed="false"><svg><use href="#i-compass"/></svg>Tours in Egypt</button>
-        <button type="button" data-go="other" aria-pressed="false"><svg><use href="#i-help-circle"/></svg>Something else</button>
-      </div>
-      <div class="guide__out" id="guide-out" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- =================== ABOUT =================== -->
-<section class="section section--mint" id="about" aria-labelledby="about-title">
-  <div class="wrap about">
-    <div class="about__media">
-      <img src="assets/img/about-800.webp" srcset="assets/img/about-480.webp 480w, assets/img/about-800.webp 800w" sizes="(max-width:900px) 92vw, 520px" width="800" height="600" loading="lazy" decoding="async" alt="Passenger aircraft approaching a runway at sunset">
-      <p class="badge">Your Bridge to Global Connections</p>
-    </div>
+<!-- ================= WHY ================= -->
+<section class="sec" id="why" aria-labelledby="why-title">
+  <div class="wrap two">
     <div>
-      <p class="eyebrow">About Us</p>
+      <h2 id="why-title">Why travellers and students choose AL WASEEM</h2>
+      <p class="lead">A focused team for journeys between Nigeria and Egypt, reachable in both countries.</p>
+    </div>
+    <ul class="why">
+      <li><svg><use href="#i-globe"/></svg><div><b>Nigeria &amp; Egypt</b><span>Phone and WhatsApp lines in both countries.</span></div></li>
+      <li><svg><use href="#i-layers"/></svg><div><b>Everything together</b><span>Visa, flight, admission and hotel handled as one plan.</span></div></li>
+      <li><svg><use href="#i-message-circle"/></svg><div><b>WhatsApp first</b><span>Updates where you already chat.</span></div></li>
+      <li><svg><use href="#i-lock"/></svg><div><b>Private by default</b><span>Documents are only shared directly with our team.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec sec--alt" id="about" aria-labelledby="about-title">
+  <div class="wrap two">
+    <div class="pic"><img src="assets/img/about-800.webp" srcset="assets/img/about-480.webp 480w, assets/img/about-800.webp 800w" sizes="(max-width:960px) 94vw, 560px" width="800" height="600" loading="lazy" decoding="async" alt="Passenger aircraft approaching a runway at sunset"></div>
+    <div>
       <h2 id="about-title">About AL WASEEM GLOBAL SOLUTIONS</h2>
-      <p>AL WASEEM GLOBAL SOLUTIONS is a travel and international education services company. We connect customers with travel and study opportunities, particularly between Nigeria and Egypt.</p>
-      <p>Our main services are Egypt visa assistance, domestic and international flight reservations and tickets, and admission support for students who want to study in Egypt. We also help with hotel reservations and tourism experiences in Egypt.</p>
-      <p>We are an independent company. We are not an embassy, a government authority, a university or an airline. Our role is to guide, prepare and coordinate, so that you can approach each official process with confidence.</p>
-      <div class="btns"><a class="btn btn--primary" href="#contact">Contact us</a><a class="btn btn--ghost" href="#faq">Read the FAQ</a></div>
+      <p>AL WASEEM GLOBAL SOLUTIONS is a travel and international education services company connecting customers with travel and study opportunities, particularly between Nigeria and Egypt.</p>
+      <p>We help with Egypt visas, domestic and international flight reservations and tickets, and admission to universities in Egypt, alongside hotel reservations and tours.</p>
+      <p>Our role is to guide, prepare and coordinate, so that each process is approached with the right information and documents.</p>
+      <div class="btns"><a class="btn btn--primary" href="#contact">Contact us</a><a class="btn btn--line" href="#faq">Read the FAQ</a></div>
     </div>
   </div>
 </section>
 
-<!-- =================== FAQ =================== -->
-<section class="section" id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
-    <div class="head head--center">
-      <p class="eyebrow">FAQ</p>
-      <h2 id="faq-title">Frequently asked questions</h2>
-    </div>
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap two">
+    <div><h2 id="faq-title">Frequently asked questions</h2><p class="lead">Can’t find your answer? Message us on WhatsApp.</p></div>
     <div class="faq">
-      <details open><summary>Is AL WASEEM an embassy, a government office or an airline?</summary><div class="a"><p>No. AL WASEEM GLOBAL SOLUTIONS is an independent travel and education services company. We help you prepare and follow official processes, but visas are issued by the Egyptian authorities, admission is granted by universities, and tickets are governed by airlines.</p></div></details>
-      <details><summary>Can you guarantee that my Egypt visa will be approved?</summary><div class="a"><p>No one can honestly guarantee a visa. Decisions are made by the Egyptian authorities and depend on your nationality, documents and circumstances. We help you choose the right route and prepare a complete, accurate application.</p></div></details>
-      <details><summary>Do Nigerian passport holders need a visa for Egypt?</summary><div class="a"><p>In general, yes. The right route depends on your situation. It may be an embassy (sticker) visa, an airline pre-clearance with a visa issued on arrival, or a student visa after admission. Rules can change, so contact us with your details and we will explain the current options.</p></div></details>
-      <details><summary>What does “OK to Board” mean?</summary><div class="a"><p>It is a pre-clearance that some airlines require before they allow certain passport holders to board a flight to Egypt. It is not itself a visa; entry is still decided by Egyptian immigration on arrival. We explain when it applies and help with the airline’s requirements.</p></div></details>
+      <details open><summary>Do Nigerian passport holders need a visa for Egypt?</summary><div class="a"><p>In general, yes. The right route depends on your situation. It may be an embassy (sticker) visa, an airline pre-clearance with a visa issued on arrival, or a student visa after admission. Rules can change, so contact us with your details and we will explain the current options.</p></div></details>
+      <details><summary>What does “OK to Board” mean?</summary><div class="a"><p>It is a pre-clearance that some airlines require before they allow certain passport holders to board a flight to Egypt. We check whether it applies to you, book the right flight and hotel, and handle the airline’s pre-clearance request.</p></div></details>
       <details><summary>What is the difference between a flight reservation and a ticket?</summary><div class="a"><p>A reservation holds a proposed itinerary for a limited time and cannot be used to fly. A ticket is issued after payment and confirmation, and is what you travel with. We provide both on request and always confirm fares at the time of quotation.</p></div></details>
-      <details><summary>Can you help me get admission to a university in Egypt?</summary><div class="a"><p>Yes. We help you understand your options, prepare your documents and submit your application through the official channel, including the Ministry of Higher Education’s Study in Egypt portal where it applies. The admission decision is made by the university.</p></div></details>
+      <details><summary>Can you help me get admission to a university in Egypt?</summary><div class="a"><p>Yes. We help you understand your options, prepare your documents and submit your application through the official channel, including the Ministry of Higher Education’s Study in Egypt portal where it applies.</p></div></details>
       <details><summary>Should I send my passport or certificates through this website?</summary><div class="a"><p>No. The website forms only collect a few basic details to start the conversation. If documents are needed, we will request them privately after speaking with you.</p></div></details>
       <details><summary>Is the information I type into the forms stored?</summary><div class="a"><p>No. The forms do not send or save anything. They prepare a WhatsApp message on your own device, which you review and choose whether to send.</p></div></details>
       <details><summary>How can I contact AL WASEEM?</summary><div class="a"><p>WhatsApp or call us on +234 814 994 5127 (Nigeria) or +20 127 999 4345 (Egypt), or email alwaseemglobalsolutions@gmail.com.</p></div></details>
@@ -824,344 +902,427 @@ dialog::backdrop{background:rgba(7,61,39,.55)}
   </div>
 </section>
 
-<!-- =================== CONTACT =================== -->
-<section class="section dark" id="contact" aria-labelledby="contact-title">
+<!-- ================= CONTACT ================= -->
+<section class="sec dark" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title">Speak with AL WASEEM</h2>
-      <p class="lead">WhatsApp is the fastest way to reach us. You can also call or email us.</p>
-    </div>
+    <div class="sec-head"><div><h2 id="contact-title">Contact AL WASEEM</h2><p class="lead">WhatsApp is the fastest way to reach us. You can also call or email.</p></div></div>
     <div class="contact">
-      <div class="ccard">
-        <h3>Nigeria</h3>
-        <p class="big">+234 814 994 5127</p>
-        <div class="btns">
-          <a class="btn btn--wa btn--sm" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="contact_nigeria"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</a>
-          <a class="btn btn--light btn--sm" href="tel:+2348149945127" data-track="call_click" data-label="nigeria_contact"><svg class="i"><use href="#i-phone"/></svg> Call</a>
-        </div>
-      </div>
-      <div class="ccard">
-        <h3>Egypt</h3>
-        <p class="big">+20 127 999 4345</p>
-        <div class="btns">
-          <a class="btn btn--wa btn--sm" href="https://wa.me/201279994345?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="contact_egypt"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</a>
-          <a class="btn btn--light btn--sm" href="tel:+201279994345" data-track="call_click" data-label="egypt_contact"><svg class="i"><use href="#i-phone"/></svg> Call</a>
-        </div>
-      </div>
-      <div class="ccard">
-        <h3>Email</h3>
-        <p class="big" style="font-size:1rem">alwaseemglobalsolutions@gmail.com</p>
-        <div class="btns"><a class="btn btn--light btn--sm" href="mailto:alwaseemglobalsolutions@gmail.com?subject=Enquiry%20from%20website" data-track="email_click" data-label="contact"><svg class="i"><use href="#i-mail"/></svg> Send an email</a></div>
-      </div>
+      <div class="cc"><h3>Nigeria</h3><p class="big">+234 814 994 5127</p><div class="btns">
+        <a class="btn btn--wa btn--sm" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="contact_ng"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+        <a class="btn btn--ghost btn--sm" href="tel:+2348149945127" data-track="call_click" data-label="ng_contact"><svg class="i"><use href="#i-phone"/></svg> Call</a></div></div>
+      <div class="cc"><h3>Egypt</h3><p class="big">+20 127 999 4345</p><div class="btns">
+        <a class="btn btn--wa btn--sm" href="https://wa.me/201279994345?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="contact_eg"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+        <a class="btn btn--ghost btn--sm" href="tel:+201279994345" data-track="call_click" data-label="eg_contact"><svg class="i"><use href="#i-phone"/></svg> Call</a></div></div>
+      <div class="cc"><h3>Email</h3><p class="big sm">alwaseemglobalsolutions@gmail.com</p><div class="btns">
+        <a class="btn btn--ghost btn--sm" href="mailto:alwaseemglobalsolutions@gmail.com?subject=Enquiry%20from%20website" data-track="email_click" data-label="contact"><svg class="i"><use href="#i-mail"/></svg> Send an email</a></div></div>
     </div>
   </div>
 </section>
 </main>
 
-<!-- =================== FOOTER =================== -->
+<!-- ================= FOOTER ================= -->
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div>
-        <img class="logo" src="assets/logo-white.svg" alt="AL WASEEM Global Solutions" width="132" height="52" loading="lazy">
-        <p>Your Bridge to Global Connections. Travel and international education services between Nigeria, Egypt and beyond.</p>
-      </div>
-      <div>
-        <h2>Main services</h2>
-        <ul><li><a href="#visa">Egypt Visa Assistance</a></li><li><a href="#flights">Flight Reservations</a></li><li><a href="#study">Study in Egypt</a></li></ul>
-      </div>
-      <div>
-        <h2>More</h2>
-        <ul><li><a href="#hotels">Hotel Reservations</a></li><li><a href="#tours">Egypt Tours</a></li><li><a href="#how">How It Works</a></li><li><a href="#faq">FAQ</a></li></ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="tel:+2348149945127" data-track="call_click" data-label="nigeria_footer">Nigeria: +234 814 994 5127</a></li>
-          <li><a href="tel:+201279994345" data-track="call_click" data-label="egypt_footer">Egypt: +20 127 999 4345</a></li>
-          <li><a href="mailto:alwaseemglobalsolutions@gmail.com" data-track="email_click" data-label="footer">alwaseemglobalsolutions@gmail.com</a></li>
-        </ul>
-      </div>
+    <div class="fgrid">
+      <div><img class="logo" src="assets/logo-white.svg" alt="AL WASEEM Global Solutions" width="137" height="54" loading="lazy"><p>Your Bridge to Global Connections.</p></div>
+      <div><h2>Services</h2><ul><li><a href="#visa">Egypt Visa Assistance</a></li><li><a href="#flights">Flight Reservations</a></li><li><a href="#study">Study in Egypt</a></li><li><a href="#hotels">Hotel Reservations</a></li><li><a href="#tours">Egypt Tours</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="#about">About us</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h2>Contact</h2><ul>
+        <li><a href="tel:+2348149945127" data-track="call_click" data-label="ng_footer">Nigeria: +234 814 994 5127</a></li>
+        <li><a href="tel:+201279994345" data-track="call_click" data-label="eg_footer">Egypt: +20 127 999 4345</a></li>
+        <li><a href="mailto:alwaseemglobalsolutions@gmail.com" data-track="email_click" data-label="footer">alwaseemglobalsolutions@gmail.com</a></li></ul></div>
     </div>
-
-    <div class="policies">
-      <details id="privacy">
-        <summary>Privacy notice</summary>
-        <div class="a">
-          <ul>
-            <li>The enquiry forms on this website do not send, save or store your information. They only prepare a message on your own device, which you choose whether to send to us on WhatsApp.</li>
-            <li>When you contact us by WhatsApp, phone or email, we use your details only to respond to your enquiry and provide the service you request.</li>
-            <li>Never send passport numbers, passport photographs or other sensitive documents through this website. If documents are needed, we will request them privately.</li>
-            <li>Messages you send on WhatsApp are also subject to WhatsApp’s own terms and privacy policy.</li>
-            <li id="privacy-analytics">This website does not currently use analytics cookies.</li>
-            <li>To ask about or remove information you have shared with us, email <a href="mailto:alwaseemglobalsolutions@gmail.com">alwaseemglobalsolutions@gmail.com</a>.</li>
-          </ul>
-        </div>
-      </details>
-      <details id="terms">
-        <summary>Service terms &amp; disclaimer</summary>
-        <div class="a">
-          <ul>
-            <li>AL WASEEM GLOBAL SOLUTIONS is an independent service company. It is not an embassy, consulate, government authority, university or airline, and is not affiliated with any of them unless stated in writing.</li>
-            <li>Visa, entry, admission and boarding decisions are made solely by the relevant authorities, universities and airlines. We cannot guarantee approvals, admission, availability or processing times.</li>
-            <li>Requirements, fees and procedures are set by official bodies and may change without notice. Information on this website is general guidance, not legal or immigration advice.</li>
-            <li>Our service fees are separate from government, university, airline and hotel charges, and are confirmed with you before any work begins.</li>
-            <li>A flight reservation is not a ticket. Fares are only confirmed at the time of quotation and are subject to airline rules.</li>
-            <li>You are responsible for making sure the information and documents you provide are accurate and genuine.</li>
-          </ul>
-        </div>
-      </details>
+    <div class="pol">
+      <details id="privacy"><summary>Privacy notice</summary><div class="a"><ul>
+        <li>The enquiry forms on this website do not send, save or store your information. They only prepare a message on your device, which you choose whether to send to us on WhatsApp.</li>
+        <li>When you contact us, we use your details only to respond to your enquiry and provide the service you request.</li>
+        <li>Please do not send passport numbers, passport photographs or other sensitive documents through this website. If documents are needed, we will request them privately.</li>
+        <li>Messages sent on WhatsApp are also subject to WhatsApp’s own terms and privacy policy.</li>
+        <li id="privacy-analytics">This website does not currently use analytics cookies.</li>
+        <li>To ask about information you have shared with us, email <a href="mailto:alwaseemglobalsolutions@gmail.com">alwaseemglobalsolutions@gmail.com</a>.</li>
+      </ul></div></details>
+      <details id="terms"><summary>Service terms</summary><div class="a"><ul>
+        <li>AL WASEEM GLOBAL SOLUTIONS is an independent travel and education services company.</li>
+        <li>Customers are responsible for making sure the information and documents they provide are accurate and genuine.</li>
+      </ul></div></details>
     </div>
-
-    <div class="legal">
-      <span>© <span id="year">2026</span> AL WASEEM GLOBAL SOLUTIONS. All rights reserved.</span>
-      <span>Photography: Unsplash (placeholder images).</span>
-    </div>
+    <div class="legal"><span>© <span id="year">2026</span> AL WASEEM GLOBAL SOLUTIONS. All rights reserved.</span><span>Photography: Unsplash</span></div>
   </div>
 </footer>
 
-<!-- Floating WhatsApp button -->
-<a class="fab" href="https://wa.me/2348149945127?text=Hello%20AL%20WASEEM%20GLOBAL%20SOLUTIONS%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="floating" aria-label="Chat with us on WhatsApp"><svg><use href="#i-whatsapp"/></svg><span>Chat with us</span></a>
+<!-- ================= WHATSAPP CHAT WIDGET ================= -->
+<button class="chat-btn" type="button" id="chat-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="chat"><svg><use href="#i-whatsapp"/></svg></button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat with AL WASEEM on WhatsApp">
+  <div class="chat__h"><img src="assets/mark.svg" alt="" width="40" height="40"><div><b>AL WASEEM</b><small>Replies on WhatsApp</small></div><button type="button" id="chat-x" aria-label="Close chat"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="chat__b">
+    <div class="bubble">Hello! How can we help you today? Choose a topic to start a WhatsApp chat.</div>
+    <div class="chat__topics" id="chat-topics"></div>
+    <div class="chat__line"><span>Send to:</span><button type="button" data-line="ng" aria-pressed="true">Nigeria</button><button type="button" data-line="eg" aria-pressed="false">Egypt</button></div>
+  </div>
+</div>
 
-<!-- Enquiry confirmation dialog -->
+<!-- Mobile action bar -->
+<nav class="mbar" aria-label="Quick actions">
+  <a class="m-call" href="tel:+2348149945127" data-track="call_click" data-label="ng_mbar"><svg class="i"><use href="#i-phone"/></svg> Call</a>
+  <button class="m-wa" type="button" id="m-wa" aria-controls="chat" aria-expanded="false"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp</button>
+  <button class="m-enq" type="button" data-open="flight"><svg class="i"><use href="#i-file-text"/></svg> Enquire</button>
+</nav>
+
+<!-- Enquiry confirmation -->
 <dialog id="confirm" aria-labelledby="confirm-title">
   <form method="dialog" class="dlg">
     <h2 id="confirm-title">Review your enquiry</h2>
-    <p class="small">This is the message that will open in WhatsApp. You can still edit it there before sending.</p>
+    <p class="small" style="margin:0">This message will open in WhatsApp, ready to send.</p>
     <pre id="confirm-msg"></pre>
-    <fieldset>
-      <legend>Send to</legend>
-      <label class="r"><input type="radio" name="line" value="ng" checked> Nigeria line · +234 814 994 5127</label>
-      <label class="r"><input type="radio" name="line" value="eg"> Egypt line · +20 127 999 4345</label>
+    <fieldset><legend>Send to</legend>
+      <label class="r"><input type="radio" name="line" value="ng" checked> Nigeria · +234 814 994 5127</label>
+      <label class="r"><input type="radio" name="line" value="eg"> Egypt · +20 127 999 4345</label>
     </fieldset>
     <div class="btns">
-      <button class="btn btn--ghost" value="cancel" type="submit">Edit details</button>
+      <button class="btn btn--line" value="cancel" type="submit">Edit details</button>
       <a class="btn btn--wa" id="confirm-go" href="https://wa.me/2348149945127" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg> Open WhatsApp</a>
     </div>
   </form>
 </dialog>
 
-<!-- Optional analytics consent (only shown when a GA4 ID is configured) -->
 <div class="consent" id="consent" role="region" aria-label="Cookie consent">
-  <p>We would like to use Google Analytics cookies to understand how visitors use this website. No enquiry details are collected.</p>
-  <div class="btns"><button class="btn btn--primary btn--sm" type="button" data-consent="yes">Accept</button><button class="btn btn--ghost btn--sm" type="button" data-consent="no">Decline</button></div>
+  <p>We would like to use Google Analytics cookies to understand how visitors use this website. Enquiry details are never collected.</p>
+  <div class="btns"><button class="btn btn--primary btn--sm" type="button" data-consent="yes">Accept</button><button class="btn btn--line btn--sm" type="button" data-consent="no">Decline</button></div>
 </div>
 
-<!-- Suggestions for form fields -->
 <datalist id="nationalities"><option value="Nigerian"><option value="Egyptian"><option value="Ghanaian"><option value="Cameroonian"><option value="Nigerien"><option value="Chadian"><option value="Sudanese"><option value="Senegalese"><option value="Beninese"><option value="Togolese"><option value="British"><option value="American"></datalist>
 <datalist id="countries"><option value="Nigeria"><option value="Egypt"><option value="Ghana"><option value="Cameroon"><option value="Niger"><option value="Chad"><option value="Sudan"><option value="Senegal"><option value="Benin"><option value="Togo"></datalist>
-<datalist id="cities"><option value="Lagos"><option value="Abuja"><option value="Kano"><option value="Port Harcourt"><option value="Kaduna"><option value="Ibadan"><option value="Ilorin"><option value="Sokoto"><option value="Enugu"><option value="Cairo"><option value="Alexandria"><option value="Hurghada"><option value="Sharm El Sheikh"><option value="Luxor"><option value="Jeddah"><option value="Dubai"><option value="London"><option value="Istanbul"></datalist>
-<datalist id="courses"><option value="Medicine"><option value="Pharmacy"><option value="Dentistry"><option value="Engineering"><option value="Islamic Studies"><option value="Arabic Language"><option value="Sharia &amp; Law"><option value="Business Administration"><option value="Computer Science"><option value="Nursing"><option value="Postgraduate (Masters / PhD)"></datalist>
+<datalist id="courses"><option value="Medicine"><option value="Pharmacy"><option value="Dentistry"><option value="Nursing"><option value="Engineering"><option value="Computer Science"><option value="Business Administration"><option value="Islamic Studies"><option value="Arabic Language"><option value="Sharia &amp; Law"><option value="Postgraduate (Master’s / PhD)"></datalist>
+<datalist id="hotelcities"><option value="Cairo"><option value="Giza"><option value="Alexandria"><option value="Luxor"><option value="Aswan"><option value="Hurghada"><option value="Sharm El Sheikh"><option value="Lagos"><option value="Abuja"><option value="Dubai"></datalist>
+<datalist id="unilist"></datalist>
 
-<noscript><p style="text-align:center;padding:16px;background:#FAF7F0">JavaScript is turned off, so the enquiry forms cannot prepare messages. Please message us directly on WhatsApp: <a href="https://wa.me/2348149945127">+234 814 994 5127</a> or <a href="https://wa.me/201279994345">+20 127 999 4345</a>.</p></noscript>
+<noscript><p style="text-align:center;padding:16px;background:#F7F5EF">JavaScript is off, so the enquiry panel cannot prepare messages. Message us directly on WhatsApp: <a href="https://wa.me/2348149945127">+234 814 994 5127</a> or <a href="https://wa.me/201279994345">+20 127 999 4345</a>.</p></noscript>
 
 <script>
 /* =====================================================================
-   CONFIGURATION — edit these values only
+   DATA / CONFIG — edit these values
    ===================================================================== */
 const CONFIG = {
   business: "AL WASEEM GLOBAL SOLUTIONS",
-  whatsapp: { ng: "2348149945127", eg: "201279994345" },   // digits only, with country code
-  // Default WhatsApp line for each form: "ng" (Nigeria) or "eg" (Egypt)
-  defaultLine: { "Egypt Visa Assistance": "ng", "Flight Reservation": "ng", "Study in Egypt": "ng" },
-  ga4Id: ""   // e.g. "G-XXXXXXXXXX" — leave empty to disable analytics completely
+  whatsapp: { ng: "2348149945127", eg: "201279994345" },  // digits only, with country code
+  defaultLine: "ng",                                          // "ng" or "eg"
+  ga4Id: ""                                                   // e.g. "G-XXXXXXXXXX"; empty = no analytics
 };
+
+/* Airports for the flight search: [code, city, country] */
+const AIRPORTS = [
+  ["LOS","Lagos","Nigeria"],["ABV","Abuja","Nigeria"],["KAN","Kano","Nigeria"],["PHC","Port Harcourt","Nigeria"],
+  ["ENU","Enugu","Nigeria"],["KAD","Kaduna","Nigeria"],["IBA","Ibadan","Nigeria"],["ILR","Ilorin","Nigeria"],
+  ["SKO","Sokoto","Nigeria"],["YOL","Yola","Nigeria"],["MIU","Maiduguri","Nigeria"],["QOW","Owerri","Nigeria"],
+  ["BNI","Benin City","Nigeria"],["CBQ","Calabar","Nigeria"],["QUO","Uyo","Nigeria"],["JOS","Jos","Nigeria"],
+  ["ABB","Asaba","Nigeria"],["AKR","Akure","Nigeria"],["GMO","Gombe","Nigeria"],
+  ["CAI","Cairo","Egypt"],["SPX","Giza (Sphinx)","Egypt"],["HBE","Alexandria","Egypt"],["HRG","Hurghada","Egypt"],
+  ["SSH","Sharm El Sheikh","Egypt"],["LXR","Luxor","Egypt"],["ASW","Aswan","Egypt"],
+  ["JED","Jeddah","Saudi Arabia"],["MED","Madinah","Saudi Arabia"],["RUH","Riyadh","Saudi Arabia"],
+  ["DXB","Dubai","UAE"],["DOH","Doha","Qatar"],["IST","Istanbul","Türkiye"],["AMM","Amman","Jordan"],
+  ["ADD","Addis Ababa","Ethiopia"],["NBO","Nairobi","Kenya"],["ACC","Accra","Ghana"],["DKR","Dakar","Senegal"],
+  ["ABJ","Abidjan","Côte d’Ivoire"],["COO","Cotonou","Benin"],["LFW","Lomé","Togo"],["NIM","Niamey","Niger"],
+  ["NDJ","N’Djamena","Chad"],["DLA","Douala","Cameroon"],["KRT","Khartoum","Sudan"],["CMN","Casablanca","Morocco"],
+  ["TUN","Tunis","Tunisia"],["JNB","Johannesburg","South Africa"],
+  ["LHR","London","United Kingdom"],["CDG","Paris","France"],["FRA","Frankfurt","Germany"],["AMS","Amsterdam","Netherlands"],
+  ["JFK","New York","United States"],["IAD","Washington","United States"],["YYZ","Toronto","Canada"],
+  ["KUL","Kuala Lumpur","Malaysia"],["CAN","Guangzhou","China"],["DEL","Delhi","India"]
+];
+/* Popular routes shown in the Flights section: [from, to] */
+const ROUTES = [["LOS","CAI"],["ABV","CAI"],["KAN","CAI"],["LOS","ABV"],["ABV","LOS"],["LOS","DXB"],["LOS","LHR"],["ABV","IST"]];
+
+/* Universities for the explorer: [name, city, type, official website] */
+const UNIS = [
+  ["Al-Azhar University","Cairo","Al-Azhar","https://www.azhar.edu.eg/"],
+  ["Cairo University","Giza","Public","https://cu.edu.eg/"],
+  ["Ain Shams University","Cairo","Public","https://www.asu.edu.eg/"],
+  ["Alexandria University","Alexandria","Public","https://alexu.edu.eg/"],
+  ["Helwan University","Cairo","Public","https://www.helwan.edu.eg/"],
+  ["Mansoura University","Mansoura","Public","https://www.mans.edu.eg/"],
+  ["Assiut University","Assiut","Public","https://www.aun.edu.eg/"],
+  ["Zagazig University","Zagazig","Public","https://www.zu.edu.eg/"],
+  ["Tanta University","Tanta","Public","https://tanta.edu.eg/"],
+  ["Benha University","Benha","Public","https://bu.edu.eg/"],
+  ["The American University in Cairo","New Cairo","Private","https://www.aucegypt.edu/"],
+  ["The British University in Egypt","El Shorouk","Private","https://www.bue.edu.eg/"],
+  ["German University in Cairo","New Cairo","Private","https://www.guc.edu.eg/"]
+];
+
+/* Chat widget topics: [label, message] */
+const TOPICS = [
+  ["Egypt visa","I would like help with an Egypt visa."],
+  ["Flight booking","I would like to book a flight."],
+  ["Study in Egypt","I would like to study in Egypt."],
+  ["Hotel reservation","I would like to reserve a hotel."],
+  ["Egypt tours","I would like to plan a tour in Egypt."],
+  ["Something else","I have a question."]
+];
 
 (function () {
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const waUrl = (line, text) => "https://wa.me/" + CONFIG.whatsapp[line] + "?text=" + encodeURIComponent(text);
+  const greet = (t) => "Hello " + CONFIG.business + ",\n" + t;
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Analytics helper (no-op unless GA4 is enabled and accepted) ---------- */
-  function track(name, params) {
-    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
-  }
-  document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-track]");
-    if (t) track(t.dataset.track, { link_label: t.dataset.label || "" });
-  });
+  /* ---------- Analytics hook (no-op unless GA4 enabled and accepted) ---------- */
+  const track = (n, p) => { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); };
+  document.addEventListener("click", (e) => { const t = e.target.closest("[data-track]"); if (t) track(t.dataset.track, { link_label: t.dataset.label || "" }); });
 
-  /* ---------- Mobile navigation drawer ---------- */
-  const drawer = $("#drawer");
-  const openBtn = $(".header .menu-btn");
+  /* ---------- Dates ---------- */
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $$('input[type="date"]').forEach((d) => (d.min = today));
+  const fmtDate = (v) => new Date(v + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  /* ---------- Mobile drawer ---------- */
+  const drawer = $("#drawer"), menuBtn = $(".header .menu-btn");
   let lastFocus = null;
-  function openDrawer() {
-    lastFocus = document.activeElement;
-    drawer.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-    openBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-    $(".drawer__panel a", drawer).focus();
-  }
-  function closeDrawer() {
-    drawer.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-    openBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-  openBtn.addEventListener("click", openDrawer);
+  const openDrawer = () => { lastFocus = document.activeElement; drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); menuBtn.setAttribute("aria-expanded", "true"); document.body.style.overflow = "hidden"; $(".drawer__panel a", drawer).focus(); };
+  const closeDrawer = () => { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); menuBtn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+  menuBtn.addEventListener("click", openDrawer);
   $$("[data-close]", drawer).forEach((el) => el.addEventListener("click", closeDrawer));
   $$(".drawer__panel a", drawer).forEach((a) => a.addEventListener("click", () => { lastFocus = null; closeDrawer(); }));
   document.addEventListener("keydown", (e) => {
     if (!drawer.classList.contains("open")) return;
     if (e.key === "Escape") closeDrawer();
-    if (e.key === "Tab") {           // keep keyboard focus inside the open drawer
-      const f = $$("a,button", $(".drawer__panel", drawer));
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
+    if (e.key === "Tab") { const f = $$("a,button", $(".drawer__panel", drawer)), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   });
 
-  /* ---------- WhatsApp URL builder (official click-to-chat format) ---------- */
-  function waUrl(line, text) {
-    return "https://wa.me/" + CONFIG.whatsapp[line] + "?text=" + encodeURIComponent(text);
+  /* ---------- Accessible tabs (enquiry panel + visa types) ---------- */
+  function tabs(list, onChange) {
+    const ts = $$('[role="tab"]', list);
+    const select = (t, focus) => {
+      ts.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+      if (focus) t.focus();
+      if (onChange) onChange(t);
+    };
+    ts.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); select(ts[(i + k + ts.length) % ts.length], true); }
+        if (e.key === "Home") { e.preventDefault(); select(ts[0], true); }
+        if (e.key === "End") { e.preventDefault(); select(ts[ts.length - 1], true); }
+      });
+    });
+    return (id) => select(document.getElementById(id));
   }
+  const selectPanel = tabs($(".tabs"), (t) => track("panel_tab", { tab: t.id }));
+  tabs($(".vtabs"));
 
-  /* ---------- Form validation ---------- */
-  const today = new Date();
-  const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  $$('input[type="date"]').forEach((d) => (d.min = iso));
+  /* Buttons elsewhere on the page open a panel tab, optionally pre-filled */
+  const PANEL = { flight: "t-flight", visa: "t-visa", study: "t-study", hotel: "t-hotel", tour: "t-tour" };
+  function openPanel(key, fill) {
+    selectPanel(PANEL[key]);
+    Object.entries(fill || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) { el.value = v; const f = el.closest(".fld"); if (f) f.classList.remove("invalid"); } });
+    $("#guide").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    const first = $$("#p-" + key + " input:not([type=hidden]):not([type=radio]), #p-" + key + " select").find((el) => el.required && !el.value);
+    setTimeout(() => (first || document.getElementById(PANEL[key])).focus({ preventScroll: true }), reduced() ? 0 : 500);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]"); if (!b) return;
+    const fill = {};
+    if (b.dataset.visa) fill["v-type"] = b.dataset.visa;
+    if (b.dataset.uni) fill["s-uni"] = b.dataset.uni;
+    if (b.dataset.from) { fill["f-from"] = b.dataset.from; fill["f-to"] = b.dataset.to; }
+    openPanel(b.dataset.open, fill);
+  });
 
-  function validField(el) {
+  /* ---------- Flight: trip type, swap, travellers ---------- */
+  const retWrap = $("#ret-wrap"), ret = $("#f-ret");
+  $$('#p-flight input[name="Trip type"]').forEach((r) => r.addEventListener("change", () => {
+    const isRet = $('#p-flight input[name="Trip type"]:checked').value === "Return";
+    retWrap.hidden = !isRet; ret.required = isRet; if (!isRet) ret.value = "";
+  }));
+  $("#f-date").addEventListener("change", (e) => { ret.min = e.target.value || today; });
+  $("#swap").addEventListener("click", () => { const a = $("#f-from"), b = $("#f-to"); [a.value, b.value] = [b.value, a.value]; });
+
+  const pax = { ad: 1, ch: 0, in: 0 }, paxBox = $("#pax"), paxBtn = $("#pax-btn");
+  function paxRender() {
+    $("#n-ad").textContent = pax.ad; $("#n-ch").textContent = pax.ch; $("#n-in").textContent = pax.in;
+    $$(".step button", paxBox).forEach((b) => {
+      const k = b.dataset.k, up = b.dataset.d === "1";
+      b.disabled = up ? (k === "in" ? pax.in >= pax.ad : pax.ad + pax.ch >= 9) : pax[k] <= (k === "ad" ? 1 : 0);
+    });
+    const parts = [pax.ad + (pax.ad > 1 ? " adults" : " adult")];
+    if (pax.ch) parts.push(pax.ch + (pax.ch > 1 ? " children" : " child"));
+    if (pax.in) parts.push(pax.in + (pax.in > 1 ? " infants" : " infant"));
+    const s = parts.join(", ") + " · " + $("#cabin").value;
+    $("#pax-sum").textContent = s; $("#pax-val").value = s;
+  }
+  $$(".step button", paxBox).forEach((b) => b.addEventListener("click", () => { pax[b.dataset.k] += +b.dataset.d; if (pax.in > pax.ad) pax.in = pax.ad; paxRender(); }));
+  $("#cabin").addEventListener("change", paxRender);
+  const paxToggle = (open) => { paxBox.classList.toggle("show", open); paxBtn.setAttribute("aria-expanded", open); };
+  paxBtn.addEventListener("click", () => { const o = !paxBox.classList.contains("show"); paxToggle(o); if (o) $('.step button[data-d="1"]', paxBox).focus(); });
+  $("#pax-done").addEventListener("click", () => { paxToggle(false); paxBtn.focus(); });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#pax-wrap")) paxToggle(false); });
+  paxBox.addEventListener("keydown", (e) => { if (e.key === "Escape") { paxToggle(false); paxBtn.focus(); } });
+  paxRender();
+
+  /* ---------- Airport autocomplete (ARIA combobox) ---------- */
+  const label = (a) => a[1] + " (" + a[0] + ")";
+  $$("[data-airport]").forEach((inp, n) => {
+    const lb = document.createElement("ul");
+    lb.className = "ac"; lb.id = "ac-" + n; lb.setAttribute("role", "listbox"); lb.setAttribute("aria-label", "Airports");
+    inp.parentNode.appendChild(lb);
+    inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list"); inp.setAttribute("aria-expanded", "false"); inp.setAttribute("aria-controls", lb.id);
+    let items = [], act = -1;
+    const close = () => { lb.classList.remove("show"); inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); act = -1; };
+    const pick = (a) => { inp.value = label(a); close(); const f = inp.closest(".fld"); if (f.classList.contains("invalid")) check(inp); };
+    const render = () => {
+      const q = inp.value.trim().toLowerCase();
+      items = AIRPORTS.filter((a) => !q || a[0].toLowerCase().startsWith(q) || a[1].toLowerCase().includes(q) || a[2].toLowerCase().startsWith(q)).slice(0, 8);
+      if (!items.length || items.some((a) => label(a).toLowerCase() === q)) return close();
+      lb.innerHTML = items.map((a, i) => '<li role="option" id="' + lb.id + "-" + i + '" aria-selected="false"><span><b>' + esc(a[1]) + "</b> <small>" + esc(a[2]) + '</small></span><span class="code">' + esc(a[0]) + "</span></li>").join("");
+      $$("li", lb).forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(items[i]); }));
+      lb.classList.add("show"); inp.setAttribute("aria-expanded", "true"); act = -1;
+    };
+    const move = (d) => {
+      const lis = $$("li", lb); if (!lis.length) return;
+      act = (act + d + lis.length) % lis.length;
+      lis.forEach((li, i) => li.setAttribute("aria-selected", i === act));
+      inp.setAttribute("aria-activedescendant", lis[act].id); lis[act].scrollIntoView({ block: "nearest" });
+    };
+    inp.addEventListener("input", render);
+    inp.addEventListener("focus", render);
+    inp.addEventListener("blur", () => setTimeout(close, 120));
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (!lb.classList.contains("show")) render(); move(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+      else if (e.key === "Enter" && act > -1 && lb.classList.contains("show")) { e.preventDefault(); pick(items[act]); }
+      else if (e.key === "Escape") close();
+    });
+  });
+
+  /* ---------- Popular routes ---------- */
+  const ap = Object.fromEntries(AIRPORTS.map((a) => [a[0], a]));
+  $("#routes").innerHTML = ROUTES.map(([f, t]) =>
+    '<button class="rt" type="button" data-open="flight" data-from="' + esc(label(ap[f])) + '" data-to="' + esc(label(ap[t])) + '"><span><span class="cities">' + esc(ap[f][1]) + " → " + esc(ap[t][1]) + '</span><span class="codes">' + f + " – " + t + '</span></span><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>').join("");
+
+  /* ---------- University explorer ---------- */
+  $("#unilist").innerHTML = UNIS.map((u) => '<option value="' + esc(u[0]) + '">').join("");
+  let uType = "all";
+  function renderUnis() {
+    const q = $("#u-q").value.trim().toLowerCase();
+    const list = UNIS.filter((u) => (uType === "all" || u[2] === uType) && (!q || (u[0] + " " + u[1]).toLowerCase().includes(q)));
+    $("#unis").innerHTML = list.length ? list.map((u) =>
+      '<li class="uni"><h4>' + esc(u[0]) + '</h4><div class="meta"><span class="type">' + esc(u[2]) + "</span><span>" + esc(u[1]) + '</span></div><div class="acts"><button type="button" data-open="study" data-uni="' + esc(u[0]) + '">Enquire<span class="sr-only"> about ' + esc(u[0]) + '</span> →</button><a href="' + esc(u[3]) + '" target="_blank" rel="noopener">Official website<span class="sr-only"> of ' + esc(u[0]) + "</span></a></div></li>").join("")
+      : '<li class="empty">No universities match your search. Tell us what you are looking for in a study enquiry.</li>';
+  }
+  $("#u-q").addEventListener("input", renderUnis);
+  $$(".chip").forEach((c) => c.addEventListener("click", () => { uType = c.dataset.type; $$(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); renderUnis(); }));
+  renderUnis();
+
+  /* ---------- Validation ---------- */
+  function valid(el) {
     const v = el.value.trim();
-    if (!v) return false;
-    if (el.hasAttribute("data-phone")) {
-      const digits = v.replace(/[^\d]/g, "");
-      return /^\+?[\d\s()-]+$/.test(v) && digits.length >= 8 && digits.length <= 15;
+    if (!v) return !el.required;
+    if (el.hasAttribute("data-phone")) { const d = v.replace(/\D/g, ""); return /^\+?[\d\s()-]+$/.test(v) && d.length >= 8 && d.length <= 15; }
+    if (el.type === "date") {
+      if (v < today) return false;
+      if (el.id === "f-ret") return v >= ($("#f-date").value || today);
+      if (el.id === "h-out") return v > ($("#h-in").value || today);
     }
-    if (el.type === "date") return v >= iso;
     return true;
   }
   function check(el) {
-    const ok = validField(el);
-    el.closest(".field").classList.toggle("invalid", !ok);
-    el.setAttribute("aria-invalid", ok ? "false" : "true");
+    const ok = valid(el), f = el.closest(".fld");
+    if (f) f.classList.toggle("invalid", !ok);
+    el.setAttribute("aria-invalid", !ok);
     return ok;
   }
+  const fieldsOf = (form) => $$("input,select", form).filter((el) => el.name && el.type !== "hidden" && el.type !== "radio" && !el.closest("[hidden]"));
 
-  /* ---------- Enquiry forms -> confirmation -> WhatsApp ---------- */
-  const dlg = $("#confirm");
+  /* ---------- Enquiry → review → WhatsApp ---------- */
+  const dlg = $("#confirm"), go = $("#confirm-go");
   let pending = null;
+  const line = () => ($('input[name="line"]:checked', dlg) || {}).value || CONFIG.defaultLine;
+  const refresh = () => { if (pending) go.href = waUrl(line(), pending.msg); };
+  $$('input[name="line"]', dlg).forEach((r) => r.addEventListener("change", refresh));
+  go.addEventListener("click", () => { if (pending) track("form_submit_whatsapp", { service: pending.service, line: line() }); setTimeout(() => dlg.close("sent"), 0); });
 
   $$("form[data-service]").forEach((form) => {
     let started = false;
     form.addEventListener("input", (e) => {
       if (!started) { started = true; track("form_start", { service: form.dataset.service }); }
-      if (e.target.closest(".field.invalid")) check(e.target);
+      if (e.target.closest(".fld.invalid")) check(e.target);
     });
-    $$("input,select", form).forEach((el) => {
-      const err = el.closest(".field").querySelector(".err");
+    $$(".fld input:not([type=hidden]), .fld select", form).forEach((el) => {
+      const fld = el.closest(".fld"), err = fld && fld.querySelector(".err");
       if (err) { err.id = el.id + "-err"; el.setAttribute("aria-describedby", err.id); }
       el.addEventListener("blur", () => { if (el.value) check(el); });
     });
-
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const fields = $$("input,select", form);
-      const bad = fields.filter((el) => !check(el));
+      const fs = fieldsOf(form), bad = fs.filter((el) => !check(el));
       if (bad.length) { bad[0].focus(); return; }
-
-      const service = form.dataset.service;
-      const lines = fields.map((el) => {
-        let v = el.value.trim();
-        if (el.type === "date") v = new Date(v + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-        return el.name + ": " + v;
+      const lines = [];
+      const trip = $('input[name="Trip type"]:checked', form);
+      if (trip) lines.push("Trip type: " + trip.value);
+      fs.forEach((el) => {
+        const v = el.value.trim(); if (!v) return;
+        if (el.name === "WhatsApp number") { const h = $('input[type="hidden"][name]', form); if (h) lines.push(h.name + ": " + h.value); }
+        lines.push(el.name + ": " + (el.type === "date" ? fmtDate(v) : v));
       });
-      const msg =
-        "Hello " + CONFIG.business + ",\n" +
-        "I would like to enquire about *" + service + "*.\n\n" +
-        lines.join("\n") +
-        "\n\n(Sent from the AL WASEEM website)";
-
+      const service = form.dataset.service;
+      const msg = greet("I would like to enquire about *" + service + "*.\n\n" + lines.join("\n") + "\n\n(Sent from the AL WASEEM website)");
       pending = { service, msg };
       $("#confirm-msg").textContent = msg;
-      const def = CONFIG.defaultLine[service] || "ng";
-      $$('input[name="line"]', dlg).forEach((r) => (r.checked = r.value === def));
-      refreshLink();
-      if (typeof dlg.showModal === "function") dlg.showModal();
-      else window.location.href = go.href;   // very old browsers without <dialog>
+      $$('input[name="line"]', dlg).forEach((r) => (r.checked = r.value === CONFIG.defaultLine));
+      refresh();
+      if (typeof dlg.showModal === "function") dlg.showModal(); else window.location.href = go.href;
     });
   });
 
-  // The "Open WhatsApp" control is a normal link (works even where pop-ups are blocked).
-  // Its address is refreshed whenever the message or the selected line changes.
-  const go = $("#confirm-go");
-  function currentLine() { return ($('input[name="line"]:checked', dlg) || {}).value || "ng"; }
-  function refreshLink() { if (pending) go.href = waUrl(currentLine(), pending.msg); }
-  $$('input[name="line"]', dlg).forEach((r) => r.addEventListener("change", refreshLink));
-  go.addEventListener("click", () => {
-    if (pending) track("form_submit_whatsapp", { service: pending.service, line: currentLine() });
-    setTimeout(() => dlg.close("sent"), 0);
-  });
-
-  /* ---------- Interactive enquiry guide ---------- */
-  const GUIDE = {
-    visa:    { text: "Use the short Egypt visa form. Choose your visa type, or select “Not sure” and we will advise you.", href: "#visa", label: "Go to the visa form" },
-    flights: { text: "Send us your departure city, destination and travel date. We will reply with available options.", href: "#flights", label: "Go to the flight form" },
-    study:   { text: "Tell us your country and preferred course. We will explain your options and the application steps.", href: "#study", label: "Go to the study form" },
-    hotels:  { text: "Share your city and dates on WhatsApp and we will send available hotel options.", href: "#hotels", label: "See hotel reservations" },
-    tours:   { text: "Tell us what you would like to see in Egypt and when, and we will suggest options.", href: "#tours", label: "See Egypt tours" },
-    other:   { text: "Send us a WhatsApp message describing what you need, and we will point you in the right direction.", wa: true, label: "Message us on WhatsApp" }
+  /* ---------- WhatsApp chat widget ---------- */
+  const chat = $("#chat"), chatBtn = $("#chat-btn"), mWa = $("#m-wa");
+  let chatLine = CONFIG.defaultLine, chatOpener = chatBtn;
+  function renderTopics() {
+    $("#chat-topics").innerHTML = TOPICS.map((t) =>
+      '<a href="' + esc(waUrl(chatLine, greet(t[1]))) + '" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="chat_' + esc(t[0]) + '"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>' + esc(t[0]) + "</a>").join("");
+  }
+  const chatToggle = (open, opener) => {
+    chat.classList.toggle("show", open);
+    [chatBtn, mWa].forEach((b) => b.setAttribute("aria-expanded", open));
+    if (open) { chatOpener = opener || chatBtn; $("#chat-topics a").focus(); track("chat_open"); }
   };
-  const out = $("#guide-out");
-  $$(".guide__opts button").forEach((b) => b.addEventListener("click", () => {
-    $$(".guide__opts button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const g = GUIDE[b.dataset.go];
-    const link = g.wa
-      ? '<a class="btn btn--wa btn--sm" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="guide" href="' + waUrl("ng", "Hello " + CONFIG.business + ", I would like to make an enquiry.") + '">' + g.label + "</a>"
-      : '<a class="btn btn--primary btn--sm" href="' + g.href + '">' + g.label + "</a>";
-    out.innerHTML = "<p>" + g.text + "</p>" + link;
-    out.classList.add("show");
-    track("guide_select", { option: b.dataset.go });
-  }));
-  // When the guide sends someone to a form, focus the first field
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest('#guide-out a[href^="#"]');
-    if (!a) return;
-    const f = $(a.getAttribute("href") + " form input");
-    if (f) setTimeout(() => f.focus({ preventScroll: true }), 600);
-  });
+  chatBtn.addEventListener("click", () => chatToggle(!chat.classList.contains("show"), chatBtn));
+  mWa.addEventListener("click", () => chatToggle(!chat.classList.contains("show"), mWa));
+  const chatClose = () => { chatToggle(false); chatOpener.focus(); };
+  $("#chat-x").addEventListener("click", chatClose);
+  chat.addEventListener("keydown", (e) => { if (e.key === "Escape") chatClose(); });
+  $$(".chat__line button").forEach((b) => b.addEventListener("click", () => { chatLine = b.dataset.line; $$(".chat__line button").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderTopics(); }));
+  renderTopics();
 
-  /* ---------- Section view tracking (popular services) ---------- */
+  /* ---------- Section views ---------- */
   if ("IntersectionObserver" in window) {
     const seen = new Set();
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (en.isIntersecting && !seen.has(en.target.id)) { seen.add(en.target.id); track("service_view", { section: en.target.id }); }
-    }), { threshold: 0.35 });
-    ["visa", "flights", "study", "tourism"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting && !seen.has(en.target.id)) { seen.add(en.target.id); track("service_view", { section: en.target.id }); } }), { threshold: 0.3 });
+    ["visa", "flights", "study", "tourism"].forEach((id) => io.observe(document.getElementById(id)));
   }
 
-  /* ---------- Footer year ---------- */
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------- Google Analytics 4 (loads only if configured AND accepted) ---------- */
+  /* ---------- Google Analytics 4 (only if configured AND accepted) ---------- */
   function loadGA() {
-    if (!CONFIG.ga4Id) return;
-    const s = document.createElement("script");
-    s.async = true;
+    const s = document.createElement("script"); s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.ga4Id);
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", CONFIG.ga4Id, { anonymize_ip: true });
+    window.gtag("js", new Date()); window.gtag("config", CONFIG.ga4Id, { anonymize_ip: true });
   }
   if (CONFIG.ga4Id) {
-    $("#privacy-analytics").textContent = "With your consent, this website uses Google Analytics to measure visits and which services are popular. It does not record the contents of enquiry forms.";
-    let choice = null;
-    try { choice = localStorage.getItem("aw_consent"); } catch (e) {}
-    if (choice === "yes") loadGA();
-    else if (choice !== "no") {
-      const c = $("#consent");
-      c.classList.add("show");
-      $$("[data-consent]", c).forEach((b) => b.addEventListener("click", () => {
-        try { localStorage.setItem("aw_consent", b.dataset.consent); } catch (e) {}
-        c.classList.remove("show");
-        if (b.dataset.consent === "yes") loadGA();
-      }));
+    $("#privacy-analytics").textContent = "With your consent, this website uses Google Analytics to measure visits and popular services. It never records what you type into the enquiry forms.";
+    let c = null; try { c = localStorage.getItem("aw_consent"); } catch (e) {}
+    if (c === "yes") loadGA();
+    else if (c !== "no") {
+      const box = $("#consent"); box.classList.add("show");
+      $$("[data-consent]", box).forEach((b) => b.addEventListener("click", () => { try { localStorage.setItem("aw_consent", b.dataset.consent); } catch (e) {} box.classList.remove("show"); if (b.dataset.consent === "yes") loadGA(); }));
     }
   }
 })();
