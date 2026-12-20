@@ -36,7 +36,7 @@ Your browser ──login──► Supabase Auth
      │
      ├── reads/writes ──► Supabase Postgres (Row Level Security: owner only)
      │
-     └── AI requests ───► Supabase Edge Function "ai" ──► OpenAI or Anthropic API
+     └── AI requests ───► Supabase Edge Function "ai" ──► Google Gemini (free) or Groq (free); OpenAI/Anthropic optional
                                (checks owner, limits, budget; logs cost)
 Hosting of the app: Cloudflare Pages (free), built from the assistant/ folder.
 ```
@@ -91,22 +91,22 @@ The approvals table already supports the other sensitive actions (bulk messages,
 - **Owner role** is set by the database for the first account only. A user cannot change their own role.
 - **Keys**: the app uses only the Supabase *URL* and *anon/publishable key*, which are designed to be public. The **service-role/secret key and the AI key are never in the app or the repository**. The AI key is stored as a Supabase secret.
 - **AI safety**: the AI only receives agency, follow-up, communication and competitor data, never suppliers. It is instructed never to invent facts, prices, interest or suppliers. Extracted leads are cross-checked against your pasted text.
-- **Cost controls**: AI on/off, a daily request limit (default 40), a monthly budget (default US$5), a per-minute limit (6), and a maximum length for each answer. Usage records are written only by the server, so they cannot be reset from the browser.
+- **Usage controls**: AI on/off, a daily request limit (default 40), a monthly budget for paid providers (default US$5), a per-minute limit (6), and a maximum length for each answer. Usage records are written only by the server, so they cannot be reset from the browser.
 - **Audit trail**: approvals, status changes, AI actions, deletions (with a copy of the deleted record) and settings changes are logged permanently.
 - **Hosting headers**: no indexing by search engines, no embedding in other sites.
 - **Input checks** in forms *and* in the database (valid emails, a source required for every lead and price, length limits).
 - CSV export protects against spreadsheet formula injection.
 
-## 6. Costs
+## 6. Costs: everything can run at US$0
 
 | Item | Cost |
 |---|---|
 | GitHub | Free |
-| Supabase (Free plan) | Free: 500 MB database, 50,000 monthly users, 500,000 Edge Function calls. Free projects pause after about a week without activity (you can restore them in one click), and **the Free plan has no automatic backups**. Use CSV export regularly, or upgrade to Pro (about US$25/month) for daily backups when the data becomes valuable. |
-| Cloudflare Pages | Free |
-| AI API (OpenAI or Anthropic) | **Pay per use. A ChatGPT or Claude subscription does not include API credit.** You buy prepaid credit (e.g. US$5–10) on the provider's developer platform. With the default small model, a message draft costs roughly US$0.001 or less and a report roughly US$0.005, so US$5 covers thousands of requests. The monthly budget setting stops spending at your limit. |
-| WhatsApp / email | Free (sent from your own apps). The WhatsApp Business API (Phase 4) is charged per conversation by Meta. |
-| Domain for the app | Optional. The free `*.pages.dev` address works. A subdomain of your existing domain (e.g. `app.alwaseemglobal.com.ng`) costs nothing extra. |
+| Supabase (Free plan) | Free: 500 MB database, 500,000 Edge Function calls a month. Free projects pause after about a week without use (restore them in one click from the dashboard). **The Free plan has no automatic backups**, so download your agencies regularly with **Export CSV** (free). |
+| Cloudflare Pages | Free, no card needed. |
+| AI | **Free with Google Gemini** (key from Google AI Studio, no card needed) or **Groq** (free key). Free plans limit how many requests you can make per minute and per day; the app's daily limit (default 40) keeps you inside them. When the free allowance runs out, the app says so and you try again later. Note: on Google's free plan, Google may use what you send to improve its products. The AI never receives supplier records, but avoid pasting anything confidential into the AI screens. Paid providers (OpenAI, Anthropic) remain available if you ever want them. |
+| WhatsApp / email | Free (sent from your own WhatsApp and email). |
+| App address | Free `*.pages.dev` address. A domain is not needed. |
 
 ## 7. Setup: step by step
 
@@ -116,11 +116,11 @@ These are done one at a time. The assistant (Claude) will guide you through each
 2. **Lock sign-ups and create your owner account.** Supabase → Authentication → Sign In / Providers → turn off "Allow new users to sign up". Then Authentication → Users → Add user → Create new user, with your email, a strong password and "Auto confirm" ticked. Being the first account, it becomes the owner.
 3. **Host the app.** Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → choose `al-waseem`. Settings: Root directory `assistant`, Build command `npm run build`, Output directory `dist`. Add two environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (from Supabase → Project Settings → API; use the **anon/publishable** key, never the service_role/secret key).
 4. **Tell Supabase the app's address.** Supabase → Authentication → URL Configuration → Site URL = your Pages address (e.g. `https://al-waseem-assistant.pages.dev`). This makes password-reset links work.
-5. **AI (optional, can wait).** Supabase → Edge Functions → Deploy a new function → Via Editor → name it `ai` → paste the contents of `supabase/functions/ai/index.ts` → Deploy. Then Edge Functions → Secrets → add `OPENAI_API_KEY` (from platform.openai.com → API keys) or `ANTHROPIC_API_KEY` (from console.anthropic.com). Optional secrets: `AI_MODEL`, `ALLOWED_ORIGINS` (your Pages address), `AI_PRICE_IN_PER_MTOK`, `AI_PRICE_OUT_PER_MTOK`, `AI_BASE_URL`. Settings → "AI and cost controls" shows whether it is connected.
+5. **Free AI (optional, can wait).** Get a free key at **aistudio.google.com** → Get API key → Create API key (signed in with a Google account; no card). Then Supabase → Edge Functions → Deploy a new function → Via Editor → name it `ai` → paste the contents of `supabase/functions/ai/index.ts` → Deploy. Then Edge Functions → Secrets → add `GEMINI_API_KEY` with the key as its value. (Alternative free option: a key from console.groq.com saved as `GROQ_API_KEY`.) Optional secrets: `AI_MODEL`, `ALLOWED_ORIGINS` (your Pages address). Settings → "AI and cost controls" shows whether it is connected.
 
 Everything except the AI works after steps 1–4.
 
-Default AI models: `gpt-4.1-mini` (OpenAI) or `claude-haiku-5-5` (Anthropic). Set `AI_MODEL` if your provider lists a different current small model. Update the two price secrets to the provider's current prices so cost estimates stay accurate.
+Default AI models: `gemini-2.5-flash` (Gemini, free), `llama-3.3-70b-versatile` (Groq, free), `gpt-4.1-mini` (OpenAI, paid) or `claude-haiku-5-5` (Anthropic, paid). Providers rename models from time to time: if the app says a model was not found, set the `AI_MODEL` secret to a current one listed by the provider.
 
 ## 8. Running and testing on a computer (for a developer)
 

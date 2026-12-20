@@ -11,13 +11,16 @@
 // questions about your records and write reports. It never sends anything
 // and never sees supplier records.
 //
-// Secrets (set with `supabase secrets set NAME=value`):
-//   OPENAI_API_KEY or ANTHROPIC_API_KEY   one of them is required
-//   AI_PROVIDER     optional: "openai" or "anthropic" (default: whichever key is set)
-//   AI_MODEL        optional: model name (defaults below)
-//   AI_PRICE_IN_PER_MTOK / AI_PRICE_OUT_PER_MTOK   optional: USD per million tokens, for cost estimates
-//   AI_BASE_URL     optional: an OpenAI-compatible API address (default https://api.openai.com/v1)
-//   ALLOWED_ORIGINS optional: comma-separated web addresses allowed to call this function
+// Secrets (Supabase -> Edge Functions -> Secrets). Set ONE key:
+//   GEMINI_API_KEY      FREE: Google AI Studio key (recommended, no card needed)
+//   GROQ_API_KEY        FREE: Groq key (alternative)
+//   OPENAI_API_KEY or ANTHROPIC_API_KEY   paid, pay-per-use
+// Optional:
+//   AI_PROVIDER     "gemini", "groq", "openai" or "anthropic" (default: whichever key is set)
+//   AI_MODEL        model name (defaults below; change it if the provider renames its models)
+//   AI_PRICE_IN_PER_MTOK / AI_PRICE_OUT_PER_MTOK   USD per million tokens, for cost estimates (free providers: 0)
+//   AI_BASE_URL     any other OpenAI-compatible API address (used with OPENAI_API_KEY)
+//   ALLOWED_ORIGINS comma-separated web addresses allowed to call this function
 
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 
@@ -42,14 +45,35 @@ class UserError extends Error {
 }
 
 // ---------------------------------------------------------------- provider
-const OPENAI_KEY = Deno.env.get("OPENAI_API_KEY");
+// OpenAI-compatible providers. Gemini and Groq have free tiers (with rate limits).
+const PRESETS: Record<string, { keyVar: string; base: string; model: string; priceIn: number; priceOut: number; free: boolean }> = {
+  gemini: { keyVar: "GEMINI_API_KEY", base: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash", priceIn: 0, priceOut: 0, free: true },
+  groq: { keyVar: "GROQ_API_KEY", base: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", priceIn: 0, priceOut: 0, free: true },
+  openai: { keyVar: "OPENAI_API_KEY", base: Deno.env.get("AI_BASE_URL") ?? "https://api.openai.com/v1", model: "gpt-4.1-mini", priceIn: 0.4, priceOut: 1.6, free: false },
+};
 const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY");
-const PROVIDER = (Deno.env.get("AI_PROVIDER") ?? (ANTHROPIC_KEY && !OPENAI_KEY ? "anthropic" : "openai")).toLowerCase();
-const MODEL = Deno.env.get("AI_MODEL") ?? (PROVIDER === "anthropic" ? "claude-haiku-5-5" : "gpt-4.1-mini");
-const PRICE_IN = Number(Deno.env.get("AI_PRICE_IN_PER_MTOK") ?? (PROVIDER === "anthropic" ? "1" : "0.4"));
-const PRICE_OUT = Number(Deno.env.get("AI_PRICE_OUT_PER_MTOK") ?? (PROVIDER === "anthropic" ? "5" : "1.6"));
+const detected = ["gemini", "groq", "openai"].find((p) => Deno.env.get(PRESETS[p].keyVar)) ?? (ANTHROPIC_KEY ? "anthropic" : "gemini");
+const PROVIDER = (Deno.env.get("AI_PROVIDER") ?? detected).toLowerCase();
+const PRESET = PRESETS[PROVIDER];
+const API_KEY = PROVIDER === "anthropic" ? ANTHROPIC_KEY : PRESET ? Deno.env.get(PRESET.keyVar) : undefined;
+const IS_FREE = PRESET?.free ?? false;
+const MODEL = Deno.env.get("AI_MODEL") ?? (PROVIDER === "anthropic" ? "claude-haiku-5-5" : PRESET?.model ?? "gpt-4.1-mini");
+const PRICE_IN = Number(Deno.env.get("AI_PRICE_IN_PER_MTOK") ?? (PROVIDER === "anthropic" ? 1 : PRESET?.priceIn ?? 0));
+const PRICE_OUT = Number(Deno.env.get("AI_PRICE_OUT_PER_MTOK") ?? (PROVIDER === "anthropic" ? 5 : PRESET?.priceOut ?? 0));
 const MAX_INPUT_CHARS = 60_000;
-const OPENAI_BASE = (Deno.env.get("AI_BASE_URL") ?? "https://api.openai.com/v1").replace(/\/$/, "");
+const BASE = (PRESET?.base ?? "").replace(/\/$/, "");
+const KEY_NAME = PROVIDER === "anthropic" ? "ANTHROPIC_API_KEY" : PRESET?.keyVar ?? "GEMINI_API_KEY";
+
+function providerError(status: number, msg: string): UserError {
+  if (status === 429) {
+    return new UserError(IS_FREE
+      ? "The free AI allowance is used up for now (the provider limits requests per minute and per day). Please wait a few minutes, or try again tomorrow."
+      : "The AI provider is busy or your credit has run out. Please try again later.", 429);
+  }
+  if (status === 401 || status === 403 || /api key/i.test(msg)) return new UserError(`The AI key was refused. Check the ${KEY_NAME} secret in Supabase.`, 502);
+  if (status === 404) return new UserError(`The AI model "${MODEL}" was not found. Set the AI_MODEL secret to a current model name.`, 502);
+  return new UserError("AI provider error: " + msg, 502);
+}
 
 type AIResult = { text: string; inputTokens: number; outputTokens: number };
 
@@ -66,22 +90,25 @@ async function callAI(system: string, user: string, maxTokens: number, wantJson:
       }),
     });
     const d = await r.json();
-    if (!r.ok) throw new UserError("AI provider error: " + (d?.error?.message ?? r.statusText), 502);
+    if (!r.ok) throw providerError(r.status, d?.error?.message ?? r.statusText);
     const text = (d.content ?? []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
     return { text, inputTokens: d.usage?.input_tokens ?? 0, outputTokens: d.usage?.output_tokens ?? 0 };
   }
-  if (!OPENAI_KEY) throw new UserError("The AI is not set up yet: OPENAI_API_KEY is missing. See the setup guide.", 503);
-  const r = await fetch(`${OPENAI_BASE}/chat/completions`, {
+  if (!PRESET) throw new UserError(`Unknown AI_PROVIDER "${PROVIDER}". Use gemini, groq, openai or anthropic.`, 503);
+  if (!API_KEY) throw new UserError(`The AI is not set up yet: add the ${KEY_NAME} secret in Supabase. See the setup guide.`, 503);
+  const r = await fetch(`${BASE}/chat/completions`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${OPENAI_KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: MODEL, max_completion_tokens: maxTokens,
+      model: MODEL,
+      ...(PROVIDER === "openai" && !Deno.env.get("AI_BASE_URL") ? { max_completion_tokens: maxTokens } : { max_tokens: maxTokens }),
       ...(wantJson ? { response_format: { type: "json_object" } } : {}),
       messages: [{ role: "system", content: system }, { role: "user", content: user }],
     }),
   });
-  const d = await r.json();
-  if (!r.ok) throw new UserError("AI provider error: " + (d?.error?.message ?? r.statusText), 502);
+  const d = await r.json().catch(() => ({}));
+  const err = Array.isArray(d) ? d[0]?.error : d?.error;
+  if (!r.ok) throw providerError(r.status, err?.message ?? r.statusText);
   return { text: d.choices?.[0]?.message?.content ?? "", inputTokens: d.usage?.prompt_tokens ?? 0, outputTokens: d.usage?.completion_tokens ?? 0 };
 }
 
@@ -128,7 +155,7 @@ async function checkLimits(db: SupabaseClient, settings: Record<string, unknown>
     throw new UserError(`Daily AI limit reached (${settings.ai_daily_request_limit} requests). It resets at midnight UTC, or raise it in Settings.`, 429);
   }
   const spent = (month.data ?? []).reduce((s: number, r: { est_cost_usd: number }) => s + Number(r.est_cost_usd), 0);
-  if (spent >= Number(settings.ai_monthly_budget_usd)) {
+  if (!IS_FREE && spent >= Number(settings.ai_monthly_budget_usd)) {
     throw new UserError(`Monthly AI budget reached (about $${spent.toFixed(2)} of $${settings.ai_monthly_budget_usd}). Raise it in Settings if you wish.`, 429);
   }
 }
@@ -349,7 +376,7 @@ Deno.serve(async (req) => {
     task = String(body.task ?? "");
     agencyId = body.agency_id;
     if (task === "status") {
-      return json(req, { ok: true, data: { configured: Boolean(PROVIDER === "anthropic" ? ANTHROPIC_KEY : OPENAI_KEY), provider: PROVIDER, model: MODEL } });
+      return json(req, { ok: true, data: { configured: Boolean(API_KEY), provider: PROVIDER, model: MODEL, free: IS_FREE } });
     }
     const fn = tasks[task];
     if (!fn) throw new UserError("Unknown task");
