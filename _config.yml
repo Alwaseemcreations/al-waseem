@@ -5,6 +5,8 @@ url: "https://alwaseemglobal.com.ng"
 baseurl: ""
 exclude:
   - project-docs
+  - assistant
+  - supabase
   - README.md
   - Gemfile
   - Gemfile.lock
