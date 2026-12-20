@@ -84,7 +84,7 @@ al-waseem/
 ├── _config.yml               ← site address settings; keeps project-docs/ off the public site
 ├── _layouts/default.html     ← the page shell: <head>, SEO tags, header, footer, scripts (one copy for all pages)
 ├── _includes/
-│   ├── header.html           ← top bar, navigation, Services menu, mobile drawer
+│   ├── header.html           ← logo, navigation, Services menu, WhatsApp Us button, mobile drawer (the phone-number top bar was removed in December 2026; numbers stay in the drawer, phone bottom bar, contact section and footer)
 │   ├── footer.html           ← footer, privacy notice, service terms
 │   ├── overlays.html         ← chat widget, mobile action bar, form sheet, review dialog, consent banner, suggestion lists
 │   ├── page-header.html      ← the green page header with breadcrumb

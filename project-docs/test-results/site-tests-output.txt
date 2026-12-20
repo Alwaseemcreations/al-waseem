@@ -245,8 +245,8 @@ PASS home: no flight search panel in the opening
 PASS home: two hero actions
 PASS home: Discover Egypt shows 4 described photos
 PASS home: services in agreed order Egypt Travel & Tourism / Egypt Visa Assistance / Study in Egypt / Hotels & Airport Transfers / Flight Reservations / Travel Consultation
-PASS home: Explore Our Services moves to services (top 82)
-PASS home: Make an Enquiry moves to the enquiry form (top 82)
+PASS home: Explore Our Services moves to services (top 94)
+PASS home: Make an Enquiry moves to the enquiry form (top 94)
 PASS home: enquiry focus lands on Full name
 PASS home enquiry: service list starts with Egypt travel
 PASS home enquiry: only name, WhatsApp and service required
@@ -402,7 +402,7 @@ PASS transfer: only departure fields for drop-off
 PASS hotels page: hotel search message
 PASS consult: study fields hidden by default
 PASS consult: study fields for Studying in Egypt
-PASS contact: email links (4)
+PASS contact: email links (3)
 PASS contact: WhatsApp buttons for both lines
 PASS chat widget opens on a subpage
 PASS chat topics link to Nigeria line
