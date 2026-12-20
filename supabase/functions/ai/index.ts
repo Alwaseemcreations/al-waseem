@@ -350,14 +350,30 @@ Include: quotation date ${new Date().toISOString().slice(0, 10)}, a Markdown tab
   },
 };
 
+/** Reads a Supabase key from a single-value variable, or from a JSON map such as {"default": "..."}. */
+function projectKey(names: string[], mapName: string): string | undefined {
+  for (const n of names) {
+    const v = Deno.env.get(n);
+    if (v) return v;
+  }
+  try {
+    const map = JSON.parse(Deno.env.get(mapName) ?? "{}") as Record<string, string>;
+    return map.default ?? Object.values(map)[0];
+  } catch {
+    return undefined;
+  }
+}
+
 // ---------------------------------------------------------------- handler
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(req) });
   if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
 
   const url = Deno.env.get("SUPABASE_URL")!;
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!;
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  // Supabase provides either the legacy keys or the newer publishable/secret keys, depending on the project.
+  const anonKey = projectKey(["SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEY"], "SUPABASE_PUBLISHABLE_KEYS");
+  const serviceKey = projectKey(["SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY"], "SUPABASE_SECRET_KEYS");
+  if (!url || !anonKey || !serviceKey) return json(req, { error: "The server is missing its Supabase keys." }, 500);
   const authHeader = req.headers.get("Authorization") ?? "";
   // Acts as the signed-in user, so Row Level Security applies to everything it reads or writes.
   const db = createClient(url, anonKey, { global: { headers: { Authorization: authHeader } }, auth: { persistSession: false } });
