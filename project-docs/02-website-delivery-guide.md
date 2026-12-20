@@ -256,6 +256,18 @@ Do **not** add a file called `.nojekyll`: it would switch off the build and the 
 
 **After publishing, check:** WhatsApp from a phone on several pages, both call buttons, the email link, an old link such as `…/al-waseem/#visa`, and the social preview at https://www.opengraph.xyz.
 
+
+### 6.1 Custom domain: alwaseemglobal.com.ng
+
+- **Registered at:** Truehost Nigeria, 19 December 2026. Renewal is ₦7,000 a year (first year ₦5,500). Keep auto-renew or a reminder on, and keep **Registrar Lock** enabled.
+- **DNS:** Cloudflare, free plan, on the account of `alwaseemfoundation2020@gmail.com`. Truehost's nameservers are set to `achiel.ns.cloudflare.com` and `journey.ns.cloudflare.com`.
+- **DNS records (all "DNS only", grey cloud):** four `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www` → `alwaseemcreations.github.io`. Don't switch them to "Proxied" (orange): GitHub would then be unable to renew the free HTTPS certificate.
+- **In the site files:** `CNAME` holds the domain; `_config.yml` has `url: "https://alwaseemglobal.com.ng"` and `baseurl: ""`. Canonical addresses, structured data, the sitemap and `robots.txt` all follow these settings.
+- **In GitHub:** repository Settings → Pages shows the custom domain; **Enforce HTTPS** must stay ticked.
+- **Old address:** GitHub forwards `alwaseemcreations.github.io/al-waseem/…` to the same page on the new domain.
+- **Search Console:** add a **Domain** property for `alwaseemglobal.com.ng` (verified with a TXT record in Cloudflare DNS) and submit `https://alwaseemglobal.com.ng/sitemap.xml`. Because `robots.txt` now sits at the root of your own domain, search engines read it.
+- **To change domain later:** edit `CNAME` and the two lines in `_config.yml`, update DNS, then update Settings → Pages.
+
 ---
 
 ## 7. Google Search Console
