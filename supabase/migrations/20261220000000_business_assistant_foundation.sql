@@ -900,6 +900,11 @@ end $$;
 -- ---------------------------------------------------------------------
 -- Grants: signed-in users only (RLS then limits them to the owner).
 -- ---------------------------------------------------------------------
+-- Explicit grants, so the app works whether or not the project exposes new tables automatically.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
 revoke all on all tables in schema public from anon;
 revoke execute on all functions in schema public from anon, public;
 grant execute on all functions in schema public to authenticated, service_role;
