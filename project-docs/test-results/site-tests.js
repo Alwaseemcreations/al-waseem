@@ -2,7 +2,7 @@
 // Usage: BASE=http://localhost:8766/al-waseem/ node mp-test.js
 const { chromium, devices } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8766/al-waseem/';
-const SITE = 'https://alwaseemcreations.github.io/al-waseem/';
+const SITE = process.env.SITE || 'https://alwaseemcreations.github.io/al-waseem/';
 let pass = 0, fail = 0; const R = [];
 const ok = (c, m) => { if (c) { pass++; R.push('PASS ' + m); } else { fail++; R.push('FAIL ' + m); } };
 const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -112,15 +112,15 @@ const ALL = ['egypt-visa/', 'egypt-tour-packages/', 'study-in-egypt/', 'flights/
   await p.goto(BASE + 'about/', { waitUntil: 'networkidle' });
   ok(!(await p.isVisible('#dd-services')), 'Services menu closed by default');
   await p.click('.dd-btn'); ok(await p.isVisible('#dd-services') && (await p.$eval('.dd-btn', (e) => e.getAttribute('aria-expanded'))) === 'true', 'Services menu opens on click');
-  ok((await p.evaluate(() => document.activeElement.textContent.trim())) === 'Flight Reservations', 'focus moves into the menu');
-  await p.keyboard.press('ArrowDown'); ok((await p.evaluate(() => document.activeElement.textContent.trim())).startsWith('Hotels'), 'arrow keys move through the menu');
+  ok((await p.evaluate(() => document.activeElement.textContent.trim())) === 'Hotels & Airport Transfers', 'focus moves into the menu');
+  await p.keyboard.press('ArrowDown'); ok((await p.evaluate(() => document.activeElement.textContent.trim())).startsWith('Flight'), 'arrow keys move through the menu');
   await p.keyboard.press('Escape'); ok(!(await p.isVisible('#dd-services')) && (await p.evaluate(() => document.activeElement.className)).includes('dd-btn'), 'Esc closes the menu, focus returns');
   await p.click('.dd-btn'); await p.click('#dd-services a:has-text("Travel Consultation")'); await p.waitForLoadState('networkidle');
   ok(p.url() === BASE + 'travel-consultation/', 'Services menu link opens Travel Consultation');
   await p.click('.nav a:has-text("Egypt Visa")'); await p.waitForLoadState('networkidle'); ok(p.url() === BASE + 'egypt-visa/', 'nav: Egypt Visa');
   await p.click('.brand'); await p.waitForLoadState('networkidle'); ok(p.url() === BASE, 'logo returns home');
   await p.click('.crumbs a').catch(() => {});
-  for (const [sel, dest] of [['.scard >> nth=0', 'egypt-visa/'], ['.scard >> nth=1', 'flights/'], ['.scard >> nth=2', 'study-in-egypt/'], ['.scard >> nth=3', 'egypt-tour-packages/'], ['.scard >> nth=4', 'hotels/']]) {
+  for (const [sel, dest] of [['.svc-list a >> nth=0', 'egypt-tour-packages/'], ['.svc-list a >> nth=1', 'egypt-visa/'], ['.svc-list a >> nth=2', 'study-in-egypt/'], ['.svc-list a >> nth=3', 'hotels/'], ['.svc-list a >> nth=4', 'flights/'], ['.svc-list a >> nth=5', 'travel-consultation/'], ['.dcard >> nth=3', 'study-in-egypt/']]) {
     await p.goto(BASE, { waitUntil: 'networkidle' }); await p.click(sel); await p.waitForLoadState('networkidle');
     ok(p.url() === BASE + dest, 'home service card → ' + dest);
   }
@@ -139,36 +139,40 @@ const ALL = ['egypt-visa/', 'egypt-tour-packages/', 'study-in-egypt/', 'flights/
   await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.evaluate(() => { location.hash = 'visa'; }); await p.waitForURL(BASE + 'egypt-visa/'); ok(true, 'in-page jump to old #visa also forwards');
 
-  // ================= 3. Home: enquiry panel =================
+  // ================= 3. Home: refined opening, Discover, services, enquiry =================
   await p.goto(BASE, { waitUntil: 'networkidle' });
   const sub = (id) => p.click('#' + id + ' button[type=submit]');
-  ok(await p.isVisible('#p-flight') && !(await p.isVisible('#p-visa')), 'home: flights tab shown by default');
-  await p.focus('#t-flight'); await p.keyboard.press('ArrowRight');
-  ok((await p.evaluate(() => document.activeElement.id)) === 't-visa' && await p.isVisible('#p-visa'), 'home: arrow key moves to Egypt Visa tab');
-  ok((await p.$eval('#t-visa', (e) => e.getAttribute('aria-selected'))) === 'true' && (await p.$eval('#t-flight', (e) => e.tabIndex)) === -1, 'home: aria-selected + roving tabindex');
-  await sub('p-visa');
-  ok((await p.$$eval('#p-visa .fld.invalid', (f) => f.length)) === 4, 'home visa: empty form shows 4 errors');
-  ok((await p.evaluate(() => document.activeElement.id)) === 'v-name', 'home visa: focus moves to first invalid field');
-  await p.fill('#v-name', 'Aisha Bello & Sons'); await p.fill('#v-nat', 'Nigerian'); await p.fill('#v-wa', '12ab'); await p.selectOption('#v-type', { index: 1 });
-  await sub('p-visa'); ok(await p.$eval('#v-wa', (e) => e.closest('.fld').classList.contains('invalid')), 'home visa: bad phone rejected');
-  await p.fill('#v-wa', '+234 801 234 5678'); await sub('p-visa');
+  ok((await p.textContent('#hero-title')).trim() === 'Discover Egypt. Let Us Guide Your Journey.', 'home: new headline');
+  ok(!(await p.$('#hero .panel')) && !(await p.$('#p-flight')), 'home: no flight search panel in the opening');
+  ok(/Explore Our Services/.test(await p.textContent('#hero .btn--gold')) && /Make an Enquiry/.test(await p.textContent('#hero [data-scroll=enquire]')), 'home: two hero actions');
+  ok((await p.$$eval('#discover .dcard', (x) => x.length)) === 4 && (await p.$$eval('#discover img', (x) => x.every((i) => i.alt.length > 10))), 'home: Discover Egypt shows 4 described photos');
+  const order = await p.$$eval('#services .svc-list h3', (x) => x.map((e) => e.textContent.trim()));
+  ok(JSON.stringify(order) === JSON.stringify(['Egypt Travel & Tourism', 'Egypt Visa Assistance', 'Study in Egypt', 'Hotels & Airport Transfers', 'Flight Reservations', 'Travel Consultation']), 'home: services in agreed order ' + order.join(' / '));
+  await p.click('#hero .btn--gold'); await p.waitForTimeout(900);
+  const st = await p.$eval('#services', (e) => Math.round(e.getBoundingClientRect().top)); ok(st > -40 && st < 200, 'home: Explore Our Services moves to services (top ' + st + ')');
+  await p.click('#hero [data-scroll=enquire]'); await p.waitForTimeout(1600);
+  const et = await p.$eval('#enquire', (e) => Math.round(e.getBoundingClientRect().top)); ok(et > -40 && et < 200, 'home: Make an Enquiry moves to the enquiry form (top ' + et + ')');
+  ok((await p.evaluate(() => document.activeElement.name)) === 'Full name', 'home: enquiry focus lands on Full name');
+  const svcOpts = await p.$$eval('#enquire select[name=Service] option', (x) => x.slice(1).map((o) => o.textContent));
+  ok(svcOpts[0] === 'Egypt travel / tour package' && svcOpts.includes('Flight reservation') && svcOpts.length === 8, 'home enquiry: service list starts with Egypt travel');
+  await sub('enquire'); ok((await p.$$eval('#enquire .fld.invalid', (x) => x.length)) === 3, 'home enquiry: only name, WhatsApp and service required');
+  await p.fill('#enquire input[name="Full name"]', 'Aisha Bello & Sons'); await p.fill('#enquire input[name="WhatsApp number"]', '12ab');
+  await p.selectOption('#enquire select[name=Service]', 'Egypt travel / tour package');
+  await sub('enquire'); ok(await p.$eval('#enquire input[name="WhatsApp number"]', (e) => e.closest('.fld').classList.contains('invalid')), 'home enquiry: bad phone rejected');
+  await p.fill('#enquire input[name="WhatsApp number"]', '+234 801 234 5678'); await sub('enquire');
   const vmsg = await p.$eval('#confirm-msg', (e) => e.textContent);
-  ok(/Egypt Visa Assistance/.test(vmsg) && /Full name: Aisha Bello & Sons/.test(vmsg) && /Visa type: Visa on Arrival \(with OK to Board\)/.test(vmsg) && /WhatsApp number: \+234 801 234 5678/.test(vmsg), 'home visa: message contains all fields');
-  ok(/\(Sent from the AL WASEEM website, Home page\)$/.test(vmsg), 'home visa: message names the page it came from');
-  ok(!/Planned travel date/.test(vmsg), 'home visa: empty optional field left out');
+  ok(/Full name: Aisha Bello & Sons/.test(vmsg) && /Service: Egypt travel \/ tour package/.test(vmsg) && /WhatsApp number: \+234 801 234 5678/.test(vmsg), 'home enquiry: message contains the details');
+  ok(/\(Sent from the AL WASEEM website, Home page\)$/.test(vmsg), 'home enquiry: message names the page it came from');
+  ok(!/Planned travel date|Message:|Email:/.test(vmsg), 'home enquiry: empty optional fields left out');
   await grab();
   const [pop] = await Promise.all([p.context().waitForEvent('page'), p.click('#confirm-go')]); await pop.close().catch(() => {}); await p.waitForTimeout(200);
   ok(!(await p.$eval('#confirm', (d) => d.open)), 'dialog closes after opening WhatsApp');
   ok(OP[0].startsWith('https://wa.me/2348149945127?text='), 'opens WhatsApp Nigeria line by default');
   ok(decodeURIComponent(OP[0].split('text=')[1]) === vmsg, 'WhatsApp text round-trips exactly');
   ok(!/[ \n&+]/.test(OP[0].split('text=')[1]), 'URL has no raw spaces/newlines/&/+');
-  await sub('p-visa'); await cancel(); ok(!(await p.$eval('#confirm', (d) => d.open)), '"Edit details" closes the review');
-  await p.selectOption('#v-type', 'Student visa'); ok(await p.isVisible('#v-adm') && await p.isVisible('#v-uni'), 'home visa: student fields appear for Student visa');
-  await sub('p-visa'); ok(await p.$eval('#v-adm', (e) => e.closest('.fld').classList.contains('invalid')), 'home visa: admission status required when shown');
-  await p.selectOption('#v-adm', { index: 3 }); await sub('p-visa'); ok(/Admission status: Not yet applied/.test(await grab()), 'home visa: student fields in message'); await cancel();
-  await p.selectOption('#v-type', { index: 1 }); ok(!(await p.isVisible('#v-adm')), 'home visa: student fields hide again');
-  // flight
-  await p.click('#t-flight');
+  await sub('enquire'); await cancel(); ok(!(await p.$eval('#confirm', (d) => d.open)), '"Edit details" closes the review');
+  // flight search widget (now on the Flights page)
+  await p.goto(BASE + 'flights/', { waitUntil: 'networkidle' });
   await p.fill('#f-from', 'lag'); ok(await p.isVisible('#ac-0'), 'airport suggestions appear');
   ok((await p.$eval('#f-from', (e) => e.getAttribute('aria-expanded'))) === 'true', 'combobox aria-expanded');
   await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); ok((await p.inputValue('#f-from')) === 'Lagos (LOS)', 'keyboard picks Lagos (LOS)');
@@ -187,14 +191,12 @@ const ALL = ['egypt-visa/', 'egypt-tour-packages/', 'study-in-egypt/', 'flights/
   await p.fill('#f-date', day(20)); await sub('p-flight'); await p.waitForSelector('#confirm[open]'); await p.check('#confirm input[value=eg]');
   const fmsg = await grab(); await cancel();
   ok(OP[OP.length - 1].startsWith('https://wa.me/201279994345?text='), 'line selector routes to Egypt line');
-  ok(/Trip type: Return/.test(fmsg) && /Departure city: Lagos \(LOS\)/.test(fmsg) && /Destination: Cairo \(CAI\)/.test(fmsg) && /Passengers: 1 adult, 1 child, 1 infant · Business/.test(fmsg), 'home flight message complete');
-  await p.click('#t-study'); await p.fill('#s-name', 'Musa Ibrahim'); await p.fill('#s-country', 'Nigeria'); await p.fill('#s-wa', '08012345678'); await p.fill('#s-course', 'Medicine');
-  await sub('p-study'); const smsg = await grab(); await cancel(); ok(/Study in Egypt/.test(smsg) && /Preferred course: Medicine/.test(smsg), 'home study message');
-  await p.click('#t-hotel'); await p.fill('#h-city', 'Cairo'); await p.fill('#h-in', day(10)); await p.fill('#h-out', day(10)); await p.fill('#h-wa', '+234 801 234 5678'); await sub('p-hotel');
+  ok(/Trip type: Return/.test(fmsg) && /Departure city: Lagos \(LOS\)/.test(fmsg) && /Destination: Cairo \(CAI\)/.test(fmsg) && /Passengers: 1 adult, 1 child, 1 infant · Business/.test(fmsg), 'flight message complete');
+  await p.goto(BASE + 'hotels/', { waitUntil: 'networkidle' });
+  await p.fill('#h-city', 'Cairo'); await p.fill('#h-in', day(10)); await p.fill('#h-out', day(10)); await p.fill('#h-wa', '+234 801 234 5678'); await sub('p-hotel');
   ok(await p.$eval('#h-out', (e) => e.closest('.fld').classList.contains('invalid')), 'check-out must be after check-in');
-  await p.fill('#h-out', day(14)); await sub('p-hotel'); ok(/Hotel Reservation[\s\S]*Rooms: 1/.test(await grab()), 'home hotel message'); await cancel();
-  await p.click('#t-tour'); await p.selectOption('#r-exp', { index: 2 }); await p.fill('#r-date', day(30)); await p.fill('#r-wa', '+234 801 234 5678'); await sub('p-tour');
-  ok(/Experience: Nile cruise/.test(await grab()), 'home tour message'); await cancel();
+  await p.fill('#h-out', day(14)); await sub('p-hotel'); ok(/Hotel Reservation[\s\S]*Rooms: 1/.test(await grab()), 'hotel panel message'); await cancel();
+  await p.goto(BASE, { waitUntil: 'networkidle' });
   // home featured packages → packages page with the package chosen
   ok((await p.$$eval('#featured-packages .pkg', (x) => x.length)) === 3, 'home shows the 3 featured packages');
   await p.click('#featured-packages [data-pkg=Premium]'); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
@@ -371,9 +373,9 @@ const ALL = ['egypt-visa/', 'egypt-tour-packages/', 'study-in-egypt/', 'flights/
   ok(sb[0] >= sb[2] - 1 && sb[1] >= sb[3] - 1, 'phone: Enquire opens a full-screen form sheet (' + sb + ')');
   ok(/Student Travel Package/.test(await mp.textContent('#sheet-title')), 'phone: Enquire on Student Travel opens the student package form');
   ok(await mp.isVisible('#sheet button[type=submit]'), 'phone: submit button visible'); await mp.click('#sheet-x');
-  const ENQ = { '': ['#p-flight', 'panel'], 'egypt-visa/': ['Visa on Arrival', 'sheet'], 'egypt-tour-packages/': ['#tour-package', 'scroll'], 'flights/': ['#p-flight', 'panel'], 'hotels/': ['#p-hotel', 'panel'], 'travel-consultation/': ['#consultation', 'scroll'], 'about/': ['Send us a message', 'sheet'], 'contact/': ['#message', 'scroll'] };
+  const ENQ = { '': ['#enquire', 'scroll'], 'egypt-visa/': ['Visa on Arrival', 'sheet'], 'egypt-tour-packages/': ['#tour-package', 'scroll'], 'flights/': ['#p-flight', 'panel'], 'hotels/': ['#p-hotel', 'panel'], 'travel-consultation/': ['#consultation', 'scroll'], 'about/': ['Send us a message', 'sheet'], 'contact/': ['#message', 'scroll'] };
   for (const [pgp, [want, kind]] of Object.entries(ENQ)) {
-    await mp.goto(BASE + pgp, { waitUntil: 'networkidle' }); await mp.click('.mbar .m-enq'); await mp.waitForTimeout(1000);
+    await mp.goto(BASE + pgp, { waitUntil: 'networkidle' }); await mp.click('.mbar .m-enq'); await mp.waitForTimeout(1600);
     if (kind === 'sheet') { ok(await mp.$eval('#sheet', (d) => d.open) && (await mp.textContent('#sheet-title')).includes(want), (pgp || 'home') + ' (phone): Enquire opens "' + want + '"'); await mp.click('#sheet-x'); }
     else { const t = await mp.$eval(want, (e) => Math.round(e.getBoundingClientRect().top)); ok(t > -40 && t < 300, (pgp || 'home') + ' (phone): Enquire moves to ' + want + ' (top ' + t + ')'); }
   }

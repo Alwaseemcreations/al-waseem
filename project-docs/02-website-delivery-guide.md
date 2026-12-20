@@ -24,7 +24,7 @@ A **nine-page website** at the same address (`https://alwaseemcreations.github.i
 
 | Page | Address | Purpose | Main actions |
 |---|---|---|---|
-| **Home** | `/al-waseem/` | Introduces AL WASEEM, the **tabbed enquiry panel** (Flights · Egypt Visa · Study in Egypt · Hotels · Tours), service cards to each page, featured Standard / Premium / VIP packages, How it works, Why AL WASEEM, short About, FAQ, contact | Every tab ends in WhatsApp; "Choose Premium" opens the packages page with Premium chosen |
+| **Home** | `/` | Opening: "Discover Egypt. Let Us Guide Your Journey." with **Explore Our Services** and **Make an Enquiry**; **Discover Egypt** (Pyramids of Giza, Luxor and the Nile, Historic Cairo, Study in Egypt); **How we can help**: six services in the agreed order (Egypt Travel & Tourism, Egypt Visa, Study in Egypt, Hotels & Airport Transfers, Flight Reservations, Travel Consultation); featured Standard / Premium / VIP packages; How it works; Why AL WASEEM; short About; FAQ; **Make an enquiry** form; contact. The flight search is on the Flights page, not Home | Make an enquiry (choose a service, name, WhatsApp; date and message optional); "Choose Premium" opens the packages page with Premium chosen |
 | **Egypt Visa Services** | `/al-waseem/egypt-visa/` | Visa on Arrival (with the Visa Approval / OK to Board statement), Sticker Visa, Student Visa: requirements and a 4-step process for each; visa FAQ | **Request Price** and **Apply Now** for each category; Student Visa also has **Admission Processing Enquiry**. `?visa=student` opens the Student tab |
 | **Egypt Tourism Packages** | `/al-waseem/egypt-tour-packages/` | Standard, Premium and VIP cards ("Price on request"), quote form with **automatic length of stay and total travellers**, sightseeing & excursions | Choose a package, quote form on the page, **Plan an excursion** form |
 | **Student Travel to Egypt** | `/al-waseem/study-in-egypt/` | Application-to-arrival timeline, **university explorer** (13 universities), **Egypt Student Travel Package** with the separate admission-fees panel, student FAQ | **Admission Processing Enquiry**, Request package price, "Enquire" on a university opens the admission form with it filled in |
@@ -41,7 +41,7 @@ A **nine-page website** at the same address (`https://alwaseemcreations.github.i
 - **Footer:** links to all six service pages, company links, contact, privacy notice and service terms.
 - **WhatsApp chat widget** with 7 topics and a Nigeria / Egypt line switch.
 
-**Enquiry panel fields (Home; the flight and hotel forms are reused on their own pages)**
+**Quick-search fields (the flight form is on the Flights page, the hotel form on the Hotels page; the visa, study and tour fields below were on Home until December 2026 and are kept here for reference)**
 
 | Tab | Required | Optional / extras |
 |---|---|---|
@@ -90,8 +90,8 @@ al-waseem/
 │   ├── page-header.html      ← the green page header with breadcrumb
 │   ├── schema.html           ← structured data (JSON-LD) built from each page's settings
 │   ├── faq.html              ← renders the FAQ questions a page asks for
-│   ├── form-flight.html      ← flight search (Home tab and Flights page)
-│   ├── form-hotel.html       ← hotel search (Home tab and Hotels page)
+│   ├── form-flight.html      ← flight search (Flights page)
+│   ├── form-hotel.html       ← hotel search (Hotels page)
 │   ├── how.html, why.html, contact-cards.html
 │   ├── sprite.html           ← all icons
 │   └── r.html                ← works out relative links for each page
@@ -151,14 +151,15 @@ Page weight measured by Lighthouse on a phone: about **495 KB** for Home and les
 
 ## 4. Testing results
 
-### 4.1 Automated functional tests: **460 / 460 passed**
+### 4.1 Automated functional tests: **461 / 461 passed** (re-run after the December 2026 homepage refinement)
 Script: `project-docs/test-results/site-tests.js` (Playwright, Chromium). Output: `site-tests-output.txt`.
 
 - **Every page (all 9):** title and description length, unique titles and descriptions, correct canonical and `og:url`, one H1, indexable, verification tags only on Home, JSON-LD parses with the right types (WebPage, BreadcrumbList, Service, FAQPage where shown), FAQ data equals the visible FAQ, images have alt/width/height and all load, no duplicate IDs, breadcrumb, current page marked in the menu and the drawer, links to all 9 pages present, WhatsApp/tel links valid, `rel=noopener`, no horizontal scrolling, no Hajj/Umrah text, removed FAQ absent
 - **Links:** all 26 internal links and their `#` anchors resolve; the sitemap lists exactly the 9 pages; the 404 page is `noindex` and its button returns home
-- **Navigation:** Services menu (click, keyboard, Esc, focus return), nav links, logo, breadcrumb, the five Home service cards each open the right page
+- **Navigation:** Services menu (click, keyboard, Esc, focus return), nav links, logo, breadcrumb, the six Home service cards and the Discover Egypt cards open the right page
 - **Old links:** all 10 old `#` links forward to the right page; `#services #how #why #faq #guide` stay on Home
-- **Home enquiry panel:** tabs with arrow keys and roving focus, validation (4 errors, focus moves, bad phone), review dialog contents, exact WhatsApp encoding, "Edit details", Nigeria/Egypt line, student visa fields, airport suggestions (keyboard and mouse), swap, travellers rules, return/past-date checks, check-out after check-in, all five tabs produce a correct message
+- **Home:** new headline, no flight panel in the opening, both hero buttons move to the right section, four Discover Egypt photos with descriptions, services in the agreed order, Make an enquiry form (only name, WhatsApp and service required; bad phone rejected; review dialog contents; exact WhatsApp encoding; "Edit details"; Nigeria/Egypt line)
+- **Flight and hotel search (Flights and Hotels pages):** airport suggestions (keyboard and mouse), swap, travellers rules, return/past-date checks, check-out after check-in, correct messages
 - **Every service form on its page** (visa ×7, admission, student package, excursion, general): opens, blocks an empty submission, accepts a complete one, has greeting and section headings, **names the page it was sent from**, encodes exactly into the WhatsApp link, and "Edit details" returns to the filled-in form
 - **Inline forms** on Hotels (transfer and hotel search), Travel Consultation and Contact: validation, message content, source page
 - **Conditional fields and specific checks:** airline/flight number, admission questions, transfer arrival/departure fields, consultation study fields, admission-fee note, children's ages; invalid passport number, flight number, future date of birth and passport expiring before travel rejected
@@ -312,7 +313,7 @@ All edits can be done in the GitHub web editor: open the file → pencil icon �
 | Change visa document checklists | the `vp-1` … `vp-3` panels in `egypt-visa/index.html` |
 | Fix the verification code | delete the wrong `google-site-verification` line in `_layouts/default.html` |
 | Change brand colours | `:root` tokens at the top of `assets/css/site.css` |
-| Replace a photo with your own | Export as WebP at **800×600** (and 480×360) for service images, or 1600×1000, 1024×768 and 640×800 for the hero. Use the same file names in `assets/img/` and update the `alt` text. Free tool: https://squoosh.app |
+| Replace a photo with your own | Export as WebP at **800×600** (and 480×360) for service images (the Discover Egypt photos `luxor-504.webp` and `cairo-544.webp` are single files), or 1600×1000, 1024×768 and 640×800 for the hero. Use the same file names in `assets/img/` and update the `alt` text. Free tool: https://squoosh.app |
 | Add a new page | copy a page folder (e.g. `about/`), change its settings block and content, then add it to `_includes/header.html` and `_includes/footer.html`. The sitemap updates itself |
 | Enable analytics | Section 8 |
 

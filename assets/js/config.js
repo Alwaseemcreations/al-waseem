@@ -318,9 +318,9 @@ const FORMS = {
     groups: [
       { title: "Your details", fields: [F.name, F.wa, F.email] },
       { title: "Your enquiry", fields: [
-        { k: "Service", type: "select", opt: ["Egypt visa", "Egypt tour package", "Student travel / admission", "Flight reservation", "Hotel reservation", "Airport transfer", "Travel consultation", "Other"] },
+        { k: "Service", type: "select", opt: ["Egypt travel / tour package", "Egypt visa", "Study in Egypt / student travel", "Hotel reservation", "Airport transfer", "Flight reservation", "Travel consultation", "Other"] },
         { k: "Planned travel date", type: "date", req: false },
-        { k: "Message", type: "textarea", span: 12 }
+        { k: "Message", type: "textarea", span: 12, req: false, ph: "e.g. I would like to visit Cairo and Luxor in April with my family" }
       ] }
     ]
   },

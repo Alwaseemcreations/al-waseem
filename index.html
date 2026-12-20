@@ -3,111 +3,63 @@ layout: default
 key: "home"
 page_name: "Home"
 crumb: "Home"
-title: "Egypt Visa, Flights & Study in Egypt | AL WASEEM Global Solutions"
-description: "Egypt visa assistance, flight reservations and Study in Egypt admission support for Nigerian and international travellers. Quick, simple WhatsApp enquiries."
+title: "Egypt Travel, Visa & Study in Egypt | AL WASEEM Global Solutions"
+description: "Egypt tours, visa assistance, study in Egypt, hotels and flight reservations for Nigerian and international travellers. Plan your journey with us on WhatsApp."
 faq: [need-visa, oktb, visa-cost, flight-vs-ticket, admission, contact]
-cta: "data-open=\"flight\""
+cta: "data-scroll=\"enquire\""
 ---
 {%- include r.html -%}
 <section class="hero" id="hero" aria-labelledby="hero-title">
   <img class="hero__bg" src="{{ r }}assets/img/hero-1024.webp" srcset="{{ r }}assets/img/hero-640.webp 640w, {{ r }}assets/img/hero-1024.webp 1024w, {{ r }}assets/img/hero-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="" fetchpriority="high">
   <div class="wrap hero__in">
     <span class="tag">Your Bridge to Global Connections</span>
-    <h1 id="hero-title">Egypt Visa, Flight Booking &amp; Study in Egypt</h1>
-    <p class="lead">Plan your trip or studies between Nigeria, Egypt and beyond. Tell us what you need below and continue with our team on WhatsApp.</p>
-
-    <div class="panel" id="guide">
-      <div class="tabs" role="tablist" aria-label="What do you need?">
-        <button class="tab" type="button" role="tab" id="t-flight" aria-controls="p-flight" aria-selected="true"><svg><use href="#i-plane"/></svg>Flights</button>
-        <button class="tab" type="button" role="tab" id="t-visa" aria-controls="p-visa" aria-selected="false" tabindex="-1"><svg><use href="#i-stamp"/></svg>Egypt Visa</button>
-        <button class="tab" type="button" role="tab" id="t-study" aria-controls="p-study" aria-selected="false" tabindex="-1"><svg><use href="#i-graduation-cap"/></svg>Study in Egypt</button>
-        <button class="tab" type="button" role="tab" id="t-hotel" aria-controls="p-hotel" aria-selected="false" tabindex="-1"><svg><use href="#i-bed-double"/></svg>Hotels</button>
-        <button class="tab" type="button" role="tab" id="t-tour" aria-controls="p-tour" aria-selected="false" tabindex="-1"><svg><use href="#i-compass"/></svg>Tours</button>
-      </div>
-
-      <!-- Flights -->
-      <div class="tabpanel" id="p-flight" role="tabpanel" aria-labelledby="t-flight">{% include form-flight.html %}</div>
-
-      <!-- Visa -->
-      <div class="tabpanel" id="p-visa" role="tabpanel" aria-labelledby="t-visa" hidden><form data-service="Egypt Visa Assistance" novalidate>
-        <div class="row">
-          <div class="fld c4"><label for="v-name">Full name</label><input id="v-name" name="Full name" autocomplete="name" required maxlength="80"><span class="err">Enter your full name.</span></div>
-          <div class="fld c4"><label for="v-nat">Nationality</label><input id="v-nat" name="Nationality" list="nationalities" required maxlength="60" placeholder="e.g. Nigerian"><span class="err">Enter your nationality.</span></div>
-          <div class="fld c4"><label for="v-type">Visa type</label>
-            <select id="v-type" name="Visa type" required>
-              <option value="">Select visa type</option>
-              <option>Visa on Arrival (with OK to Board)</option>
-              <option>Sticker visa (embassy / consulate)</option>
-              <option>Student visa</option>
-              <option>Not sure — please advise</option>
-            </select><span class="err">Choose a visa type.</span></div>
-          <div class="fld c4" data-show="v-type" data-show-in="Student visa" hidden><label for="v-uni">Preferred university <span class="opt">(optional)</span></label><input id="v-uni" name="Preferred university" list="unilist" maxlength="80"></div>
-          <div class="fld c4" data-show="v-type" data-show-in="Student visa" hidden><label for="v-adm">Admission status</label><select id="v-adm" name="Admission status" required><option value="">Select status</option><option>Admitted — I have an admission letter</option><option>Application submitted — awaiting decision</option><option>Not yet applied</option></select><span class="err">Choose your admission status.</span></div>
-          <div class="fld c4"><label for="v-date">Planned travel date <span class="opt">(optional)</span></label><input id="v-date" name="Planned travel date" type="date"><span class="err">Choose a date from today.</span></div>
-          <div class="fld c4"><label for="v-wa">Your WhatsApp number</label><input id="v-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
-          <div class="sub c4"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Request visa price</button></div>
-        </div>
-        <p class="pnote"><svg class="i"><use href="#i-lock"/></svg> Quick price request. For a full application use Apply Now in the <a href="{{ r }}egypt-visa/">visa page</a>.</p>
-      </form></div>
-
-      <!-- Study -->
-      <div class="tabpanel" id="p-study" role="tabpanel" aria-labelledby="t-study" hidden><form data-service="Study in Egypt" novalidate>
-        <div class="row">
-          <div class="fld c4"><label for="s-name">Full name</label><input id="s-name" name="Full name" autocomplete="name" required maxlength="80"><span class="err">Enter your full name.</span></div>
-          <div class="fld c4"><label for="s-country">Country</label><input id="s-country" name="Country" list="countries" required maxlength="60" placeholder="e.g. Nigeria"><span class="err">Enter your country.</span></div>
-          <div class="fld c4"><label for="s-course">Preferred course</label><input id="s-course" name="Preferred course" list="courses" required maxlength="80" placeholder="e.g. Medicine"><span class="err">Enter your preferred course.</span></div>
-          <div class="fld c3"><label for="s-level">Level <span class="opt">(optional)</span></label><select id="s-level" name="Level of study"><option value="">Select level</option><option>Undergraduate (Bachelor’s)</option><option>Postgraduate (Master’s / PhD)</option><option>Arabic language programme</option><option>Not sure yet</option></select></div>
-          <div class="fld c3"><label for="s-uni">Preferred university <span class="opt">(optional)</span></label><input id="s-uni" name="Preferred university" list="unilist" maxlength="80" placeholder="Any"></div>
-          <div class="fld c3"><label for="s-wa">Your WhatsApp number</label><input id="s-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
-          <div class="sub c3"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Start study enquiry</button></div>
-        </div>
-        <p class="pnote"><svg class="i"><use href="#i-lock"/></svg> Certificates are shared privately later</p>
-      </form></div>
-
-      <!-- Hotels -->
-      <div class="tabpanel" id="p-hotel" role="tabpanel" aria-labelledby="t-hotel" hidden>{% include form-hotel.html %}</div>
-
-      <!-- Tours -->
-      <div class="tabpanel" id="p-tour" role="tabpanel" aria-labelledby="t-tour" hidden><form data-service="Egypt Tours" novalidate>
-        <div class="row">
-          <div class="fld c4"><label for="r-exp">Experience</label><select id="r-exp" name="Experience" required><option value="">Select an experience</option><option>Pyramids &amp; Cairo</option><option>Nile cruise (Luxor – Aswan)</option><option>Luxor &amp; Aswan</option><option>Hurghada &amp; Red Sea</option><option>Desert safari</option><option>Custom itinerary</option></select><span class="err">Choose an experience.</span></div>
-          <div class="fld c3 half"><label for="r-date">Preferred date</label><input id="r-date" name="Preferred date" type="date" required><span class="err">Choose a date from today.</span></div>
-          <div class="fld c2 half"><label for="r-pax">Travellers</label><select id="r-pax" name="Travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
-          <div class="fld c3"><label for="r-wa">Your WhatsApp number</label><input id="r-wa" name="WhatsApp number" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+234 801 234 5678" data-phone><span class="err">Enter a WhatsApp number with country code.</span></div>
-          <div class="sub c4 sub-end"><button class="btn btn--wa btn--block" type="submit"><svg class="i"><use href="#i-whatsapp"/></svg> Plan my tour</button></div>
-        </div>
-        <p class="pnote"><svg class="i"><use href="#i-compass"/></svg> Itineraries planned around your dates</p>
-      </form></div>
+    <h1 id="hero-title">Discover Egypt. Let Us Guide Your Journey.</h1>
+    <p class="lead">From exploring Egypt’s remarkable destinations to visa assistance, university admission and travel arrangements, AL WASEEM helps you plan your journey with confidence.</p>
+    <div class="btns" id="guide">
+      <a class="btn btn--gold" href="#services">Explore Our Services <svg class="i"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--ghost" href="#enquire" data-scroll="enquire"><svg class="i"><use href="#i-message-circle"/></svg> Make an Enquiry</a>
     </div>
   </div>
   <div class="facts">
     <ul class="wrap">
-      <li><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp lines in Nigeria &amp; Egypt</li>
+      <li><svg class="i"><use href="#i-compass"/></svg> Egypt tours planned around your dates</li>
       <li><svg class="i"><use href="#i-stamp"/></svg> All Egypt visa types</li>
-      <li><svg class="i"><use href="#i-ticket"/></svg> Reservations &amp; issued tickets</li>
       <li><svg class="i"><use href="#i-graduation-cap"/></svg> Egyptian university applications</li>
+      <li><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp lines in Nigeria &amp; Egypt</li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="services" aria-labelledby="services-title">
+<!-- ================= DISCOVER EGYPT ================= -->
+<section class="sec" id="discover" aria-labelledby="discover-title">
   <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="services-title">Our services</h2><p class="lead">Visa, flights and admission support, plus tour packages, hotels and airport transfers to complete your journey.</p></div>
-      <a class="btn btn--line" href="{{ r }}travel-consultation/"><svg class="i"><use href="#i-headset"/></svg> Not sure where to start? Ask us</a>
-    </div>
-    <div class="svc-grid">
-      <a class="scard" href="{{ r }}egypt-visa/"><img src="{{ r }}assets/img/visa-800.webp" srcset="{{ r }}assets/img/visa-480.webp 480w, {{ r }}assets/img/visa-800.webp 800w" sizes="(max-width:900px) 94vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="The Pyramids of Giza in the desert near Cairo"><div class="in"><h3>Egypt Visa Assistance</h3><p>Tourist, visa on arrival, sticker and student visas.</p><span class="go">Visa options <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
-      <a class="scard" href="{{ r }}flights/"><img src="{{ r }}assets/img/flights-800.webp" srcset="{{ r }}assets/img/flights-480.webp 480w, {{ r }}assets/img/flights-800.webp 800w" sizes="(max-width:900px) 94vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="Aircraft wing above the clouds"><div class="in"><h3>Flight Reservations</h3><p>Domestic and international flights, reserved or ticketed.</p><span class="go">Find a flight <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
-      <a class="scard" href="{{ r }}study-in-egypt/"><img src="{{ r }}assets/img/study-800.webp" srcset="{{ r }}assets/img/study-480.webp 480w, {{ r }}assets/img/study-800.webp 800w" sizes="(max-width:900px) 94vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="Graduates throwing their caps in the air"><div class="in"><h3>Study in Egypt</h3><p>Admission applications to Egyptian universities.</p><span class="go">Explore universities <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
-      <a class="scard wide" href="{{ r }}egypt-tour-packages/"><img src="{{ r }}assets/img/tours-800.webp" srcset="{{ r }}assets/img/tours-480.webp 480w, {{ r }}assets/img/tours-800.webp 800w" sizes="(max-width:900px) 94vw, 600px" width="800" height="600" loading="lazy" decoding="async" alt="Camel riders in front of a pyramid at Giza"><div class="in"><h3>Egypt Tour Packages</h3><p>Standard, Premium and VIP trips built around your dates.</p><span class="go">See packages <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
-      <a class="scard wide" href="{{ r }}hotels/"><img src="{{ r }}assets/img/hotels-800.webp" srcset="{{ r }}assets/img/hotels-480.webp 480w, {{ r }}assets/img/hotels-800.webp 800w" sizes="(max-width:900px) 94vw, 600px" width="800" height="600" loading="lazy" decoding="async" alt="Hotel pool and terrace at dusk"><div class="in"><h3>Hotels &amp; Airport Transfers</h3><p>Hotels matched to your budget, and a driver waiting at the airport.</p><span class="go">Hotels and transfers <svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>
+    <div class="sec-head"><div><h2 id="discover-title">Discover Egypt</h2><p class="lead">Ancient wonders, the timeless Nile and respected universities. A few of the reasons people travel to Egypt.</p></div></div>
+    <div class="dgrid">
+      <a class="dcard" href="{{ r }}egypt-tour-packages/"><span class="ph"><img src="{{ r }}assets/img/tours-480.webp" srcset="{{ r }}assets/img/tours-480.webp 480w, {{ r }}assets/img/tours-800.webp 800w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="480" height="360" loading="lazy" decoding="async" alt="The Great Pyramid of Giza with camels resting at its base"></span><h3>The Pyramids of Giza</h3><p>The last surviving wonder of the ancient world, on the edge of Cairo.</p></a>
+      <a class="dcard" href="{{ r }}egypt-tour-packages/#excursions"><span class="ph"><img src="{{ r }}assets/img/luxor-504.webp" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="504" height="378" loading="lazy" decoding="async" alt="Luxor’s riverside corniche along the Nile at dusk"></span><h3>Luxor and the Nile</h3><p>Ancient temples and tombs along the river that shaped Egypt’s civilisation.</p></a>
+      <a class="dcard" href="{{ r }}egypt-tour-packages/"><span class="ph"><img src="{{ r }}assets/img/cairo-544.webp" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="544" height="408" loading="lazy" decoding="async" alt="Minarets and domes of historic Cairo around Al-Azhar Mosque"></span><h3>Historic Cairo</h3><p>Centuries-old mosques, markets and minarets in the heart of the capital.</p></a>
+      <a class="dcard" href="{{ r }}study-in-egypt/"><span class="ph"><img src="{{ r }}assets/img/study-480.webp" srcset="{{ r }}assets/img/study-480.webp 480w, {{ r }}assets/img/study-800.webp 800w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="480" height="360" loading="lazy" decoding="async" alt="Students walking towards the domed main hall of Cairo University"></span><h3>Study in Egypt</h3><p>Universities such as Cairo University and Al-Azhar welcome international students.</p></a>
     </div>
   </div>
 </section>
 
+<!-- ================= SERVICES ================= -->
+<section class="sec sec--alt" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="services-title">How we can help</h2><p class="lead">Whether you are visiting, studying or simply planning ahead, we arrange each part of your journey with you.</p></div></div>
+    <ul class="svc-list">
+      <li><a href="{{ r }}egypt-tour-packages/"><span class="ic"><svg><use href="#i-compass"/></svg></span><h3>Egypt Travel &amp; Tourism</h3><p>Standard, Premium and VIP tour packages and day excursions, planned around your dates.</p><span class="go">Tour packages <svg class="i"><use href="#i-arrow-right"/></svg></span></a></li>
+      <li><a href="{{ r }}egypt-visa/"><span class="ic"><svg><use href="#i-stamp"/></svg></span><h3>Egypt Visa Assistance</h3><p>Tourist, visa on arrival with OK to Board, sticker and student visas.</p><span class="go">Visa options <svg class="i"><use href="#i-arrow-right"/></svg></span></a></li>
+      <li><a href="{{ r }}study-in-egypt/"><span class="ic"><svg><use href="#i-graduation-cap"/></svg></span><h3>Study in Egypt</h3><p>Admission applications to Egyptian universities and student travel packages.</p><span class="go">Student travel <svg class="i"><use href="#i-arrow-right"/></svg></span></a></li>
+      <li><a href="{{ r }}hotels/"><span class="ic"><svg><use href="#i-bed-double"/></svg></span><h3>Hotels &amp; Airport Transfers</h3><p>Hotels matched to your budget, and a driver waiting at the airport.</p><span class="go">Hotels and transfers <svg class="i"><use href="#i-arrow-right"/></svg></span></a></li>
+      <li><a href="{{ r }}flights/"><span class="ic"><svg><use href="#i-plane"/></svg></span><h3>Flight Reservations</h3><p>Domestic and international flights, reserved or ticketed.</p><span class="go">Find a flight <svg class="i"><use href="#i-arrow-right"/></svg></span></a></li>
+      <li><a href="{{ r }}travel-consultation/"><span class="ic"><svg><use href="#i-headset"/></svg></span><h3>Travel Consultation</h3><p>Not sure where to start? Talk your plans through with our team.</p><span class="go">Ask us <svg class="i"><use href="#i-arrow-right"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ================= FEATURED PACKAGES ================= -->
-<section class="sec sec--alt" id="featured-packages" aria-labelledby="fp-title">
+<section class="sec" id="featured-packages" aria-labelledby="fp-title">
   <div class="wrap">
     <div class="sec-head"><div><h2 id="fp-title">Egypt tour packages</h2><p class="lead">Standard, Premium and VIP trips planned around your dates, with flights, visa and hotel arranged together.</p></div><a class="btn btn--primary" href="{{ r }}egypt-tour-packages/">See all package details</a></div>
     <div class="pkgs" data-packages></div>
@@ -118,7 +70,7 @@ cta: "data-open=\"flight\""
   <div class="wrap">
     <div class="sec-head"><div><h2 id="how-title">How it works</h2></div></div>
     <ol class="how">
-      <li><span class="ic"><svg><use href="#i-file-text"/></svg></span><div><h3>Send your request</h3><p>Use the enquiry panel or message us on WhatsApp.</p></div></li>
+      <li><span class="ic"><svg><use href="#i-file-text"/></svg></span><div><h3>Send your request</h3><p>Use an enquiry form or message us on WhatsApp.</p></div></li>
       <li><span class="ic"><svg><use href="#i-message-circle"/></svg></span><div><h3>Talk to our team</h3><p>We confirm the details, the requirements and our fee.</p></div></li>
       <li><span class="ic"><svg><use href="#i-shield-check"/></svg></span><div><h3>We do the work</h3><p>Applications, bookings and follow-up, with updates on WhatsApp.</p></div></li>
       <li><span class="ic"><svg><use href="#i-plane"/></svg></span><div><h3>You travel</h3><p>Documents and tickets in hand, ready for your journey.</p></div></li>
@@ -148,7 +100,7 @@ cta: "data-open=\"flight\""
     <div>
       <h2 id="about-title">About AL WASEEM GLOBAL SOLUTIONS</h2>
       <p>AL WASEEM GLOBAL SOLUTIONS is a travel and international education services company connecting customers with travel and study opportunities, particularly between Nigeria and Egypt.</p>
-      <p>From Egypt visas and flight tickets to university admission, hotels and tours, we guide, prepare and coordinate each step with you.</p>
+      <p>From Egypt tours and visas to university admission, hotels and flights, we guide, prepare and coordinate each step with you.</p>
       <div class="btns"><a class="btn btn--primary" href="{{ r }}about/">More about us</a><a class="btn btn--line" href="{{ r }}contact/">Contact us</a></div>
     </div>
   </div>
@@ -156,9 +108,21 @@ cta: "data-open=\"flight\""
 
 <!-- ================= FAQ ================= -->
 <section class="sec" id="faq" aria-labelledby="faq-title">
-  <div class="wrap two">
+  <div class="wrap faq-wrap">
     <div><h2 id="faq-title">Frequently asked questions</h2><p class="lead">Can’t find your answer? Message us on WhatsApp.</p></div>
     {% include faq.html %}
+  </div>
+</section>
+
+<!-- ================= ENQUIRY ================= -->
+<section class="sec sec--alt" id="enquire" aria-labelledby="enquire-title">
+  <div class="wrap two">
+    <div>
+      <h2 id="enquire-title">Make an enquiry</h2>
+      <p class="lead">Choose a service, add a few details and continue to WhatsApp with your message ready. You don’t need travel dates to ask a question.</p>
+      <p class="small">Looking for flights? Use the <a href="{{ r }}flights/">flight search</a> for routes, dates and travellers.</p>
+    </div>
+    <div class="card-form" data-mount="general"></div>
   </div>
 </section>
 
