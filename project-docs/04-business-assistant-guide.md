@@ -120,7 +120,7 @@ These are done one at a time. The assistant (Claude) will guide you through each
 
 Everything except the AI works after steps 1–4.
 
-Default AI models: `gemini-2.5-flash` (Gemini, free), `llama-3.3-70b-versatile` (Groq, free), `gpt-4.1-mini` (OpenAI, paid) or `claude-haiku-5-5` (Anthropic, paid). Providers rename models from time to time: if the app says a model was not found, set the `AI_MODEL` secret to a current one listed by the provider.
+Default AI models: `gemini-flash-latest` (Gemini, free), `llama-3.3-70b-versatile` (Groq, free), `gpt-4.1-mini` (OpenAI, paid) or `claude-haiku-5-5` (Anthropic, paid). Providers rename models from time to time: if the app says a model was not found, set the `AI_MODEL` secret to a current one listed by the provider.
 
 ## 8. Running and testing on a computer (for a developer)
 

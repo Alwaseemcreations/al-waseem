@@ -41,13 +41,13 @@ const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(req), "Content-Type": "application/json" } });
 
 class UserError extends Error {
-  constructor(msg: string, public status = 400) { super(msg); }
+  constructor(msg: string, public status = 400, public modelMissing = false) { super(msg); }
 }
 
 // ---------------------------------------------------------------- provider
 // OpenAI-compatible providers. Gemini and Groq have free tiers (with rate limits).
 const PRESETS: Record<string, { keyVar: string; base: string; model: string; priceIn: number; priceOut: number; free: boolean }> = {
-  gemini: { keyVar: "GEMINI_API_KEY", base: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash", priceIn: 0, priceOut: 0, free: true },
+  gemini: { keyVar: "GEMINI_API_KEY", base: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-flash-latest", priceIn: 0, priceOut: 0, free: true },
   groq: { keyVar: "GROQ_API_KEY", base: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", priceIn: 0, priceOut: 0, free: true },
   openai: { keyVar: "OPENAI_API_KEY", base: Deno.env.get("AI_BASE_URL") ?? "https://api.openai.com/v1", model: "gpt-4.1-mini", priceIn: 0.4, priceOut: 1.6, free: false },
 };
@@ -57,7 +57,9 @@ const PROVIDER = (Deno.env.get("AI_PROVIDER") ?? detected).toLowerCase();
 const PRESET = PRESETS[PROVIDER];
 const API_KEY = PROVIDER === "anthropic" ? ANTHROPIC_KEY : PRESET ? Deno.env.get(PRESET.keyVar) : undefined;
 const IS_FREE = PRESET?.free ?? false;
-const MODEL = Deno.env.get("AI_MODEL") ?? (PROVIDER === "anthropic" ? "claude-haiku-5-5" : PRESET?.model ?? "gpt-4.1-mini");
+const MODEL_OVERRIDE = Deno.env.get("AI_MODEL");
+// Can change at run time: if the default model is retired, a current one is picked automatically (see findCurrentModel).
+let MODEL = MODEL_OVERRIDE ?? (PROVIDER === "anthropic" ? "claude-haiku-5-5" : PRESET?.model ?? "gpt-4.1-mini");
 const PRICE_IN = Number(Deno.env.get("AI_PRICE_IN_PER_MTOK") ?? (PROVIDER === "anthropic" ? 1 : PRESET?.priceIn ?? 0));
 const PRICE_OUT = Number(Deno.env.get("AI_PRICE_OUT_PER_MTOK") ?? (PROVIDER === "anthropic" ? 5 : PRESET?.priceOut ?? 0));
 const MAX_INPUT_CHARS = 60_000;
@@ -71,7 +73,9 @@ function providerError(status: number, msg: string): UserError {
       : "The AI provider is busy or your credit has run out. Please try again later.", 429);
   }
   if (status === 401 || status === 403 || /api key/i.test(msg)) return new UserError(`The AI key was refused. Check the ${KEY_NAME} secret in Supabase.`, 502);
-  if (status === 404) return new UserError(`The AI model "${MODEL}" was not found. Set the AI_MODEL secret to a current model name.`, 502);
+  if (status === 404 || /model.*(not found|no longer available|not supported)/i.test(msg)) {
+    return new UserError(`The AI model "${MODEL}" is not available. Remove the AI_MODEL secret, or set it to a current model name.`, 502, true);
+  }
   return new UserError("AI provider error: " + msg, 502);
 }
 
@@ -96,6 +100,40 @@ async function callAI(system: string, user: string, maxTokens: number, wantJson:
   }
   if (!PRESET) throw new UserError(`Unknown AI_PROVIDER "${PROVIDER}". Use gemini, groq, openai or anthropic.`, 503);
   if (!API_KEY) throw new UserError(`The AI is not set up yet: add the ${KEY_NAME} secret in Supabase. See the setup guide.`, 503);
+  try {
+    return await callCompatible(system, user, maxTokens, wantJson);
+  } catch (e) {
+    // Providers retire model names over time. Unless the owner chose a model, switch to a current one and retry once.
+    if (e instanceof UserError && e.modelMissing && !MODEL_OVERRIDE) {
+      const next = await findCurrentModel();
+      if (next && next !== MODEL) {
+        MODEL = next;
+        return await callCompatible(system, user, maxTokens, wantJson);
+      }
+    }
+    throw e;
+  }
+}
+
+/** Asks the provider which models this key can use and picks the newest general-purpose "flash" (or similar) model. */
+async function findCurrentModel(): Promise<string | undefined> {
+  try {
+    const r = await fetch(`${BASE}/models`, { headers: { Authorization: `Bearer ${API_KEY}` } });
+    if (!r.ok) return undefined;
+    const d = await r.json();
+    const ids: string[] = (d?.data ?? []).map((m: { id: string }) => String(m.id).replace(/^models\//, ""));
+    const special = /lite|image|tts|live|audio|embed|vision|guard|whisper|preview|exp|learnlm|gemma|aqa/i;
+    const wanted = PROVIDER === "gemini" ? /flash/i : PROVIDER === "groq" ? /llama|versatile/i : /mini/i;
+    const version = (id: string) => Number((id.match(/(\d+(?:\.\d+)?)/) ?? [])[1] ?? 0);
+    const pick = (list: string[]) => list.sort((a, b) => version(b) - version(a))[0];
+    return pick(ids.filter((id) => wanted.test(id) && !special.test(id)))
+      ?? pick(ids.filter((id) => wanted.test(id) && !/image|tts|live|audio|embed/i.test(id)));
+  } catch {
+    return undefined;
+  }
+}
+
+async function callCompatible(system: string, user: string, maxTokens: number, wantJson: boolean): Promise<AIResult> {
   const r = await fetch(`${BASE}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
