@@ -133,21 +133,48 @@ async function findCurrentModel(): Promise<string | undefined> {
   }
 }
 
+// Gemini's current models "think" before answering, and that thinking counts towards max_tokens.
+// Keep thinking short and leave room for it, so answers are not cut off half way.
+let sendReasoningHint = PROVIDER === "gemini";
+const THINKING_ROOM = PROVIDER === "gemini" ? 4096 : 0;
+
 async function callCompatible(system: string, user: string, maxTokens: number, wantJson: boolean): Promise<AIResult> {
-  const r = await fetch(`${BASE}/chat/completions`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: MODEL,
-      ...(PROVIDER === "openai" && !Deno.env.get("AI_BASE_URL") ? { max_completion_tokens: maxTokens } : { max_tokens: maxTokens }),
-      ...(wantJson ? { response_format: { type: "json_object" } } : {}),
-      messages: [{ role: "system", content: system }, { role: "user", content: user }],
-    }),
-  });
+  const limit = maxTokens + THINKING_ROOM;
+  let r: Response;
+  try {
+    r = await fetch(`${BASE}/chat/completions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(100_000),
+      body: JSON.stringify({
+        model: MODEL,
+        ...(PROVIDER === "openai" && !Deno.env.get("AI_BASE_URL") ? { max_completion_tokens: limit } : { max_tokens: limit }),
+        ...(sendReasoningHint ? { reasoning_effort: "low" } : {}),
+        ...(wantJson ? { response_format: { type: "json_object" } } : {}),
+        messages: [{ role: "system", content: system }, { role: "user", content: user }],
+      }),
+    });
+  } catch (e) {
+    if (e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError")) {
+      throw new UserError("The AI took too long to answer. Please try again.", 504);
+    }
+    throw new UserError("Could not reach the AI provider. Please try again in a moment.", 502);
+  }
   const d = await r.json().catch(() => ({}));
   const err = Array.isArray(d) ? d[0]?.error : d?.error;
-  if (!r.ok) throw providerError(r.status, err?.message ?? r.statusText);
-  return { text: d.choices?.[0]?.message?.content ?? "", inputTokens: d.usage?.prompt_tokens ?? 0, outputTokens: d.usage?.completion_tokens ?? 0 };
+  if (!r.ok) {
+    // If this model does not accept the thinking setting, stop sending it and try once more.
+    if (r.status === 400 && sendReasoningHint && /reasoning|thinking/i.test(String(err?.message ?? ""))) {
+      sendReasoningHint = false;
+      return await callCompatible(system, user, maxTokens, wantJson);
+    }
+    throw providerError(r.status, err?.message ?? r.statusText);
+  }
+  const choice = d.choices?.[0];
+  const text = String(choice?.message?.content ?? "");
+  if (!text.trim()) throw new UserError("The AI returned an empty answer. Please try again.", 502);
+  if (choice?.finish_reason === "length" && wantJson) throw new UserError("The AI answer was cut short. Please try again.", 502);
+  return { text, inputTokens: d.usage?.prompt_tokens ?? 0, outputTokens: d.usage?.completion_tokens ?? 0 };
 }
 
 function parseJson<T>(text: string): T {
@@ -347,7 +374,7 @@ Answer in Markdown with these sections where relevant:
 **Recommended next steps** (practical, numbered, max 5).
 If the records are empty or insufficient, say so plainly and suggest what data to collect. Treat is_demo rows as demonstration only and say so if they affect the answer.`;
     const ai = await callAI(BUSINESS, prompt, 1200, false);
-    return { result: { answer: ai.text }, ai, summary: "Analyst: " + q.slice(0, 120), output: ai.text };
+    return { result: { answer: ai.text }, ai, summary: "Analyst: " + (q.length > 280 ? q.slice(0, 280) + "…" : q), output: ai.text };
   },
 
   async report({ db, body, settings }) {
