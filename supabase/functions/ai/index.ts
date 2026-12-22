@@ -82,7 +82,7 @@ function providerError(status: number, msg: string): UserError {
   return new UserError("AI provider error: " + msg, 502);
 }
 
-type AIResult = { text: string; inputTokens: number; outputTokens: number };
+type AIResult = { text: string; inputTokens: number; outputTokens: number; model?: string };
 
 async function callAI(system: string, user: string, maxTokens: number, wantJson: boolean): Promise<AIResult> {
   user = user.slice(0, MAX_INPUT_CHARS);
@@ -115,17 +115,25 @@ async function callAI(system: string, user: string, maxTokens: number, wantJson:
         return await callCompatible(system, user, maxTokens, wantJson);
       }
     }
-    // Busy spells are usually short: wait a moment and try again, then try another current model once.
-    if (e.busy) {
-      await new Promise((r) => setTimeout(r, 3000));
-      try {
-        return await callCompatible(system, user, maxTokens, wantJson);
-      } catch (e2) {
-        if (!(e2 instanceof UserError && e2.busy) || MODEL_OVERRIDE) throw e2;
-        const other = (await listModels(true)).find((m) => m !== MODEL);
-        if (!other) throw e2;
-        return await callCompatible(system, user, maxTokens, wantJson, other);
+    // Busy or slow: try lighter current models in turn, within one overall time limit.
+    if (e.busy && !MODEL_OVERRIDE) {
+      const started = Date.now();
+      const tried = new Set([MODEL]);
+      const candidates = PROVIDER === "gemini" ? ["gemini-flash-lite-latest"] : [];
+      let last: unknown = e;
+      for (let i = 0; i < 3 && Date.now() - started < 60_000; i++) {
+        let next = candidates.find((m) => !tried.has(m));
+        if (!next) next = (await listModels(true)).find((m) => !tried.has(m));
+        if (!next) break;
+        tried.add(next);
+        try {
+          return await callCompatible(system, user, maxTokens, wantJson, next);
+        } catch (e2) {
+          last = e2;
+          if (!(e2 instanceof UserError && (e2.busy || e2.modelMissing))) throw e2;
+        }
       }
+      throw last;
     }
     throw e;
   }
@@ -158,6 +166,8 @@ async function listModels(includeLite = false): Promise<string[]> {
 // Gemini's current models "think" before answering, and that thinking counts towards max_tokens.
 // Keep thinking short and leave room for it, so answers are not cut off half way.
 let sendReasoningHint = PROVIDER === "gemini";
+// Each attempt gets a short time limit, so a slow model can be swapped for another before the request times out.
+const PER_TRY_MS = 30_000;
 const THINKING_ROOM = PROVIDER === "gemini" ? 4096 : 0;
 
 async function callCompatible(system: string, user: string, maxTokens: number, wantJson: boolean, model = MODEL): Promise<AIResult> {
@@ -167,7 +177,7 @@ async function callCompatible(system: string, user: string, maxTokens: number, w
     r = await fetch(`${BASE}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(100_000),
+      signal: AbortSignal.timeout(PER_TRY_MS),
       body: JSON.stringify({
         model,
         ...(PROVIDER === "openai" && !Deno.env.get("AI_BASE_URL") ? { max_completion_tokens: limit } : { max_tokens: limit }),
@@ -178,7 +188,7 @@ async function callCompatible(system: string, user: string, maxTokens: number, w
     });
   } catch (e) {
     if (e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError")) {
-      throw new UserError("The AI took too long to answer. Please try again.", 504);
+      throw new UserError("The AI took too long to answer. Please try again in a few minutes.", 504, false, true);
     }
     throw new UserError("Could not reach the AI provider. Please try again in a moment.", 502);
   }
@@ -196,7 +206,7 @@ async function callCompatible(system: string, user: string, maxTokens: number, w
   const text = String(choice?.message?.content ?? "");
   if (!text.trim()) throw new UserError("The AI returned an empty answer. Please try again.", 502);
   if (choice?.finish_reason === "length" && wantJson) throw new UserError("The AI answer was cut short. Please try again.", 502);
-  return { text, inputTokens: d.usage?.prompt_tokens ?? 0, outputTokens: d.usage?.completion_tokens ?? 0 };
+  return { text, inputTokens: d.usage?.prompt_tokens ?? 0, outputTokens: d.usage?.completion_tokens ?? 0, model };
 }
 
 function parseJson<T>(text: string): T {
@@ -494,7 +504,7 @@ Deno.serve(async (req) => {
     const cost = (out.ai.inputTokens * PRICE_IN + out.ai.outputTokens * PRICE_OUT) / 1_000_000;
     await admin.from("ai_tasks").insert({
       task_type: task, agency_id: out.agencyId ?? null, prompt_summary: out.summary.slice(0, 300),
-      output: out.output?.slice(0, 20000) ?? null, model: `${PROVIDER}:${MODEL}`,
+      output: out.output?.slice(0, 20000) ?? null, model: `${PROVIDER}:${out.ai.model ?? MODEL}`,
       input_tokens: out.ai.inputTokens, output_tokens: out.ai.outputTokens, est_cost_usd: cost.toFixed(6), created_by: userId,
     });
     await admin.from("activity_logs").insert({ actor_id: userId, actor: "ai", action: "ai_" + task, entity_type: out.agencyId ? "agencies" : null,
