@@ -11,14 +11,18 @@
 // questions about your records and write reports. It never sends anything
 // and never sees supplier records.
 //
-// Secrets (Supabase -> Edge Functions -> Secrets). Set ONE key:
-//   GEMINI_API_KEY      FREE: Google AI Studio key (recommended, no card needed)
-//   GROQ_API_KEY        FREE: Groq key (alternative)
+// Secrets (Supabase -> Edge Functions -> Secrets). Set one or more keys; with
+// several, the assistant moves on to the next service when one is busy:
+//   GEMINI_API_KEY       FREE: Google AI Studio key (no card needed)
+//   GROQ_API_KEY         FREE: Groq key (no card needed, very fast)
+//   CEREBRAS_API_KEY     FREE: Cerebras key
+//   OPENROUTER_API_KEY   FREE models (names ending in ":free")
+//   CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID   FREE daily allowance of Workers AI
 //   OPENAI_API_KEY or ANTHROPIC_API_KEY   paid, pay-per-use
 // Optional:
-//   AI_PROVIDER     "gemini", "groq", "openai" or "anthropic" (default: whichever key is set)
-//   AI_MODEL        model name (defaults below; change it if the provider renames its models)
-//   AI_PRICE_IN_PER_MTOK / AI_PRICE_OUT_PER_MTOK   USD per million tokens, for cost estimates (free providers: 0)
+//   AI_PROVIDER     which service to try first (gemini, groq, cerebras, openrouter, cloudflare, openai, anthropic)
+//   AI_MODEL        model name for that first service (otherwise the defaults below)
+//   AI_PRICE_IN_PER_MTOK / AI_PRICE_OUT_PER_MTOK   USD per million tokens for the paid services' estimates
 //   AI_BASE_URL     any other OpenAI-compatible API address (used with OPENAI_API_KEY)
 //   ALLOWED_ORIGINS comma-separated web addresses allowed to call this function
 
@@ -41,172 +45,206 @@ const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(req), "Content-Type": "application/json" } });
 
 class UserError extends Error {
-  constructor(msg: string, public status = 400, public modelMissing = false, public busy = false) { super(msg); }
+  constructor(msg: string, public status = 400) { super(msg); }
 }
 
-// ---------------------------------------------------------------- provider
-// OpenAI-compatible providers. Gemini and Groq have free tiers (with rate limits).
-const PRESETS: Record<string, { keyVar: string; base: string; model: string; priceIn: number; priceOut: number; free: boolean }> = {
-  gemini: { keyVar: "GEMINI_API_KEY", base: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-flash-latest", priceIn: 0, priceOut: 0, free: true },
-  groq: { keyVar: "GROQ_API_KEY", base: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", priceIn: 0, priceOut: 0, free: true },
-  openai: { keyVar: "OPENAI_API_KEY", base: Deno.env.get("AI_BASE_URL") ?? "https://api.openai.com/v1", model: "gpt-4.1-mini", priceIn: 0.4, priceOut: 1.6, free: false },
+// ---------------------------------------------------------------- providers
+// Free AI services are often overloaded. With more than one key set, each request tries the
+// services in turn (and two models on each) until one answers, within one overall time limit.
+type Provider = {
+  id: string; label: string; keyVar: string; key?: string; base: string; models: string[];
+  free: boolean; priceIn: number; priceOut: number; anthropic?: boolean;
+  discover?: RegExp; reasoning?: boolean; thinkingRoom?: number;
 };
-const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY");
-const detected = ["gemini", "groq", "openai"].find((p) => Deno.env.get(PRESETS[p].keyVar)) ?? (ANTHROPIC_KEY ? "anthropic" : "gemini");
-const PROVIDER = (Deno.env.get("AI_PROVIDER") ?? detected).toLowerCase();
-const PRESET = PRESETS[PROVIDER];
-const API_KEY = PROVIDER === "anthropic" ? ANTHROPIC_KEY : PRESET ? Deno.env.get(PRESET.keyVar) : undefined;
-const IS_FREE = PRESET?.free ?? false;
-const MODEL_OVERRIDE = Deno.env.get("AI_MODEL");
-// Can change at run time: if the default model is retired, a current one is picked automatically (see listModels).
-let MODEL = MODEL_OVERRIDE ?? (PROVIDER === "anthropic" ? "claude-haiku-5-5" : PRESET?.model ?? "gpt-4.1-mini");
-const PRICE_IN = Number(Deno.env.get("AI_PRICE_IN_PER_MTOK") ?? (PROVIDER === "anthropic" ? 1 : PRESET?.priceIn ?? 0));
-const PRICE_OUT = Number(Deno.env.get("AI_PRICE_OUT_PER_MTOK") ?? (PROVIDER === "anthropic" ? 5 : PRESET?.priceOut ?? 0));
-const MAX_INPUT_CHARS = 60_000;
-const BASE = (PRESET?.base ?? "").replace(/\/$/, "");
-const KEY_NAME = PROVIDER === "anthropic" ? "ANTHROPIC_API_KEY" : PRESET?.keyVar ?? "GEMINI_API_KEY";
 
-function providerError(status: number, msg: string): UserError {
-  if (status === 429) {
-    return new UserError(IS_FREE
-      ? "The free AI allowance is used up for now (the provider limits requests per minute and per day). Please wait a few minutes, or try again tomorrow."
-      : "The AI provider is busy or your credit has run out. Please try again later.", 429);
+const env = (n: string) => Deno.env.get(n) || undefined;
+const CF_ACCOUNT = env("CLOUDFLARE_ACCOUNT_ID");
+const ALL_PROVIDERS: Provider[] = [
+  { id: "gemini", label: "Google Gemini", keyVar: "GEMINI_API_KEY", base: "https://generativelanguage.googleapis.com/v1beta/openai",
+    models: ["gemini-flash-latest", "gemini-flash-lite-latest"], free: true, priceIn: 0, priceOut: 0, discover: /flash/i, reasoning: true, thinkingRoom: 4096 },
+  { id: "groq", label: "Groq", keyVar: "GROQ_API_KEY", base: "https://api.groq.com/openai/v1",
+    models: ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"], free: true, priceIn: 0, priceOut: 0, discover: /gpt-oss|llama|qwen/i, reasoning: true, thinkingRoom: 2048 },
+  { id: "cerebras", label: "Cerebras", keyVar: "CEREBRAS_API_KEY", base: "https://api.cerebras.ai/v1",
+    models: ["gpt-oss-120b", "llama-3.3-70b"], free: true, priceIn: 0, priceOut: 0, discover: /gpt-oss|llama|qwen/i, reasoning: true, thinkingRoom: 2048 },
+  { id: "openrouter", label: "OpenRouter (free models)", keyVar: "OPENROUTER_API_KEY", base: "https://openrouter.ai/api/v1",
+    models: ["openai/gpt-oss-120b:free", "meta-llama/llama-3.3-70b-instruct:free"], free: true, priceIn: 0, priceOut: 0, discover: /:free$/i, thinkingRoom: 2048 },
+  { id: "cloudflare", label: "Cloudflare Workers AI", keyVar: "CLOUDFLARE_API_TOKEN",
+    base: `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT ?? "missing-account-id"}/ai/v1`,
+    models: ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"], free: true, priceIn: 0, priceOut: 0, thinkingRoom: 2048 },
+  { id: "openai", label: "OpenAI", keyVar: "OPENAI_API_KEY", base: env("AI_BASE_URL") ?? "https://api.openai.com/v1",
+    models: ["gpt-4.1-mini"], free: false, priceIn: 0.4, priceOut: 1.6 },
+  { id: "anthropic", label: "Anthropic Claude", keyVar: "ANTHROPIC_API_KEY", base: "https://api.anthropic.com/v1",
+    models: ["claude-haiku-5-5"], free: false, priceIn: 1, priceOut: 5, anthropic: true },
+];
+for (const p of ALL_PROVIDERS) {
+  p.key = env(p.keyVar);
+  if (p.id === "cloudflare" && !CF_ACCOUNT) p.key = undefined;
+  if (!p.free) {
+    p.priceIn = Number(env("AI_PRICE_IN_PER_MTOK") ?? p.priceIn);
+    p.priceOut = Number(env("AI_PRICE_OUT_PER_MTOK") ?? p.priceOut);
   }
-  if (status === 401 || status === 403 || /api key/i.test(msg)) return new UserError(`The AI key was refused. Check the ${KEY_NAME} secret in Supabase.`, 502);
-  if (status === 404 || /model.*(not found|no longer available|not supported)/i.test(msg)) {
-    return new UserError(`The AI model "${MODEL}" is not available. Remove the AI_MODEL secret, or set it to a current model name.`, 502, true);
-  }
-  if (status === 503 || status === 500 || /high demand|overloaded|unavailable|try again later/i.test(msg)) {
-    return new UserError("Google's free AI is very busy right now. Please try again in a few minutes.", 503, false, true);
-  }
-  return new UserError("AI provider error: " + msg, 502);
+}
+const FIRST = env("AI_PROVIDER")?.toLowerCase();
+const MODEL_OVERRIDE = env("AI_MODEL");
+const PROVIDERS = ALL_PROVIDERS.filter((p) => p.key).sort((a, b) => Number(b.id === FIRST) - Number(a.id === FIRST));
+if (MODEL_OVERRIDE && PROVIDERS[0]) PROVIDERS[0].models = [MODEL_OVERRIDE];
+const IS_FREE = PROVIDERS.length > 0 && PROVIDERS.every((p) => p.free);
+const MODEL = PROVIDERS[0]?.models[0] ?? "none";
+const MAX_INPUT_CHARS = 60_000;
+const PER_TRY_MS = 25_000;      // a slow service is abandoned after this long
+const OVERALL_MS = 95_000;      // stop trying new services after this long
+// The service and model that answered last time are tried first (kept while this server instance is warm).
+let lastGood: { provider: string; model: string } | undefined;
+
+class ProviderError extends UserError {
+  constructor(msg: string, status: number, public kind: "busy" | "limit" | "key" | "model" | "other") { super(msg, status); }
 }
 
-type AIResult = { text: string; inputTokens: number; outputTokens: number; model?: string };
+function providerError(p: Provider, model: string, status: number, msg: string): ProviderError {
+  if (status === 429) return new ProviderError(`${p.label}: the free allowance is used up for now.`, 429, "limit");
+  if (status === 401 || status === 403 || /api key|unauthori[sz]ed|authentication/i.test(msg)) {
+    return new ProviderError(`${p.label}: the key was refused. Check the ${p.keyVar} secret in Supabase.`, 502, "key");
+  }
+  if (status === 404 || /model.*(not found|no longer available|not supported|does not exist)/i.test(msg)) {
+    return new ProviderError(`${p.label}: the model "${model}" is not available.`, 502, "model");
+  }
+  if (status >= 500 || /high demand|overloaded|unavailable|capacity|try again later/i.test(msg)) {
+    return new ProviderError(`${p.label} is very busy right now.`, 503, "busy");
+  }
+  return new ProviderError(`${p.label}: ${msg}`, 502, "other");
+}
+
+type AIResult = { text: string; inputTokens: number; outputTokens: number; model?: string; provider?: Provider };
 
 async function callAI(system: string, user: string, maxTokens: number, wantJson: boolean): Promise<AIResult> {
   user = user.slice(0, MAX_INPUT_CHARS);
-  if (PROVIDER === "anthropic") {
-    if (!ANTHROPIC_KEY) throw new UserError("The AI is not set up yet: ANTHROPIC_API_KEY is missing. See the setup guide.", 503);
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({
-        model: MODEL, max_tokens: maxTokens, system,
-        messages: [{ role: "user", content: wantJson ? user + "\n\nReply with one JSON object only, no other text." : user }],
-      }),
-    });
-    const d = await r.json();
-    if (!r.ok) throw providerError(r.status, d?.error?.message ?? r.statusText);
-    const text = (d.content ?? []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
-    return { text, inputTokens: d.usage?.input_tokens ?? 0, outputTokens: d.usage?.output_tokens ?? 0 };
+  if (!PROVIDERS.length) {
+    throw new UserError("The AI is not set up yet: add a free key (for example GEMINI_API_KEY or GROQ_API_KEY) in Supabase secrets. See the setup guide.", 503);
   }
-  if (!PRESET) throw new UserError(`Unknown AI_PROVIDER "${PROVIDER}". Use gemini, groq, openai or anthropic.`, 503);
-  if (!API_KEY) throw new UserError(`The AI is not set up yet: add the ${KEY_NAME} secret in Supabase. See the setup guide.`, 503);
-  try {
-    return await callCompatible(system, user, maxTokens, wantJson);
-  } catch (e) {
-    if (!(e instanceof UserError)) throw e;
-    // Providers retire model names over time. Unless the owner chose a model, switch to a current one and retry once.
-    if (e.modelMissing && !MODEL_OVERRIDE) {
-      const next = (await listModels())[0];
-      if (next && next !== MODEL) {
-        MODEL = next;
-        return await callCompatible(system, user, maxTokens, wantJson);
+  // Build the order of attempts: last success first, then each service's models in turn.
+  const attempts: { p: Provider; model: string }[] = [];
+  for (const p of PROVIDERS) for (const model of p.models) attempts.push({ p, model });
+  if (lastGood) {
+    const i = attempts.findIndex((a) => a.p.id === lastGood!.provider && a.model === lastGood!.model);
+    if (i > 0) attempts.unshift(...attempts.splice(i, 1));
+  }
+  const started = Date.now();
+  const errors: ProviderError[] = [];
+  const skip = new Set<string>();   // services whose key was refused or allowance used up
+  for (let i = 0; i < attempts.length; i++) {
+    if (Date.now() - started > OVERALL_MS - 5_000) break;
+    const { p, model } = attempts[i];
+    if (skip.has(p.id)) continue;
+    try {
+      const out = await callProvider(p, model, system, user, maxTokens, wantJson);
+      lastGood = { provider: p.id, model };
+      return out;
+    } catch (e) {
+      if (!(e instanceof UserError)) throw e;
+      const pe = e instanceof ProviderError ? e : new ProviderError(`${p.label}: ${e.message}`, e.status, "other");
+      errors.push(pe);
+      console.warn(`AI attempt failed (${p.id} ${model}): ${pe.message}`);
+      if (pe.kind === "key" || pe.kind === "limit") skip.add(p.id);
+      // A retired model: ask the service for a current one and try it next.
+      if (pe.kind === "model" && p.discover && !MODEL_OVERRIDE) {
+        const fresh = (await listModels(p)).find((m) => !attempts.some((a) => a.p.id === p.id && a.model === m));
+        if (fresh) { p.models.push(fresh); attempts.splice(i + 1, 0, { p, model: fresh }); }
       }
     }
-    // Busy or slow: try lighter current models in turn, within one overall time limit.
-    if (e.busy && !MODEL_OVERRIDE) {
-      const started = Date.now();
-      const tried = new Set([MODEL]);
-      const candidates = PROVIDER === "gemini" ? ["gemini-flash-lite-latest"] : [];
-      let last: unknown = e;
-      for (let i = 0; i < 3 && Date.now() - started < 60_000; i++) {
-        let next = candidates.find((m) => !tried.has(m));
-        if (!next) next = (await listModels(true)).find((m) => !tried.has(m));
-        if (!next) break;
-        tried.add(next);
-        try {
-          return await callCompatible(system, user, maxTokens, wantJson, next);
-        } catch (e2) {
-          last = e2;
-          if (!(e2 instanceof UserError && (e2.busy || e2.modelMissing))) throw e2;
-        }
-      }
-      throw last;
-    }
-    throw e;
   }
+  throw summarise(errors);
 }
 
-/**
- * Asks the provider which models this key can use, newest general-purpose model first
- * (for Gemini, the "flash" family). With includeLite, lighter models are added at the end as a fallback.
- */
-async function listModels(includeLite = false): Promise<string[]> {
+function summarise(errors: ProviderError[]): UserError {
+  if (!errors.length) return new UserError("The AI took too long to answer. Please try again in a few minutes.", 504);
+  if (errors.some((e) => e.kind === "key")) {
+    const keyErr = errors.find((e) => e.kind === "key")!;
+    if (errors.every((e) => e.kind === "key")) return new UserError(keyErr.message, 502);
+  }
+  const names = [...new Set(errors.map((e) => e.message.split(":")[0].replace(/ is very busy right now\.$/, "")))];
+  if (errors.every((e) => e.kind === "busy" || e.kind === "limit")) {
+    return new UserError(PROVIDERS.length > 1
+      ? `All the free AI services are busy right now (${names.join(", ")}). Please try again in a few minutes.`
+      : `${names[0]} is very busy right now. Please try again in a few minutes. Tip: adding a second free AI key (for example Groq) lets the assistant switch automatically.`, 503);
+  }
+  return new UserError(errors[errors.length - 1].message, 502);
+}
+
+/** Asks a service which models this key can use, newest general-purpose model first. */
+async function listModels(p: Provider): Promise<string[]> {
   try {
-    const r = await fetch(`${BASE}/models`, { headers: { Authorization: `Bearer ${API_KEY}` }, signal: AbortSignal.timeout(15_000) });
+    const r = await fetch(`${p.base.replace(/\/$/, "")}/models`, { headers: { Authorization: `Bearer ${p.key}` }, signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return [];
     const d = await r.json();
     const ids: string[] = (d?.data ?? []).map((m: { id: string }) => String(m.id).replace(/^models\//, ""));
-    const media = /image|tts|live|audio|embed|vision|guard|whisper|learnlm|gemma|aqa/i;
-    const wanted = PROVIDER === "gemini" ? /flash/i : PROVIDER === "groq" ? /llama|versatile/i : /mini/i;
+    const media = /image|tts|live|audio|embed|vision|guard|whisper|learnlm|gemma|aqa|preview|exp/i;
     const version = (id: string) => Number((id.match(/(\d+(?:\.\d+)?)/) ?? [])[1] ?? 0);
-    const byNewest = (list: string[]) => [...list].sort((x, y) => version(y) - version(x));
-    const usable = ids.filter((id) => wanted.test(id) && !media.test(id));
-    const stable = byNewest(usable.filter((id) => !/lite|preview|exp/i.test(id)));
-    const previews = byNewest(usable.filter((id) => /preview|exp/i.test(id) && !/lite/i.test(id)));
-    const lite = includeLite ? byNewest(usable.filter((id) => /lite/i.test(id) && !/preview|exp/i.test(id))) : [];
-    return [...stable, ...previews, ...lite];
+    return ids.filter((id) => p.discover!.test(id) && !media.test(id)).sort((x, y) => version(y) - version(x));
   } catch {
     return [];
   }
 }
 
-// Gemini's current models "think" before answering, and that thinking counts towards max_tokens.
-// Keep thinking short and leave room for it, so answers are not cut off half way.
-let sendReasoningHint = PROVIDER === "gemini";
-// Each attempt gets a short time limit, so a slow model can be swapped for another before the request times out.
-const PER_TRY_MS = 30_000;
-const THINKING_ROOM = PROVIDER === "gemini" ? 4096 : 0;
+// Settings a service rejected once are not sent to it again while this instance is warm.
+const noReasoning = new Set<string>();
+const noJsonMode = new Set<string>();
 
-async function callCompatible(system: string, user: string, maxTokens: number, wantJson: boolean, model = MODEL): Promise<AIResult> {
-  const limit = maxTokens + THINKING_ROOM;
-  let r: Response;
-  try {
-    r = await fetch(`${BASE}/chat/completions`, {
+async function callProvider(p: Provider, model: string, system: string, user: string, maxTokens: number, wantJson: boolean): Promise<AIResult> {
+  if (p.anthropic) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
       signal: AbortSignal.timeout(PER_TRY_MS),
+      headers: { "x-api-key": p.key!, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model,
-        ...(PROVIDER === "openai" && !Deno.env.get("AI_BASE_URL") ? { max_completion_tokens: limit } : { max_tokens: limit }),
-        ...(sendReasoningHint ? { reasoning_effort: "low" } : {}),
-        ...(wantJson ? { response_format: { type: "json_object" } } : {}),
-        messages: [{ role: "system", content: system }, { role: "user", content: user }],
+        model, max_tokens: maxTokens, system,
+        messages: [{ role: "user", content: wantJson ? user + "\n\nReply with one JSON object only, no other text." : user }],
       }),
-    });
-  } catch (e) {
-    if (e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError")) {
-      throw new UserError("The AI took too long to answer. Please try again in a few minutes.", 504, false, true);
-    }
-    throw new UserError("Could not reach the AI provider. Please try again in a moment.", 502);
+    }).catch((e) => { throw timeoutOr(p, e); });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw providerError(p, model, r.status, d?.error?.message ?? r.statusText);
+    const text = (d.content ?? []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
+    return { text, inputTokens: d.usage?.input_tokens ?? 0, outputTokens: d.usage?.output_tokens ?? 0, model, provider: p };
   }
+  const limit = maxTokens + (p.thinkingRoom ?? 0);
+  const reasoning = p.reasoning && !noReasoning.has(p.id);
+  const jsonMode = wantJson && !noJsonMode.has(p.id);
+  const r = await fetch(`${p.base.replace(/\/$/, "")}/chat/completions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${p.key}`, "Content-Type": "application/json" },
+    signal: AbortSignal.timeout(PER_TRY_MS),
+    body: JSON.stringify({
+      model,
+      ...(p.id === "openai" && !env("AI_BASE_URL") ? { max_completion_tokens: limit } : { max_tokens: limit }),
+      ...(reasoning ? { reasoning_effort: "low" } : {}),
+      ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: wantJson && !jsonMode ? user + "\n\nReply with one JSON object only, no other text." : user },
+      ],
+    }),
+  }).catch((e) => { throw timeoutOr(p, e); });
   const d = await r.json().catch(() => ({}));
-  const err = Array.isArray(d) ? d[0]?.error : d?.error;
+  const err = Array.isArray(d) ? d[0]?.error : d?.error ?? (Array.isArray(d?.errors) ? d.errors[0] : undefined);
   if (!r.ok) {
-    // If this model does not accept the thinking setting, stop sending it and try once more.
-    if (r.status === 400 && sendReasoningHint && /reasoning|thinking/i.test(String(err?.message ?? ""))) {
-      sendReasoningHint = false;
-      return await callCompatible(system, user, maxTokens, wantJson, model);
-    }
-    throw providerError(r.status, err?.message ?? r.statusText);
+    const msg = String(err?.message ?? r.statusText);
+    // If the service does not accept one of the optional settings, drop it and try once more.
+    if (r.status === 400 && reasoning && /reasoning|thinking/i.test(msg)) { noReasoning.add(p.id); return callProvider(p, model, system, user, maxTokens, wantJson); }
+    if (r.status === 400 && jsonMode && /response_format|json/i.test(msg)) { noJsonMode.add(p.id); return callProvider(p, model, system, user, maxTokens, wantJson); }
+    throw providerError(p, model, r.status, msg);
   }
   const choice = d.choices?.[0];
   const text = String(choice?.message?.content ?? "");
-  if (!text.trim()) throw new UserError("The AI returned an empty answer. Please try again.", 502);
-  if (choice?.finish_reason === "length" && wantJson) throw new UserError("The AI answer was cut short. Please try again.", 502);
-  return { text, inputTokens: d.usage?.prompt_tokens ?? 0, outputTokens: d.usage?.completion_tokens ?? 0, model };
+  if (!text.trim()) throw new ProviderError(`${p.label} returned an empty answer.`, 502, "busy");
+  if (choice?.finish_reason === "length" && wantJson) throw new ProviderError(`${p.label}'s answer was cut short.`, 502, "busy");
+  if (wantJson && !/\{[\s\S]*\}/.test(text)) throw new ProviderError(`${p.label} returned an unreadable answer.`, 502, "busy");
+  return { text, inputTokens: d.usage?.prompt_tokens ?? 0, outputTokens: d.usage?.completion_tokens ?? 0, model, provider: p };
+}
+
+function timeoutOr(p: Provider, e: unknown): ProviderError {
+  if (e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError")) {
+    return new ProviderError(`${p.label} is very busy right now.`, 504, "busy");
+  }
+  return new ProviderError(`${p.label} could not be reached.`, 502, "busy");
 }
 
 function parseJson<T>(text: string): T {
@@ -489,7 +527,7 @@ Deno.serve(async (req) => {
     task = String(body.task ?? "");
     agencyId = body.agency_id;
     if (task === "status") {
-      return json(req, { ok: true, data: { configured: Boolean(API_KEY), provider: PROVIDER, model: MODEL, free: IS_FREE } });
+      return json(req, { ok: true, data: { configured: PROVIDERS.length > 0, provider: PROVIDERS.map((p) => p.id).join(" + ") || "none", model: MODEL, free: IS_FREE, services: PROVIDERS.map((p) => p.label) } });
     }
     const fn = tasks[task];
     if (!fn) throw new UserError("Unknown task");
@@ -501,10 +539,10 @@ Deno.serve(async (req) => {
     }
 
     const out = await fn({ db, settings, body });
-    const cost = (out.ai.inputTokens * PRICE_IN + out.ai.outputTokens * PRICE_OUT) / 1_000_000;
+    const cost = (out.ai.inputTokens * (out.ai.provider?.priceIn ?? 0) + out.ai.outputTokens * (out.ai.provider?.priceOut ?? 0)) / 1_000_000;
     await admin.from("ai_tasks").insert({
       task_type: task, agency_id: out.agencyId ?? null, prompt_summary: out.summary.slice(0, 300),
-      output: out.output?.slice(0, 20000) ?? null, model: `${PROVIDER}:${out.ai.model ?? MODEL}`,
+      output: out.output?.slice(0, 20000) ?? null, model: `${out.ai.provider?.id ?? "?"}:${out.ai.model ?? MODEL}`,
       input_tokens: out.ai.inputTokens, output_tokens: out.ai.outputTokens, est_cost_usd: cost.toFixed(6), created_by: userId,
     });
     await admin.from("activity_logs").insert({ actor_id: userId, actor: "ai", action: "ai_" + task, entity_type: out.agencyId ? "agencies" : null,

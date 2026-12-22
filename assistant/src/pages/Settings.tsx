@@ -28,7 +28,7 @@ export default function Settings() {
         tokens: ok.reduce((a, r) => a + r.input_tokens + r.output_tokens, 0), errors: u.filter((r) => r.status === "error").length },
     };
   });
-  const ai = useLoad(async () => runAI<{ configured: boolean; provider: string; model: string; free: boolean }>("status").catch((e: Error) => ({ error: e.message })));
+  const ai = useLoad(async () => runAI<{ configured: boolean; provider: string; model: string; free: boolean; services?: string[] }>("status").catch((e: Error) => ({ error: e.message })));
   useEffect(() => { if (data) setF(data.settings); }, [data]);
 
   if (loading && !data) return <Spinner />;
@@ -45,7 +45,7 @@ export default function Settings() {
       toast("Settings saved"); reload();
     } catch (e) { toast((e as Error).message, "error"); }
   }
-  const aiInfo = ai.data as { configured?: boolean; provider?: string; model?: string; free?: boolean; error?: string } | null;
+  const aiInfo = ai.data as { configured?: boolean; provider?: string; model?: string; free?: boolean; services?: string[]; error?: string } | null;
 
   return (
     <>
@@ -74,7 +74,8 @@ export default function Settings() {
         <section className="card">
           <h2>AI and cost controls</h2>
           <p className="small">{ai.loading ? "Checking AI connection…" : aiInfo?.error ? <span className="text-warn">AI not available: {aiInfo.error}</span>
-            : aiInfo?.configured ? <span className="text-good">Connected: {aiInfo.provider} · {aiInfo.model}{aiInfo.free ? " (free plan: no charges)" : ""}</span>
+            : aiInfo?.configured ? <span className="text-good">Connected: {aiInfo.services?.length ? aiInfo.services.join(" + ") : `${aiInfo.provider} · ${aiInfo.model}`}{aiInfo.free ? " (free plan: no charges)" : ""}
+              {(aiInfo.services?.length ?? 0) > 1 ? <><br />If one service is busy, the next one is used automatically.</> : null}</span>
             : <span className="text-warn">The AI function is running but no AI key is set yet. See the setup guide.</span>}</p>
           <div className="form-grid">
             <label className="check span-2"><input type="checkbox" checked={f.ai_enabled} onChange={(e) => set("ai_enabled", e.target.checked)} /> AI features switched on</label>
