@@ -41,7 +41,7 @@ const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(req), "Content-Type": "application/json" } });
 
 class UserError extends Error {
-  constructor(msg: string, public status = 400, public modelMissing = false) { super(msg); }
+  constructor(msg: string, public status = 400, public modelMissing = false, public busy = false) { super(msg); }
 }
 
 // ---------------------------------------------------------------- provider
@@ -58,7 +58,7 @@ const PRESET = PRESETS[PROVIDER];
 const API_KEY = PROVIDER === "anthropic" ? ANTHROPIC_KEY : PRESET ? Deno.env.get(PRESET.keyVar) : undefined;
 const IS_FREE = PRESET?.free ?? false;
 const MODEL_OVERRIDE = Deno.env.get("AI_MODEL");
-// Can change at run time: if the default model is retired, a current one is picked automatically (see findCurrentModel).
+// Can change at run time: if the default model is retired, a current one is picked automatically (see listModels).
 let MODEL = MODEL_OVERRIDE ?? (PROVIDER === "anthropic" ? "claude-haiku-5-5" : PRESET?.model ?? "gpt-4.1-mini");
 const PRICE_IN = Number(Deno.env.get("AI_PRICE_IN_PER_MTOK") ?? (PROVIDER === "anthropic" ? 1 : PRESET?.priceIn ?? 0));
 const PRICE_OUT = Number(Deno.env.get("AI_PRICE_OUT_PER_MTOK") ?? (PROVIDER === "anthropic" ? 5 : PRESET?.priceOut ?? 0));
@@ -75,6 +75,9 @@ function providerError(status: number, msg: string): UserError {
   if (status === 401 || status === 403 || /api key/i.test(msg)) return new UserError(`The AI key was refused. Check the ${KEY_NAME} secret in Supabase.`, 502);
   if (status === 404 || /model.*(not found|no longer available|not supported)/i.test(msg)) {
     return new UserError(`The AI model "${MODEL}" is not available. Remove the AI_MODEL secret, or set it to a current model name.`, 502, true);
+  }
+  if (status === 503 || status === 500 || /high demand|overloaded|unavailable|try again later/i.test(msg)) {
+    return new UserError("Google's free AI is very busy right now. Please try again in a few minutes.", 503, false, true);
   }
   return new UserError("AI provider error: " + msg, 502);
 }
@@ -103,33 +106,52 @@ async function callAI(system: string, user: string, maxTokens: number, wantJson:
   try {
     return await callCompatible(system, user, maxTokens, wantJson);
   } catch (e) {
+    if (!(e instanceof UserError)) throw e;
     // Providers retire model names over time. Unless the owner chose a model, switch to a current one and retry once.
-    if (e instanceof UserError && e.modelMissing && !MODEL_OVERRIDE) {
-      const next = await findCurrentModel();
+    if (e.modelMissing && !MODEL_OVERRIDE) {
+      const next = (await listModels())[0];
       if (next && next !== MODEL) {
         MODEL = next;
         return await callCompatible(system, user, maxTokens, wantJson);
+      }
+    }
+    // Busy spells are usually short: wait a moment and try again, then try another current model once.
+    if (e.busy) {
+      await new Promise((r) => setTimeout(r, 3000));
+      try {
+        return await callCompatible(system, user, maxTokens, wantJson);
+      } catch (e2) {
+        if (!(e2 instanceof UserError && e2.busy) || MODEL_OVERRIDE) throw e2;
+        const other = (await listModels(true)).find((m) => m !== MODEL);
+        if (!other) throw e2;
+        return await callCompatible(system, user, maxTokens, wantJson, other);
       }
     }
     throw e;
   }
 }
 
-/** Asks the provider which models this key can use and picks the newest general-purpose "flash" (or similar) model. */
-async function findCurrentModel(): Promise<string | undefined> {
+/**
+ * Asks the provider which models this key can use, newest general-purpose model first
+ * (for Gemini, the "flash" family). With includeLite, lighter models are added at the end as a fallback.
+ */
+async function listModels(includeLite = false): Promise<string[]> {
   try {
-    const r = await fetch(`${BASE}/models`, { headers: { Authorization: `Bearer ${API_KEY}` } });
-    if (!r.ok) return undefined;
+    const r = await fetch(`${BASE}/models`, { headers: { Authorization: `Bearer ${API_KEY}` }, signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) return [];
     const d = await r.json();
     const ids: string[] = (d?.data ?? []).map((m: { id: string }) => String(m.id).replace(/^models\//, ""));
-    const special = /lite|image|tts|live|audio|embed|vision|guard|whisper|preview|exp|learnlm|gemma|aqa/i;
+    const media = /image|tts|live|audio|embed|vision|guard|whisper|learnlm|gemma|aqa/i;
     const wanted = PROVIDER === "gemini" ? /flash/i : PROVIDER === "groq" ? /llama|versatile/i : /mini/i;
     const version = (id: string) => Number((id.match(/(\d+(?:\.\d+)?)/) ?? [])[1] ?? 0);
-    const pick = (list: string[]) => list.sort((a, b) => version(b) - version(a))[0];
-    return pick(ids.filter((id) => wanted.test(id) && !special.test(id)))
-      ?? pick(ids.filter((id) => wanted.test(id) && !/image|tts|live|audio|embed/i.test(id)));
+    const byNewest = (list: string[]) => [...list].sort((x, y) => version(y) - version(x));
+    const usable = ids.filter((id) => wanted.test(id) && !media.test(id));
+    const stable = byNewest(usable.filter((id) => !/lite|preview|exp/i.test(id)));
+    const previews = byNewest(usable.filter((id) => /preview|exp/i.test(id) && !/lite/i.test(id)));
+    const lite = includeLite ? byNewest(usable.filter((id) => /lite/i.test(id) && !/preview|exp/i.test(id))) : [];
+    return [...stable, ...previews, ...lite];
   } catch {
-    return undefined;
+    return [];
   }
 }
 
@@ -138,7 +160,7 @@ async function findCurrentModel(): Promise<string | undefined> {
 let sendReasoningHint = PROVIDER === "gemini";
 const THINKING_ROOM = PROVIDER === "gemini" ? 4096 : 0;
 
-async function callCompatible(system: string, user: string, maxTokens: number, wantJson: boolean): Promise<AIResult> {
+async function callCompatible(system: string, user: string, maxTokens: number, wantJson: boolean, model = MODEL): Promise<AIResult> {
   const limit = maxTokens + THINKING_ROOM;
   let r: Response;
   try {
@@ -147,7 +169,7 @@ async function callCompatible(system: string, user: string, maxTokens: number, w
       headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
       signal: AbortSignal.timeout(100_000),
       body: JSON.stringify({
-        model: MODEL,
+        model,
         ...(PROVIDER === "openai" && !Deno.env.get("AI_BASE_URL") ? { max_completion_tokens: limit } : { max_tokens: limit }),
         ...(sendReasoningHint ? { reasoning_effort: "low" } : {}),
         ...(wantJson ? { response_format: { type: "json_object" } } : {}),
@@ -166,7 +188,7 @@ async function callCompatible(system: string, user: string, maxTokens: number, w
     // If this model does not accept the thinking setting, stop sending it and try once more.
     if (r.status === 400 && sendReasoningHint && /reasoning|thinking/i.test(String(err?.message ?? ""))) {
       sendReasoningHint = false;
-      return await callCompatible(system, user, maxTokens, wantJson);
+      return await callCompatible(system, user, maxTokens, wantJson, model);
     }
     throw providerError(r.status, err?.message ?? r.statusText);
   }
