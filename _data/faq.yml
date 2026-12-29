@@ -28,34 +28,6 @@
   q: "How can I contact AL WASEEM?"
   a:
     - "WhatsApp or call us on +234 814 994 5127 (Nigeria) or +20 127 999 4345 (Egypt), or email alwaseemglobalsolutions@gmail.com."
-- id: visa-guarantee
-  q: "Can you guarantee that my Egypt visa will be approved?"
-  a:
-    - "No. Visa decisions are made by the Egyptian authorities, and no agency can honestly guarantee approval. We help you choose the right visa route, prepare a complete application and follow it through, which helps you avoid common mistakes and delays."
-- id: visa-time
-  q: "How long does Egypt visa processing take?"
-  a:
-    - "It depends on the visa type, the season and the authorities’ workload, so we do not publish fixed processing times. Tell us your travel date when you contact us and we will advise you how early to start."
-- id: visa-anywhere
-  q: "Can I apply from Lagos, Abuja or another city in Nigeria?"
-  a:
-    - "Yes. We assist customers across Nigeria through WhatsApp, phone and email, with support from our team in Egypt. You do not need to visit an office to start your application."
-- id: not-embassy
-  q: "Is AL WASEEM the Egyptian embassy or a government office?"
-  a:
-    - "No. AL WASEEM GLOBAL SOLUTIONS is an independent travel services company. We assist with visa applications and travel arrangements; visas are issued by the Egyptian authorities."
-- id: study-unis
-  q: "Which universities in Egypt accept Nigerian students?"
-  a:
-    - "Many Egyptian public universities, Al-Azhar University and private universities accept international students, including Nigerians. Entry requirements and programmes differ, so use the university explorer on this page and we will help you compare options for your course."
-- id: study-cost
-  q: "How much does it cost to study in Egypt?"
-  a:
-    - "Tuition depends on the university, the programme and the level of study, and fees for international students are set by each university. We confirm the current fees for the universities you are considering, together with our admission processing fee and your travel costs."
-- id: study-represent
-  q: "Do you represent Egyptian universities?"
-  a:
-    - "No. We are an independent service that helps you prepare and submit your application through the official channels. Admission decisions are made by the universities."
 - id: flight-routes
   q: "Can you book Lagos to Cairo and Abuja to Cairo flights?"
   a:
