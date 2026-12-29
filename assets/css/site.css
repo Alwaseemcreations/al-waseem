@@ -354,7 +354,7 @@ svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
 .footer{background:var(--green-xdk);color:#b9ccc0;padding:52px 0 26px;font-size:.92rem}
 .footer a{color:#fff;text-decoration:none} .footer a:hover{color:var(--gold-lt);text-decoration:underline}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:30px;margin-bottom:30px}
-.footer h2{font:700 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px}
+.footer .fh{font:700 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px}
 .footer ul{list-style:none;display:grid;gap:8px}
 .footer .logo{height:54px;width:auto;margin-bottom:12px}
 .pol{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;display:grid;gap:8px}
@@ -473,3 +473,5 @@ dialog::backdrop{background:rgba(5,43,28,.55)}
   .svc-list .go{display:none}
 }
 @media (max-width:600px){.hero__in{padding:36px 0 44px}.hero .lead{font-size:1.02rem;margin-bottom:24px}.hero .btns .btn{flex:1 1 100%}}
+/* Travel agencies page */
+@media (min-width:820px){.agency-list{grid-template-columns:1fr 1fr;column-gap:40px}.agency-list li:nth-last-child(2){border-bottom:0}}

@@ -293,6 +293,20 @@ const FORMS = {
       ] }
     ]
   },
+  "agency": {
+    title: "Travel agency partnership",
+    intro: "Tell us about your agency and we will reply on WhatsApp with our agency quotation and requirements.",
+    ask: "I am contacting you on behalf of a *travel agency* about an Egypt services partnership.",
+    submit: "Send partnership enquiry",
+    groups: [
+      { title: "Your agency", fields: [F.name, { k: "Agency name" }, { k: "City / State", ph: "e.g. Ikeja, Lagos" }, F.wa, F.email] },
+      { title: "What you need", fields: [
+        { k: "Main service", type: "select", opt: ["Egypt Visa on Arrival approval with OK to Board", "Egypt sticker visa", "Egypt student visa / admission", "Flights", "Hotels and airport transfers", "Group travel", "Several services"] },
+        { k: "Expected Egypt applications per month", type: "select", req: false, opt: ["1 to 5", "6 to 20", "21 to 50", "More than 50", "Not sure yet"] },
+        { k: "Message", type: "textarea", span: 12, req: false, ph: "e.g. We send clients to Egypt every month and need a reliable OK to Board partner" }
+      ] }
+    ]
+  },
   "excursion": {
     title: "Sightseeing and excursions",
     intro: "Tell us which experience you would like and when, and we will plan it around your dates.",

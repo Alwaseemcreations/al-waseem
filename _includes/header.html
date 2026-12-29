@@ -6,11 +6,12 @@
       <a href="{{ r }}egypt-visa/"{% if page.key == "visa" %} aria-current="page"{% endif %}>Egypt Visa</a>
       <a href="{{ r }}study-in-egypt/"{% if page.key == "study" %} aria-current="page"{% endif %}>Student Travel</a>
       <div class="dd">
-        <button class="dd-btn{% if page.key == "flights" or page.key == "hotels" or page.key == "consult" %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="dd-services">Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <button class="dd-btn{% if page.key == "flights" or page.key == "hotels" or page.key == "consult" or page.key == "agency" %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="dd-services">Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
         <div class="dd-menu" id="dd-services" hidden>
           <a href="{{ r }}hotels/"{% if page.key == "hotels" %} aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-bed-double"/></svg> Hotels &amp; Airport Transfers</a>
           <a href="{{ r }}flights/"{% if page.key == "flights" %} aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg> Flight Reservations</a>
           <a href="{{ r }}travel-consultation/"{% if page.key == "consult" %} aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-headset"/></svg> Travel Consultation</a>
+          <a href="{{ r }}travel-agencies/"{% if page.key == "agency" %} aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> For Travel Agencies</a>
         </div>
       </div>
       <a href="{{ r }}about/"{% if page.key == "about" %} aria-current="page"{% endif %}>About</a>
@@ -37,6 +38,7 @@
     <a class="nl" href="{{ r }}hotels/"{% if page.key == "hotels" %} aria-current="page"{% endif %}>Hotels &amp; Airport Transfers</a>
     <a class="nl" href="{{ r }}flights/"{% if page.key == "flights" %} aria-current="page"{% endif %}>Flight Reservations</a>
     <a class="nl" href="{{ r }}travel-consultation/"{% if page.key == "consult" %} aria-current="page"{% endif %}>Travel Consultation</a>
+    <a class="nl" href="{{ r }}travel-agencies/"{% if page.key == "agency" %} aria-current="page"{% endif %}>For Travel Agencies</a>
     <a class="nl" href="{{ r }}about/"{% if page.key == "about" %} aria-current="page"{% endif %}>About Us</a>
     <a class="nl" href="{{ r }}contact/"{% if page.key == "contact" %} aria-current="page"{% endif %}>Contact Us</a>
     <div class="btns">
