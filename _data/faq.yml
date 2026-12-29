@@ -71,7 +71,7 @@
 - id: agency-where
   q: "Do you work with agencies outside Lagos?"
   a:
-    - "Yes. Our team in Nigeria is in Lagos State and in Osogbo, Osun State, and we work with agencies across Nigeria through WhatsApp, phone and email."
+    - "Yes. Our teams in Nigeria are in Lagos and Ogun State and in Ile-Ife, Osun State, and we work with agencies across Nigeria through WhatsApp, phone and email."
 - id: agency-price
   q: "How are agency prices quoted?"
   a:
