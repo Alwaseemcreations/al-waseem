@@ -475,3 +475,5 @@ dialog::backdrop{background:rgba(5,43,28,.55)}
 @media (max-width:600px){.hero__in{padding:36px 0 44px}.hero .lead{font-size:1.02rem;margin-bottom:24px}.hero .btns .btn{flex:1 1 100%}}
 /* Travel agencies page */
 @media (min-width:820px){.agency-list{grid-template-columns:1fr 1fr;column-gap:40px}.agency-list li:nth-last-child(2){border-bottom:0}}
+.cc-sub{font:700 1.05rem var(--head);color:#fff;margin:32px 0 14px}
+@media (min-width:901px){.contact--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:66%}}
