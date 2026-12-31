@@ -22,6 +22,17 @@ recorded, because Unsplash's photo pages could not be opened while this was made
 | assets/cutouts/front.png (background removed) | https://images.unsplash.com/photo-1610642372651-fe6e7bc209ef |
 | assets/cutouts/side.png (background removed) | https://images.unsplash.com/photo-1587019158091-1a103c5dd17f |
 
+## Added for the Lagos to Cairo film (Unsplash License)
+| File | Source |
+|---|---|
+| assets/photos/lagos-tall.jpg (Civic Centre Towers, Lagos) | https://images.unsplash.com/photo-1618828665347-d870c38c95c7 |
+| assets/photos/pyramids-tall.jpg | https://images.unsplash.com/photo-1553913861-c0fddf2619ee |
+| assets/photos/clouds-tall.jpg | https://images.unsplash.com/photo-1500835556837-99ac94a94552 |
+| assets/photos/study.jpg | From the AL WASEEM website |
+
+The two bridges are original 3D artwork (src3d/bridges.js, built with three.js, MIT): an artistic Lekki-Ikoyi Link Bridge, and a
+Cairo bridge inspired by the Tahya Misr Bridge. Arabic text uses the Cairo font (SIL OFL 1.1).
+
 ## Fonts, icons, data, code
 | Item | Source | Licence |
 |---|---|---|

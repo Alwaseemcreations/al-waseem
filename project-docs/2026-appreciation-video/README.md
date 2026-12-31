@@ -12,3 +12,8 @@ Preview: open src/index.html#44 in a browser to see second 44.
 
 Brand sound rule for future productions: assets/audio/brand-sound.mp3 opens at full level, fades smoothly to a continuous low bed
 under the narration, and is never replaced, altered or fully muted while the film runs.
+
+## Second film: Lagos to Cairo (46 s)
+src/lagos-cairo.html and src/lagos-cairo.js; sound in audio/mix_lagos_cairo.py. Set PAGE=lagos-cairo.html before running render.js.
+The space for the airport announcement is 25.4 to 31.0 s: save it as assets/audio/announcement.wav or .mp3 and run the mix again.
+Rebuild the 3D bridges with esbuild: bundle src3d/bridges.js (needs the three package) to src/lib/bridges.bundle.js.
