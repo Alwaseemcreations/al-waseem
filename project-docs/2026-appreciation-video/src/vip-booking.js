@@ -59,57 +59,102 @@ function phone(sc,o,w,h,inner){return it(sc,{...o,cls:'ph',css:box(w,h),html:`<d
 function planeFly(s,n,w,t0,t1,a,b,extra={}){return it(s,{in:t0,out:t1,fx:'none',fl:0,html:plane(n,w),...extra,fn:(p,t)=>{const q=(extra.e||(x=>x))(seg(t,t0,t1));return{x:lerp(a[0],b[0],q),y:lerp(a[1],b[1],q),s:lerp(a[2],b[2],q),rot:lerp(a[3]||0,b[3]||0,q),op:1}}})}
 
 
-/* ---------- one phone, one journey ---------- */
-const FR=325,B0=5.95,C0=16.9,D0=27.3,W=660,H=1354,K=W/390,f2t=f=>B0+f/30;
+const FR=325,B0=5.95,C0=16.9,W=660,H=1354,K=W/390,f2t=f=>B0+f/30;
 const frames=[...Array(FR)].map((_,i)=>{const m=new Image();m.src=`../assets/booking/${String(i).padStart(4,'0')}.jpg`;return m});
-const s0=scene(0,D0,'none');
-const HL=(w,a,b)=>hl(s0,[w],{y:315,size:96,rot:-1.5,out:b});
-HL([['Search',.25,'s'],['AL',.45,'g'],['WASEEM',.6,'g']],.2,4.7);
-HL([['Choose',5.5,'s'],['VIP',7.6,'c']],5.5,9.75);
-HL([['Pick',9.95,'s'],['your',10.05,'s'],['DATES',10.2,'g']],9.9,12.95);
-HL([['5-STAR',13.2,'g'],['hotel',13.45,'s']],13.2,15.0);
-HL([['Send',15.25,'s'],['on',15.35,'s'],['WHATSAPP',15.5,'g']],15.2,17.9);
-HL([['Our',18.15,'s'],['TEAM',18.3,'c'],['replies',18.55,'s']],18.1,20.5);
-HL([['You',20.75,'s'],['BOOK',20.95,'g']],20.7,23.35);
-HL([['VISA',23.95,'c'],['sent',24.4,'s']],23.9,25.3);
-HL([['TICKET',25.5,'g'],['sent',25.8,'s']],25.5,99);
+const shade='<div style="position:absolute;inset:0;background:linear-gradient(rgba(3,38,24,.78),rgba(3,38,24,.12) 26%,rgba(3,38,24,0) 60%,rgba(3,38,24,.72))"></div>';
+function photo(sc,n,a,b,s0,s1,y0,y1){const d=div(sc.e,'','');d.style.cssText=`position:absolute;inset:0;overflow:hidden`;d.innerHTML=`<img src="../assets/photos/${n}.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:52% 55%">${shade}`;const i=d.firstChild;hooks.push(t=>{if(t<a||t>b)return;const q=(t-a)/(b-a);i.style.transform=`scale(${lerp(s0,s1,q)}) translateY(${lerp(y0,y1,q)}px)`});return d}
+
+const stars=n=>Array(n).fill(0);
+function burst(sc,x,y,t0,n=90,pw=1){const r=it(sc,{x:540,y:960,in:t0,fx:'none',fl:0,html:'<canvas width="1080" height="1920" style="position:static;display:block"></canvas>'}),c=r.e.firstChild.getContext('2d'),C=['#F6CF73','#fff','#1FA36B','#E0B04A','#CFEBDC'];r.fn=(p,t)=>{const k=t-t0;c.clearRect(0,0,1080,1920);if(k<0||k>2.4)return;for(let i=0;i<n;i++){const a=rnd(i,41)*6.283,v=(500+rnd(i,42)*1500)*pw,q=1-Math.exp(-2.6*k),px=x+Math.cos(a)*v*q/2,py=y+Math.sin(a)*v*q/2+620*k*k*.55;c.save();c.translate(px,py);c.rotate(a+k*(4+rnd(i,43)*9));c.scale(1,Math.cos(k*9+i));c.globalAlpha=clamp((2.3-k)/.7);c.fillStyle=C[i%5];const z=9+rnd(i,44)*17;i%4?c.fillRect(-z/2,-z/3,z,z*.66):(c.beginPath(),c.arc(0,0,z/2,0,7),c.fill());c.restore()}}}
+function flash(sc,t0){const d=div(sc.e,'','');d.style.cssText='position:absolute;inset:-60px;background:#fff6da';hooks.push(t=>{const k=t-t0;d.style.display=k<0||k>.35?'none':'';d.style.opacity=.8*(1-clamp(k/.3))})}
+function shake(sc,t0,a=22){hooks.push(t=>{const k=t-t0;if(k<0||k>.5)return;sc.sh=[Math.sin(k*70)*a*(1-k/.5),Math.cos(k*57)*a*(1-k/.5)]})}
+const card=(sc,n,x,y,w,h,t0,o={})=>it(sc,{x,y,in:t0,fx:'left',cls:'card',css:box(w,h),html:img(n),...o});
+const tile=(sc,i,x,y,t0,g,o={})=>it(sc,{x,y,in:t0,cls:'tile '+(g?'g':''),html:ICONS[i],rot:x<540?-9:9,fl:15,...o});
+/* ---------- backdrops ---------- */
+let b;b=scene(0,4.75,'zoom');photo(b,'lagos-tall',0,5.1,1.28,1.05,-70,0);
+b=scene(13.1,15.35,'zoom');photo(b,'room',13,15.7,1.02,1.25,0,0);
+b=scene(17.0,23.45,'left');photo(b,'cairo',17,23.8,1.08,1.3,0,0);
+b=scene(27.55,99,'none');photo(b,'pyramids-tall',27.5,31.2,1.4,1.05,-40,0);
+/* ---------- the phone: a moving camera ---------- */
+const s0=scene(0,17.0,'zoom');
 const kb=['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>`<div class="kr">${[...r].map(c=>`<b data-k="${c}">${c}</b>`).join('')}</div>`).join('')+'<div class="kr"><b class="sp" data-k=" ">space</b></div>';
 const cal=()=>{let d='';for(let i=1;i<=28;i++)d+=`<b data-d="${i}">${i}</b>`;return `<div class="calh">February 2027</div><div class="calg">${['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')}${d}</div>`};
-const file=(i,n,m,g)=>`<div class="fl ${g||''}">${ic(i)}<span><b>${n}</b><small>${m}</small></span></div>`;
-const MSG=[[17.15,'me','Hello AL WASEEM, I would like the <b>VIP package</b> to Egypt.<br>12 – 19 February 2027, from Lagos, 5-star hotel.'],
-[18.75,'us','Welcome! Your VIP trip is arranged for you from start to finish:'+[['plane','Flights, Lagos to Cairo'],['stamp','Visa assistance'],['bed-double','5-star hotel'],['compass','Private tours: Giza, Luxor and the Nile']].map(([i,x])=>`<div class="li">${ic(i)}${x}</div>`).join('')],
-[20.85,'me','Perfect. Let’s book it!'],[21.85,'us','Great! Send your passport copy and we will take it from here.'],[22.6,'me',file('book-open','Passport copy','PDF')],
-[23.35,'day','Later'],[24.0,'us',file('badge-check','Visa approval','PDF · Egypt','g')+'Good news, your visa is approved!'],[25.55,'us',file('ticket','Flight ticket','PDF · Lagos to Cairo','g')+'Your ticket is booked. Safe trip!']];
-const TYP=[[18.0,18.7],[21.3,21.8],[23.55,23.95],[25.0,25.5]];
-const ph=phone(s0,{y:1125,in:.05,fx:'up',rot:0,fl:5},W+26,H+26,`<div class="app"><div class="v vs"><div class="sbar"><span class="qt"></span><u></u><i class="go">${ICONS.search}</i></div>
+const ph=phone(s0,{y:1125,in:.02,fx:'none',rot:0,fl:7},W+26,H+26,`<div class="app"><div class="v vs"><div class="sbar"><span class="qt"></span><u></u><i class="go">${ICONS.search}</i></div>
 <div class="rs"><div class="r0"><div class="src"><em><img src="../assets/brand/mark.svg"></em><span>AL WASEEM Global Solutions<small>https://alwaseemglobal.com.ng</small></span></div><h4>Egypt Travel, Visa, Flights &amp; Study in Egypt | AL WASEEM</h4></div>${'<div class="sk"><p></p><p></p><p></p></div>'.repeat(3)}</div><div class="kb">${kb}</div></div>
 <div class="v vh"><img src="../assets/site/m_home.jpg" style="width:100%;position:absolute;top:46px;left:0"></div>
-<div class="v vb"><canvas width="780" height="1546" style="top:46px"></canvas><div class="cal">${cal()}</div></div>
-<div class="v vc"><div class="ch">${ic('message-circle').replace('<i>','<i style="display:none">')}<em><img src="../assets/brand/mark.svg"></em><span>AL WASEEM Global Solutions<small class="on">online</small></span></div><div class="cm"><div class="cin">${MSG.map(m=>`<div class="m ${m[1]}">${m[2]}${m[1]=='me'?`<s>${ICONS['check-check']}</s>`:''}</div>`).join('')}</div></div><div class="ci"><span>Message</span><i>${ICONS.send}</i></div></div>
+<div class="v vb"><canvas width="780" height="1546" style="top:46px"></canvas></div>
+</div>
 <div class="tp"></div></div>`);
-const $q=(q,e=ph.e)=>e.querySelector(q),V={s:$q('.vs'),h:$q('.vh'),b:$q('.vb'),c:$q('.vc')},cx=$q('canvas').getContext('2d'),QQ='alwaseem global solutions';
-const ms=[...ph.e.querySelectorAll('.m')],keys=[...ph.e.querySelectorAll('[data-k]')],days=[...ph.e.querySelectorAll('[data-d]')];let hs=null;
+
+const $q=q=>ph.e.querySelector(q),V={h:$q('.vh'),b:$q('.vb')},cx=$q('canvas').getContext('2d'),QQ='alwaseem global solutions',keys=[...ph.e.querySelectorAll('[data-k]')];
 const slide=(e,q)=>{e.style.display=q<=0?'none':'';e.style.transform=`translateX(${(1-q)*W}px)`};
-// taps: [time, x, y] inside the 660 x 1354 screen
-const TP=[[3.0,588,102],[4.45,330,400],[f2t(74),330,946],[f2t(139),330,648],[f2t(154),0,0],[f2t(181),0,0],[f2t(235),330,648],[f2t(279),330,898],[f2t(311),420,1214]];
-const dayAt=i=>[days[i].offsetLeft+days[i].offsetWidth/2,H-590+days[i].offsetTop+days[i].offsetHeight/2];
+const TP=[[3.0,588,102],[4.45,330,400],[f2t(74),330,946],[f2t(139),330,648],[f2t(235),330,648],[f2t(279),330,898],[f2t(311),420,1214]];
+// t, x, y, scale, turn, tilt, roll
+const CAM=[[0,540,2300,.7,-75,30,-20],[.65,540,1190,.98,-20,9,-3],[2.7,540,1210,1.06,14,6,2],[4.2,540,1230,1.02,10,5,2],[4.75,540,1500,1.9,0,0,0],[4.95,540,1190,.72,-180,0,0],[5.75,610,1180,.96,-24,7,3],[7.3,540,1170,1.02,-8,5,1],[8.45,540,1130,1.04,0,2,0],[9.1,300,1160,.8,34,6,-6],[9.8,300,1160,.8,30,6,-6],[10.3,330,1060,.86,26,6,-5],[12.8,330,1040,.86,20,6,-4],[13.4,300,1440,.86,28,5,-5],[15.0,320,1420,.88,16,5,-3],[15.5,540,1215,1.0,-12,5,2],[16.3,540,1215,1.02,0,0,0],[16.75,540,1200,.5,0,40,-12],[17.2,540,1200,.02,0,70,-50]];
+const cam=t=>{let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1],q=eio(seg(t,A[0],B[0]));return A.map((v,j)=>lerp(v,B[j],q))};
 ph.fn=(p,t)=>{const T0=.75,T1=2.75,n=Math.round(QQ.length*seg(t,T0,T1));$q('.qt').textContent=QQ.slice(0,n);$q('.vs u').style.opacity=t<3&&(t*2.4%1)<.6?1:0;
  const last=t<T1+.05&&n?QQ[n-1]:'';keys.forEach(k=>k.classList.toggle('on',k.dataset.k===last));$q('.kb').style.transform=`translateY(${eio(seg(t,3.05,3.35))*560}px)`;
- [...$q('.rs').children].forEach((e,i)=>{const z=spring(t-3.4-i*.08,10,9);e.style.opacity=clamp(z*2);e.style.transform=`translateY(${(1-z)*80}px)`});
- slide(V.h,eio(seg(t,4.6,4.9)));slide(V.b,eio(seg(t,5.65,5.95)));slide(V.c,eio(seg(t,16.72,17.02)));
- const f=clamp(Math.floor((t-B0)*30+.001),0,FR-1);if(t>5.6&&t<17.1)cx.drawImage(frames[f],0,0,780,1546);
- const o=eio(seg(t,f2t(143),f2t(151)))-eio(seg(t,f2t(189),f2t(197)));$q('.cal').style.transform=`translateY(${(1-o)*620}px)`;const a=t>f2t(156),b=t>f2t(183);days.forEach(d=>{const v=+d.dataset.d;d.className=(a&&v==12)||(b&&v==19)?'x':b&&v>12&&v<19?'r':''});
- if(t>16.5){if(!hs)hs=ms.map(m=>m.offsetHeight+18);let y=0;MSG.forEach(([z0],i)=>{const z=eo(seg(t,z0,z0+.28)),q=spring(t-z0,11,9);y+=hs[i]*z;ms[i].style.opacity=clamp((t-z0)/.12);ms[i].style.transform=`scale(${t<z0?0:lerp(.6,1,q)})`});$q('.cin').style.transform=`translateY(${-Math.max(0,y-1062)}px)`;const ty=TYP.some(([a,b])=>t>a&&t<b);const on=$q('.on');on.textContent=ty?'typing…':'online'}
- const tp=$q('.tp');if(t>9&&!TP.done){[TP[4][1],TP[4][2]]=dayAt(11);[TP[5][1],TP[5][2]]=dayAt(18);TP.done=1}let k=null;for(const z of TP)if(t>z[0]-.28&&t<z[0]+.32)k=z;if(k){const d=t-k[0];tp.style.display='';tp.style.left=k[1]+'px';tp.style.top=k[2]+'px';tp.style.opacity=d<0?seg(d,-.28,-.1)*.9:.9*(1-d/.32);tp.style.transform=`translate(-50%,-50%) scale(${d<0?lerp(1.5,.8,eo(seg(d,-.28,0))):lerp(.8,2.1,eo(d/.32))})`}else tp.style.display='none';
- const z=eio(seg(t,D0-.35,D0));p.s*=1+.06*(eio(seg(t,9.9,10.4))-eio(seg(t,12.7,13.1)))+z*.5;p.op=1-seg(t,D0-.12,D0+.05);return p};
-/* ---------- boom ---------- */
-{const s=scene(D0-.1,99,'none');
-hl(s,[[['VISA',27.4,'c'],['DONE',27.55,'g']],[['TICKET',28.05,'c'],['BOOKED',28.2,'g']]],{y:460,size:104,out:29.5});
-it(s,{x:330,y:1060,in:27.3,out:29.6,ofx:'left',rot:-9,s:1.55,html:passport});
-it(s,{x:640,y:1010,in:27.65,out:29.6,ofx:'right',fx:'thump',rot:-8,fl:2,cls:'stp',html:'VISA APPROVED'});
-it(s,{x:560,y:1400,in:28.05,out:29.75,ofx:'up',fx:'up',rot:-4,s:1.3,html:bpass.replace('CLASS','PACKAGE').replace('Economy','VIP')});
-hl(s,[[['NEXT',29.75],['STOP',29.85]],[['EGYPT',30.0,'g']]],{y:470,size:170});
-planeFly(s,'side',1000,29.2,31.4,[-560,1620,.9,2],[1200,760,1.35,-9],{e:x=>x*x*(3-2*x)});}
+ [...$q('.rs').children].forEach((e,i)=>{const z=spring(t-3.3-i*.08,10,9);e.style.opacity=clamp(z*2);e.style.transform=`translateY(${(1-z)*80}px)`});
+ slide(V.h,t>4.85?1:0);slide(V.b,eio(seg(t,5.65,5.95)));
+ const f=clamp(Math.floor((t-B0)*30+.001),0,FR-1);if(t>5.6)cx.drawImage(frames[f],0,0,780,1546);
+ const tp=$q('.tp');let k=null;for(const z of TP)if(t>z[0]-.28&&t<z[0]+.32)k=z;if(k){const d=t-k[0];tp.style.display='';tp.style.left=k[1]+'px';tp.style.top=k[2]+'px';tp.style.opacity=d<0?seg(d,-.28,-.1)*.9:.9*(1-d/.32);tp.style.transform=`translate(-50%,-50%) scale(${d<0?lerp(1.5,.8,eo(seg(d,-.28,0))):lerp(.8,2.1,eo(d/.32))})`}else tp.style.display='none';
+ const c=cam(t);$q('.scr').style.visibility=Math.cos(c[4]*Math.PI/180)<0?'hidden':'';p.x+=c[1]-540;p.y+=c[2]-1125;p.s=c[3];p.rot+=c[6];p.tx=` perspective(2100px) rotateY(${c[4]}deg) rotateX(${c[5]}deg)`;return p};
+/* ---------- everything that bursts out ---------- */
+let s;
+/* search */
+s=scene(0,4.75,'zoom');
+hl(s,[[['Dreaming',.25,'s'],['of',.4,'s'],['EGYPT?',.55,'g']]],{y:330,size:112,out:2.75});
+hl(s,[[['FOUND',3.35,'c'],['us!',3.5,'g']]],{y:330,size:130});
+it(s,{x:540,y:1010,in:3.45,fx:'pop',rot:-3,fl:5,cls:'big',html:`<div class="src"><em><img src="../assets/brand/mark.svg"></em><span>AL WASEEM Global Solutions<small>alwaseemglobal.com.ng</small></span></div><h4>Egypt Travel, Visa, Flights &amp; Study in Egypt | AL WASEEM</h4>`,fn:(p,t)=>{p.s*=1-.07*clamp(1-Math.abs(t-4.42)/.13);return p}});
+[['pyramid',215,1480,.95,-10],['sphinx',870,1560,1.25,9]].forEach(([n,x,y,t,r],i)=>card(s,n,x,y,330,300,t,{fx:i?'right':'left',rot:r,out:3.2,ofx:i?'right':'left'}));
+/* choose VIP */
+s=scene(4.8,9.85,'left');
+hl(s,[[['Travel',5.35,'s'],['like',5.5,'s'],['a',5.6,'s']],[['VIP',5.8,'c']]],{y:345,size:120,out:8.55});
+[['plane',130,900,6.0,1],['stamp',955,760,6.2],['bed-double',120,1420,6.4],['compass',965,1500,6.6,1]].forEach(([i,x,y,t,g])=>tile(s,i,x,y,t,g,{out:8.55}));
+flash(s,8.5);burst(s,540,1000,8.5,110,1.1);
+it(s,{x:640,y:1040,in:8.5,fx:'thump',rot:5,fl:6,cls:'vipc',html:`<div>${ic('star')}${ic('star')}${ic('star')}</div><b>VIP</b><span>Personalised from start to finish</span>`});
+/* dates */
+s=scene(9.85,13.05,'zoom');
+hl(s,[[['Pick',9.95,'s'],['your',10.05,'s'],['DATES',10.2,'g']]],{y:330,size:130});
+const cl=it(s,{x:640,y:1210,in:10.0,fx:'right',rot:4,fl:6,cls:'bcal',html:cal()+`<svg class="arc" viewBox="0 0 760 720"></svg>`}),days=[...cl.e.querySelectorAll('[data-d]')];
+cl.fn=(p,t)=>{const a=t>10.95,B=t>11.75;days.forEach(d=>{const v=+d.dataset.d;const on=(a&&v==12)||(B&&v==19),r=B&&v>12&&v<19&&t>11.75+(v-12)*.04;d.className=on?'x':r?'r':'';const k=v==12?t-10.95:v==19?t-11.75:-1;d.style.transform=k>0?`scale(${lerp(1.9,1.12,spring(k,13,8))})`:''});p.tx=` perspective(1800px) rotateY(${lerp(-26,-7,eo(seg(t,10,11.4)))}deg) rotateX(6deg)`;return p};
+it(s,{x:560,y:1665,in:12.05,fx:'thump',rot:-4,cls:'tag',css:'font-size:58px',html:tag('calendar-check','7 NIGHTS · 8 DAYS')});
+/* hotel */
+s=scene(13.1,15.3,'zoom');
+hl(s,[[['Sleep',13.2,'s'],['in',13.3,'s']],[['5-STAR',13.45,'g']],[['STYLE',13.7,'c']]],{y:450,size:140});
+stars(5).forEach((_,i)=>it(s,{x:240+i*150,y:745-Math.sin((i+.5)/5*3.14)*30,in:13.75+i*.12,fx:'thump',rot:(i-2)*7,fl:8,css:'width:128px;height:128px;color:#F6CF73;filter:drop-shadow(0 8px 0 #94701f)',html:ICONS.star.replace('fill="none"','fill="#F6CF73"')}));
+card(s,'cairo',780,1250,430,380,13.9,{fx:'right',rot:7});tile(s,'bed-double',890,1560,14.2,1);tile(s,'wifi',640,1610,14.35);
+/* send */
+s=scene(15.35,17.0,'none');
+hl(s,[[['Send',15.4,'s'],['it',15.5,'s'],['on',15.6,'s']],[['WHATSAPP',15.75,'g']]],{y:330,size:112,out:16.6});
+burst(s,540,1200,16.55,50,.7);
+const pp=it(s,{in:16.5,fx:'none',fl:0,css:'width:260px;height:260px;color:#fff;filter:drop-shadow(0 20px 18px rgba(0,0,0,.4))',html:'<svg viewBox="0 0 100 100"><path d="M4 52L96 6 66 94 46 62z" fill="#fff"/><path d="M96 6L46 62l2 26 12-15z" fill="#CFEBDC"/><path d="M96 6L46 62 4 52z" fill="#F6CF73"/></svg>'});
+pp.fn=(p,t)=>{const q=seg(t,16.5,17.25),e=q*q*(3-2*q);p.x=540+Math.sin(e*5)*330*(1-e)+e*760;p.y=1200-e*1500;p.s=lerp(.4,1.5,Math.sin(e*3.14));p.rot=-30+Math.cos(e*5)*30;return p};
+/* the conversation: big floating bubbles */
+s=scene(17.0,23.4,'left');
+hl(s,[[['We',17.2,'s'],['REPLY',17.35,'c']]],{y:315,size:130,out:20.6});
+hl(s,[[['You',20.8,'s'],['BOOK',20.95,'g']]],{y:315,size:140});
+const MSG=[[17.3,'me','Hello AL WASEEM! I want the <b>VIP package</b> to Egypt, 12 to 19 February.'],[18.6,'us','<b>Welcome!</b> Everything is arranged for you:<div class="gr">'+[['plane','Flights'],['stamp','Visa'],['bed-double','5-star hotel'],['compass','Private tours']].map(([i,x])=>`<span>${ic(i)}${x}</span>`).join('')+'</div>'],[20.7,'me','Perfect. <b>Let’s book it!</b>'],[21.6,'us','Great! Send your passport copy and relax. <b>We’ll do the rest.</b>'],[22.45,'me',`<div class="gr one"><span>${ic('book-open')}Passport copy</span></div>`]];
+const wall=it(s,{x:540,y:1130,in:17.0,fx:'none',fl:4,css:'width:1000px;height:1400px',html:MSG.map(m=>`<div class="bb ${m[1]}">${m[1]=='us'?'<em><img src="../assets/brand/mark.svg"></em>':''}${m[2]}</div>`).join('')+'<div class="bb us dots"><u></u><u></u><u></u></div>'}),bs=[...wall.e.querySelectorAll('.bb')];let hh=null;
+wall.fn=(p,t)=>{if(!hh)hh=bs.map(e=>e.offsetHeight+44);let tot=0;MSG.forEach((m,i)=>tot+=hh[i]*eo(seg(t,m[0]-.05,m[0]+.3)));let y=80-Math.max(0,tot-1290);MSG.forEach((m,i)=>{const k=t-m[0],z=spring(k,11,8),d=m[1]=='me'?1:-1,e=bs[i];e.style.top=y+'px';e.style.opacity=clamp(k/.1)*clamp((y+30)/90);e.style.transform=`perspective(1500px) translate3d(${(1-z)*d*620}px,${(1-z)*260}px,0) rotateY(${d*(-5-(1-z)*50)}deg) rotate(${d*(1.2+(1-z)*12)}deg)`;y+=hh[i]*eo(seg(t,m[0]-.05,m[0]+.3))});
+ const D=bs[5],ty=[[18.0,18.6],[21.15,21.6]].find(([a,b])=>t>a&&t<b);D.style.display=ty?'':'none';D.style.top=y+'px';[...D.children].forEach((u,i)=>u.style.transform=`translateY(${-14*Math.max(0,Math.sin(t*11-i*.9))}px)`);return p};
+/* visa: boom */
+s=scene(23.45,25.45,'left');
+hl(s,[[['VISA',23.55,'c'],['DONE',24.3,'g']]],{y:400,size:150});
+it(s,{x:330,y:1080,in:23.5,fx:'left',rot:-10,s:1.75,html:passport});card(s,'visa',760,1000,520,480,23.6,{fx:'right',rot:7});
+it(s,{x:560,y:1290,in:24.25,fx:'thump',rot:-9,fl:2,s:1.45,cls:'stp',html:'VISA APPROVED'});flash(s,24.38);burst(s,540,1250,24.38,130,1.2);shake(s,24.38,26);
+it(s,{x:540,y:1610,in:24.6,cls:'tag',rot:2,html:tag('message-circle','SENT TO YOUR WHATSAPP')});
+/* ticket: boom */
+s=scene(25.5,27.5,'zoom');
+hl(s,[[['TICKET',25.6,'c']],[['BOOKED',26.0,'g']]],{y:460,size:165});
+card(s,'wing',540,1010,860,560,25.6,{fx:'right',rot:4});
+it(s,{y:1330,in:25.95,fx:'up',rot:-6,s:1.42,html:bpass.replace('CLASS','PACKAGE').replace('Economy','VIP'),fn:(p,t)=>{const q=seg(t,26.9,27.5);p.y-=q*q*900;p.s*=1+q*.5;p.rot-=q*25;return p}});burst(s,540,1250,26.15,110,1.1);
+/* away */
+s=scene(27.55,99,'none');flash(s,27.55);
+planeFly(s,'side',1250,27.6,30.6,[-650,1500,.9,2],[1750,560,1.5,-11],{e:x=>x*x*(3-2*x)});
+hl(s,[[['NEXT',28.1],['STOP',28.25]],[['EGYPT',28.6,'g']]],{y:500,size:162});burst(s,540,700,28.6,120,1.2);
+[['cairo',210,1420,29.0,-8],['camels',540,1560,29.2,3],['room',870,1420,29.4,8]].forEach(([n,x,y,t,r],i)=>card(s,n,x,y,340,340,t,{fx:'up',rot:r}));
+hooks.push(t=>{for(const z of scenes)if(z.sh){z.e.style.left=z.sh[0]+'px';z.e.style.top=z.sh[1]+'px';z.sh=null}else if(z.e.style.left){z.e.style.left=z.e.style.top=''}});
 /* ================= persistent official logo (original SVG artwork, only masked/moved) ================= */
 const lg=div(stage,'it');lg.style.cssText='width:820px;height:323px;transform-origin:50% 50%';
 const part=(clip,f)=>{const d=div(lg,'');d.style.cssText=`position:absolute;inset:0;overflow:hidden;clip-path:${clip}`;const i=document.createElement('img');i.src=`../assets/brand/${f}.svg`;i.style.cssText='position:absolute;width:820px;height:323px';d.appendChild(i);return i};

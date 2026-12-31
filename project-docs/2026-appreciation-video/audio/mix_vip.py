@@ -37,15 +37,20 @@ def jet(d=2.6):
 fx=np.zeros((N,2));P=lambda x,t,g,p=0:put(fx,x,t,db(g),p)
 def sea(d):
     t=T(d);n=band(rng.standard_normal(len(t)),120,1400);return norm(n*(.6+.4*np.sin(2*np.pi*t/2.3))*np.sin(np.pi*t/d)**.6)
-TAPS=[3.0, 4.45, 8.42, 10.58, 11.08, 11.98, 13.78, 15.25, 16.32]
+TAPS=[3.0, 4.45, 8.42, 10.58, 13.78, 15.25, 16.32]
 KEY=[.75+i*2/25 for i in range(25)]
 for x in KEY:P(click(),x,-23,rng.uniform(-.2,.2))
 for x in TAPS:P(click(),x,-12)
-for x in[3.4,17.15,18.75,20.85,21.85,22.6]:P(pop(560),x,-17)
-for x in[24.0,25.55]:P(ding(),x,-13);P(pop(640),x,-16)
-for x in[.05,4.6,5.65,16.72,26.95]:P(whoosh(.5),x,-19)
-P(thump(),27.3,-5);P(thump(),27.8,-9);P(shimmer(587.33,3),27.35,-14);P(jet(2.4),28.7,-9)
-mus=load(f'{A}/brand-sound.mp3')[:N];t=np.arange(N)/SR;env=np.interp(t,[0,.02,1.2,2.6,26.6,27.2,30.2,31],[-60,-3,-3,-8,-8,-1,-1,-60])
+for x in[17.3,18.6,20.7,21.6,22.45]:P(pop(560),x,-13)
+for x in[.45,.95,1.25,6.0,6.2,6.4,6.6,13.9,14.2,14.35]:P(pop(rng.uniform(470,650)),x,-17,rng.uniform(-.4,.4))
+for i in range(5):P(pop(480+i*70),13.75+i*.12,-14,(i-2)*.2)
+for x in[.02,4.7,9.8,13.05,15.3,16.55,16.95,23.4,25.45,26.95]:P(whoosh(.55),x,-15,rng.uniform(-.3,.3))
+for x in[10.95,11.75]:P(click(),x,-10);P(pop(700),x,-16)
+P(ding(),3.45,-13);P(thump(),8.55,-3);P(shimmer(587.33,3),8.55,-14);P(thump(),12.1,-10)
+P(ding(),23.5,-13);P(thump(),24.4,0);P(shimmer(440),24.4,-14);P(ding(),25.6,-13);P(thump(),26.15,-4)
+P(thump(),27.55,-3);P(jet(3.0),27.5,-7);P(shimmer(659.25,3),28.6,-13)
+for x in[29.0,29.2,29.4]:P(pop(600),x,-15)
+mus=load(f'{A}/brand-sound.mp3')[:N];t=np.arange(N)/SR;env=np.interp(t,[0,.02,2.6,4.6,23.2,24.2,30.2,31],[-60,0,0,-6,-6,-1,-1,-60])
 q=np.arange(0,DUR,.01);e=np.interp(q,t,env);k=np.hanning(35);k/=k.sum();s=np.convolve(np.pad(e,35,mode='edge'),k,'same')[35:-35];env2=np.interp(t,q,s);env2[t<1]=env[t<1]
 mix=mus*db(env2)[:,None]+fx
 if False:

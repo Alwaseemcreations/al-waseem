@@ -24,7 +24,7 @@ function apply(r,t){const k=t-r.in,e=r.e;const q=seg(t,r.out,r.out+.26);if(k<0||
  const f=r.fl*clamp(k/.8);dy+=Math.sin(t*1.7+r.sd*1.3)*f;dx+=Math.cos(t*1.2+r.sd*2.1)*f*.5;rot+=Math.sin(t*1.3+r.sd)*f*.09;
  if(q>0){const z=ei(q);op*=1-q;if(r.ofx=='shrink')s*=1-.3*z;if(r.ofx=='up')dy-=500*z;if(r.ofx=='left')dx-=900*z;if(r.ofx=='right')dx+=900*z;if(r.ofx=='zoom')s*=1+.6*z}
  let p={x:r.x+dx,y:r.y+dy,s,rot,op};if(r.fn)p=r.fn(p,t,k,r)||p;
- e.style.opacity=p.op;e.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${p.s})`;
+ e.style.opacity=p.op;e.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${p.s})${p.tx||''}`;
  if(r.ws)for(const [w,wt] of r.ws){const j=t-wt;if(j<0){w.style.opacity=0;continue}const z=spring(j,13,9);w.style.opacity=clamp(j/.09);w.style.transform=`translateY(${(1-z)*34}px) rotate(${(1-z)*-5}deg) scale(${lerp(.45,1,z)})`}}
 function seek(t){
  for(const h of hooks)h(t);
