@@ -8,9 +8,9 @@ export default async function Guidelines() {
   const c = await getCurrentChallenge();
   const items: [string, string][] = [
     ['Your five daily prayers come first', 'The challenge is for voluntary prayer, offered in addition to what is obligatory.'],
-    ['Choose one prayer and keep to it', 'You choose one commitment before you begin, and it stays the same for the 100 days. If your circumstances change, you can ask the Foundation to change it.'],
+    ['Choose prayers you can sustain', 'Choose one voluntary prayer or several. You can add another at any time. Once the challenge begins, ask the Foundation if you need to change or stop one.'],
     ['Pray privately, in your own time', 'Each person prays on their own. Your dashboard is there to help you stay consistent.'],
-    ['Record each day honestly', `Once you have prayed, record the day. It is your own declaration, and nobody will ask you to prove it. You can record yesterday until ${formatHour(c?.lateLogHours ?? 12)} your time.`],
+    ['Record each day honestly', `Once you have prayed, record it. A day counts when you have recorded at least one of your chosen prayers. It is your own declaration, and nobody will ask you to prove it. You can record yesterday until ${formatHour(c?.lateLogHours ?? 12)} your time.`],
     ['If you miss a day, continue', 'Your place is safe and your earlier days stay on your record. Carry on from today.'],
     ['Look after one another', 'Encourage others to keep going, and leave comparison aside. What each person records stays private.'],
     ['Certificates', c?.minCompletedDays ? `Participants who record at least ${c.minCompletedDays} of the 100 days can receive a certificate after the challenge ends. It recognises your consistency in taking part. Acceptance is with Allah alone.` : 'The Foundation will publish the requirement here before registration opens.'],

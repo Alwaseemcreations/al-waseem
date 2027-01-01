@@ -5,8 +5,8 @@ Allow about an hour. You need accounts with:
 | Service | What for | Notes |
 | --- | --- | --- |
 | Supabase | Database and sign-in | Create a **new** project. Do not reuse the one behind the travel assistant. The paid plan adds daily backups. |
-| Vercel | Hosts the website | Sign in with GitHub. Check that the free plan's terms suit the Foundation. |
-| An email sender (Brevo, Resend, Zoho or similar) | Confirmation and reminder emails | With 100 participants expect up to about 100 reminders a day, plus others, so choose a plan allowing 300 or more a day. It needs a domain you own. A Gmail address is not suitable for sending in bulk. |
+| Vercel | Hosts the website | Sign in with GitHub. The free Hobby plan is for non-commercial, personal use. Ask Vercel whether it covers the Foundation. |
+| An email sender (Brevo, Resend, Zoho or similar) | Confirmation and reminder emails | Alarms go by email to anyone who has not turned them on for a device. With 100 participants keeping several prayers that could reach several hundred a day, so choose a plan allowing 500 or more. It needs a domain you own. A Gmail address is not suitable for sending in bulk. |
 | A domain or subdomain | The web address | For example `challenge.` in front of a domain you already own. |
 
 Keep every password and secret key in a password manager. Never put them in GitHub, chat or email.
@@ -48,6 +48,9 @@ Create the account, verify your domain by adding the DNS records it gives you, a
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key | No |
 | `SUPABASE_SECRET_KEY` | Supabase secret key | **Yes** |
 | `NEXT_PUBLIC_SITE_URL` | `https://challenge.example.org`, no slash at the end | No |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | For phone alarms. Run `npx web-push generate-vapid-keys` once and keep the pair | No |
+| `VAPID_PRIVATE_KEY` | The other half of that pair | **Yes** |
+| `VAPID_SUBJECT` | `mailto:` followed by the Foundation's contact email | No |
 | `CRON_SECRET` | 32 or more random characters: `openssl rand -hex 32` | **Yes** |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | From step 1 (port 465 or 587) | **Password** |
 | `EMAIL_FROM` | `"Al Waseem Foundation <challenge@example.org>"`, on your verified domain | No |
@@ -64,14 +67,14 @@ Variables that begin with `NEXT_PUBLIC_` are built into the site, so redeploy af
 
 If an administrator loses their authenticator, delete that person's factor in Supabase under Authentication > Users.
 
-## 5. Email schedule
-Put your address and `CRON_SECRET` in `supabase/scripts/schedule.sql` and run it in the SQL Editor. It includes a query to confirm it is working: expect status 200.
+## 5. Schedule for alarms and emails
+Put your address and `CRON_SECRET` in `supabase/scripts/schedule.sql` and run it in the SQL Editor. It runs every minute, inside Supabase, so Vercel's own limits on scheduled jobs do not matter. It includes a query to confirm it is working: expect status 200.
 
 ## 6. Before you open registration
 - [ ] A Foundation scholar has read the prayer options, the guidelines, the questions on the home page, and every message under Admin > Emails.
 - [ ] Challenge settings: start date, certificate requirement, contact details.
-- [ ] Register with your own email as a test. Confirm, approve, choose a prayer, reset the password. Then delete that account.
-- [ ] Open the site on an Android phone and an iPhone.
+- [ ] Register with your own email as a test. Confirm, approve, choose two prayers, reset the password. Then delete that account.
+- [ ] Open the site on an Android phone and an iPhone. On each, turn on alarms, set one two minutes ahead, lock the phone and wait for it.
 - [ ] Check that emails arrive in Gmail's inbox and not spam.
 - [ ] Set the status to *Registration open*.
 

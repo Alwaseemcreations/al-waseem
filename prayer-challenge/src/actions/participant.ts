@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { explain } from '@/lib/messages';
 import { requireUser } from '@/lib/session';
 import { serviceClient, statelessClient, userClient } from '@/lib/supabase-server';
+import { formatClock } from '@/lib/format';
 import { isPhone } from '@/lib/validate';
 import { isCountry } from '@/lib/places';
 import { done, fail, on, rpc, text, type Result } from './result';
@@ -19,28 +20,41 @@ export const applyToChallenge = async (_: Result, f: FormData) =>
 export const withdraw = async (_: Result, f: FormData) =>
   rpc('withdraw_enrollment', { p_enrollment: text(f, 'enrollment') }, 'You have withdrawn from this edition.');
 
-export async function chooseCommitment(_: Result, f: FormData): Promise<Result> {
-  const r = await rpc('choose_commitment', {
-    p_enrollment: text(f, 'enrollment'), p_type: text(f, 'type') || null, p_label: text(f, 'label') || null, p_accept_guidelines: on(f, 'agree'),
-  }, 'Your commitment is saved.');
-  if (r?.error) return r;
-  redirect('/dashboard');
+export async function chooseCommitments(_: Result, f: FormData): Promise<Result> {
+  const r = await rpc('choose_commitments', {
+    p_enrollment: text(f, 'enrollment'), p_types: f.getAll('type').map(String), p_label: text(f, 'label') || null, p_accept_guidelines: on(f, 'agree'),
+  }, 'Added to your prayers. You can set an alarm for it above.');
+  // The first time, go on to setting alarms.
+  if (r?.ok && f.get('first')) redirect('/prayers');
+  return r;
+}
+export const removeCommitment = async (_: Result, f: FormData) =>
+  rpc('remove_commitment', { p_commitment: text(f, 'id') }, 'Removed from your prayers.');
+
+export async function saveAlarm(_: Result, f: FormData): Promise<Result> {
+  const { db } = await requireUser();
+  const time = text(f, 'decision') === 'off' ? null : text(f, 'time');
+  if (time !== null && !/^([01]\d|2[0-3]):[0-5]\d(:\d\d)?$/.test(time)) return fail('Please choose a time.');
+  const { data, error } = await db.from('prayer_commitments').update({ alarm_time: time }).eq('id', text(f, 'id')).select('id');
+  revalidatePath('/', 'layout');
+  if (error || !data.length) return fail(explain(error));
+  return done(time ? `Alarm set for ${formatClock(time)}, every day of the challenge.` : 'Alarm turned off.');
 }
 
 export const requestCommitmentChange = async (_: Result, f: FormData) =>
   rpc('request_commitment_change', {
-    p_enrollment: text(f, 'enrollment'), p_type: text(f, 'type'), p_label: text(f, 'label') || null, p_reason: text(f, 'reason'),
-  }, 'Your request has been sent. Please keep to your current commitment until it is reviewed.');
+    p_enrollment: text(f, 'enrollment'), p_from: text(f, 'from'), p_to: text(f, 'to') || null, p_label: text(f, 'label') || null, p_reason: text(f, 'reason'),
+  }, 'Your request has been sent. Please carry on as you are until it is reviewed.');
 
 export const logCompletion = async (_: Result, f: FormData) =>
-  rpc('log_completion', { p_enrollment: text(f, 'enrollment'), p_date: text(f, 'date') }, 'Recorded. May Allah accept it from you.');
+  rpc('log_completion', { p_enrollment: text(f, 'enrollment'), p_date: text(f, 'date'), p_types: f.getAll('type').map(String) }, 'Recorded. May Allah accept it from you.');
 
 export const undoCompletion = async (_: Result, f: FormData) =>
-  rpc('undo_completion', { p_enrollment: text(f, 'enrollment'), p_date: text(f, 'date') }, 'Your entry has been undone.');
+  rpc('undo_completion', { p_enrollment: text(f, 'enrollment'), p_date: text(f, 'date'), p_type: text(f, 'type') }, 'Your entry has been undone.');
 
 export const requestCorrection = async (_: Result, f: FormData) =>
   rpc('request_correction', {
-    p_enrollment: text(f, 'enrollment'), p_date: text(f, 'date') || null, p_completed: text(f, 'completed') === 'yes', p_reason: text(f, 'reason') || null,
+    p_enrollment: text(f, 'enrollment'), p_date: text(f, 'date') || null, p_type: text(f, 'type'), p_completed: text(f, 'completed') === 'yes', p_reason: text(f, 'reason') || null,
   }, 'Your request has been sent for review.');
 
 export async function saveProfile(_: Result, f: FormData): Promise<Result> {
@@ -68,10 +82,11 @@ export async function savePreferences(_: Result, f: FormData): Promise<Result> {
   return done('Your email choices are saved.');
 }
 
-export async function unsubscribeReminders(_: Result, f: FormData): Promise<Result> {
-  const { data, error } = await (await userClient()).rpc('unsubscribe_reminders', { p_token: text(f, 'token') });
-  if (error || !data) return fail('This link is not valid. You can turn reminders off in Settings after signing in.');
-  return done('Daily reminders are off. You can turn them on again in Settings at any time.');
+export async function unsubscribe(_: Result, f: FormData): Promise<Result> {
+  const alarms = text(f, 'what') === 'alarms';
+  const { data, error } = await (await userClient()).rpc(alarms ? 'unsubscribe_alarms' : 'unsubscribe_reminders', { p_token: text(f, 'token') });
+  if (error || !data) return fail('This link is not valid. You can change this yourself after signing in.');
+  return done(alarms ? 'All your prayer alarms are off. You can set them again under My prayers.' : 'Daily reminders are off. You can turn them on again in Settings at any time.');
 }
 
 export async function deleteAccount(_: Result, f: FormData): Promise<Result> {

@@ -5,7 +5,7 @@ import { serviceClient } from '@/lib/supabase-server';
 export const maxDuration = 60;
 const hash = (s: string) => createHash('sha256').update(s).digest();
 
-// Called every 10 minutes by the scheduler (see supabase/scripts/schedule.sql).
+// Called by the scheduler within a minute of anything falling due (see supabase/scripts/schedule.sql).
 export async function POST(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || secret.length < 32) return Response.json({ error: 'CRON_SECRET is not configured' }, { status: 503 });

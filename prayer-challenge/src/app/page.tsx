@@ -9,8 +9,8 @@ import { userClient } from '@/lib/supabase-server';
 const steps = [
   ['Register', 'Share a few details and confirm your email address.'],
   ['Receive your approval', 'The Foundation reviews each application and emails you when your place is confirmed.'],
-  ['Choose one prayer', 'Pick the one voluntary prayer you will keep for the 100 days.'],
-  ['Pray, then record the day', 'Pray privately, in your own time. Then open your dashboard and tap one button.'],
+  ['Choose your prayers', 'Pick one voluntary prayer or several, and set an alarm for each at the time that suits you.'],
+  ['Pray, then record it', 'Pray privately, in your own time. Then open your dashboard and tap the prayer you have completed.'],
 ];
 
 export default async function Landing({ searchParams }: PageProps<'/'>) {
@@ -20,8 +20,9 @@ export default async function Landing({ searchParams }: PageProps<'/'>) {
   const join = session ? <Link href="/home" className="btn">Open my account</Link> : open ? <Link href="/register" className="btn">Register to take part</Link> : null;
   const faqs: [string, string][] = [
     ['Who can take part?', `Any Muslim who would like to build a steady habit of voluntary prayer. This edition has ${c?.capacity ?? 100} places, and taking part is free.`],
-    ['Which prayer should I choose?', 'Choose one you can realistically keep for 100 days. Something small that you keep every day will serve you better than something ambitious that you struggle to sustain.'],
-    ['When do I pray?', 'At the time that suits the prayer you have chosen and your own day. You pray on your own, wherever you are.'],
+    ['How many prayers can I choose?', 'As many as you would like to keep. You can begin with one and add more as the habit grows. A day counts once you have recorded at least one of your prayers, and your Journey page shows how often you have kept each one.'],
+    ['When do I pray?', 'At the time that suits the prayers you have chosen and your own day. You pray on your own, wherever you are.'],
+    ['Can I be reminded at the right time?', 'Yes. Set a separate alarm for each prayer, such as 4:00 am for Tahajjud and 10:00 am for Salat al-Duha. Alarms follow your own time zone and arrive on your phone or by email.'],
     ['What happens if I miss a day?', 'You carry on. Your place, your dashboard and every day you have already recorded stay with you. Simply continue from today.'],
     ['What if I forget to record a day?', `You can still record yesterday until ${formatHour(c?.lateLogHours ?? 12)} your time. After that, you can ask for a correction from your Journey page.`],
     ['Who can see my record?', 'Your daily record is yours alone. The community page shows only totals for the whole group.'],
@@ -48,7 +49,7 @@ export default async function Landing({ searchParams }: PageProps<'/'>) {
             </div>
             <figure className="rounded-2xl bg-emerald-950 p-4 sm:p-6">
               <JourneyGrid />
-              <figcaption className="mt-4 text-emerald-100">One prayer, kept for one hundred days. The gold days are milestones along the way.</figcaption>
+              <figcaption className="mt-4 text-emerald-100">Your chosen prayers, kept for one hundred days. The gold days are milestones along the way.</figcaption>
             </figure>
           </div>
         </section>
@@ -56,9 +57,9 @@ export default async function Landing({ searchParams }: PageProps<'/'>) {
         <section className="wrap grid gap-8 py-16 md:grid-cols-[1fr_1.4fr] md:gap-16">
           <h2 className="!text-3xl">Good intentions, given the structure to last</h2>
           <div className="space-y-4 text-xl">
-            <p>Many of us begin a voluntary prayer with sincerity and find it hard to keep going after a few days. The 100 Days Prayer Consistency Challenge gives that intention a simple structure: one prayer, one hundred days, and a quiet record of your own progress.</p>
+            <p>Many of us begin a voluntary prayer with sincerity and find it hard to keep going after a few days. The 100 Days Prayer Consistency Challenge gives that intention a simple structure: the prayers you choose, one hundred days, and a quiet record of your own progress.</p>
             <p>It is an initiative of Al Waseem Foundation for Da&rsquo;wah and Islamic Research, for a small group of committed participants. You set out together and you pray privately, each at your own time.</p>
-            <p>By the end, we hope the prayer you chose has become part of your life: a lasting habit of turning to Allah.</p>
+            <p>By the end, we hope the prayers you chose have become part of your life: a lasting habit of turning to Allah.</p>
           </div>
         </section>
 
@@ -77,8 +78,8 @@ export default async function Landing({ searchParams }: PageProps<'/'>) {
         </section>
 
         <section className="wrap py-16">
-          <h2 className="!text-3xl">Choose one voluntary prayer</h2>
-          <p className="mt-3 max-w-2xl text-xl">These prayers are voluntary, offered in addition to your five daily prayers. You choose yours once your place is confirmed.</p>
+          <h2 className="!text-3xl">Choose the prayers you will keep</h2>
+          <p className="mt-3 max-w-2xl text-xl">These prayers are voluntary, offered in addition to your five daily prayers. Choose one or as many as you like once your place is confirmed.</p>
           <dl className="mt-8 divide-y divide-line border-y border-line">
             {types.map((t) => (
               <div key={t.id} className="grid gap-1 py-5 md:grid-cols-[1fr_2fr] md:gap-8">
@@ -93,7 +94,7 @@ export default async function Landing({ searchParams }: PageProps<'/'>) {
             <div>
               <h2>What taking part asks of you</h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-lg marker:text-gold">
-                <li>Keep one voluntary prayer for 100 consecutive days.</li>
+                <li>Keep the voluntary prayers you choose for 100 consecutive days.</li>
                 <li>Record each day honestly, for yourself.</li>
                 <li>Have an email address you check.</li>
                 <li>Continue after a missed day.</li>

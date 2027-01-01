@@ -41,13 +41,13 @@ class World {
   async participant(opts = {}) {
     const id = await this.user(opts);
     const [e] = await this.q(`insert into public.enrollments (user_id, challenge_id, status, guidelines_accepted_at) values ($1,$2,'approved',now()) returning id`, [id, this.challenge]);
-    if (opts.commit !== false) await this.as(id, 'select public.choose_commitment($1,$2)', [e.id, this.tahajjud]);
+    if (opts.commit !== false) await this.as(id, 'select public.choose_commitments($1,$2)', [e.id, opts.types ?? [this.tahajjud]]);
     return { id, e: e.id };
   }
-  log(p, date) { return this.as(p.id, 'select public.log_completion($1,$2)', [p.e, date]); }
+  log(p, date, types = [this.tahajjud]) { return this.as(p.id, 'select public.log_completion($1,$2,$3)', [p.e, date, types]); }
   async progress(p) { return (await this.as(p.id, 'select public.get_my_progress($1) as r', [p.e]))[0].r; }
   async backfill(p, days) {
-    for (const n of days) await this.q('insert into public.daily_logs (enrollment_id, log_date, completed_at) values ($1,$2,$3)', [p.e, day(n), `${day(n)}T12:00:00Z`]);
+    for (const n of days) await this.q('insert into public.daily_logs (enrollment_id, log_date, completed_at, type_id) values ($1,$2,$3,$4)', [p.e, day(n), `${day(n)}T12:00:00Z`, this.tahajjud]);
   }
 }
 const fails = (promise, code) => assert.rejects(promise, (e) => { assert.match(e.message, code); return true; });
@@ -66,6 +66,7 @@ function scenario(name, fn) {
         values (99, 'Test edition', 'registration_open', true, $1, 80, 'a@example.org', true) returning id`, [START]);
       [{ id: w.tahajjud }] = await w.q(`select id from public.commitment_types where name = 'Tahajjud'`);
       [{ id: w.custom }] = await w.q(`select id from public.commitment_types where requires_label`);
+      [{ id: w.duha }] = await w.q(`select id from public.commitment_types where name = 'Salat al-Duha'`);
       await fn(w);
     } finally { await w.q('rollback'); c.release(); }
   });
@@ -104,38 +105,116 @@ scenario('pending, rejected and removed people cannot track or read participant 
   for (const s of ['pending', 'rejected', 'removed', 'withdrawn']) {
     await w.q('update public.enrollments set status=$1 where id=$2', [s, p.e]);
     await fails(w.log(p, day(1)), /not_approved/);
-    await fails(w.as(p.id, 'select public.choose_commitment($1,$2)', [p.e, w.tahajjud]), /not_approved/);
+    await fails(w.as(p.id, 'select public.choose_commitments($1,$2)', [p.e, [w.tahajjud]]), /not_approved/);
     await fails(w.as(p.id, 'select public.get_community_stats($1)', [w.challenge]), /not_authorised/);
     assert.equal((await w.as(p.id, 'select * from public.announcements')).length, 0);
   }
 });
 
-scenario('exactly one commitment, fixed once confirmed; custom ones need approval', async (w) => {
-  const p = await w.participant();
-  await fails(w.as(p.id, 'select public.choose_commitment($1,$2)', [p.e, w.tahajjud]), /commitment_fixed/);
-  const c = await w.participant({ commit: false });
+scenario('several prayers can be chosen, and more added later; custom ones need approval', async (w) => {
+  const p = await w.participant({ types: [w.tahajjud, w.duha] });
+  const mine = () => w.as(p.id, 'select type_id, status from public.prayer_commitments');
+  assert.equal((await mine()).length, 2);
+  await fails(w.as(p.id, 'select public.choose_commitments($1,$2)', [p.e, [w.duha]]), /same_commitment/);
+  await fails(w.as(p.id, 'select public.choose_commitments($1,$2)', [p.e, []]), /prayer_required/);
+  await fails(w.as(p.id, 'select public.choose_commitments($1,$2)', [p.e, [randomUUID()]]), /commitment_unavailable/);
+  await fails(w.as(p.id, 'select public.choose_commitments($1,$2)', [p.e, [w.custom]]), /label_required/);
   await w.clock(`${day(1)}T10:00:00Z`);
-  await fails(w.log(c, day(1)), /commitment_required/);
-  await fails(w.as(c.id, 'select public.choose_commitment($1,$2)', [c.e, w.custom]), /label_required/);
-  await w.as(c.id, 'select public.choose_commitment($1,$2,$3)', [c.e, w.custom, 'Two rakahs after Maghrib']);
-  await fails(w.log(c, day(1)), /commitment_required/);
+  await w.as(p.id, 'select public.choose_commitments($1,$2,$3)', [p.e, [w.custom], 'Two rakahs after Maghrib']);
+  await fails(w.log(p, day(1), [w.custom]), /commitment_required/);
+  await w.log(p, day(1), [w.duha]); // the confirmed ones are not held up
   const m = await w.admin('manager');
-  const [pc] = await w.as(m, 'select id from public.prayer_commitments where enrollment_id=$1', [c.e]);
-  await fails(w.as(c.id, 'select public.review_commitment($1,true)', [pc.id]), /not_authorised/);
+  const [pc] = await w.as(m, 'select id from public.prayer_commitments where enrollment_id=$1 and type_id=$2', [p.e, w.custom]);
+  await fails(w.as(p.id, 'select public.review_commitment($1,true)', [pc.id]), /not_authorised/);
   await w.as(m, 'select public.review_commitment($1,true)', [pc.id]);
-  await w.log(c, day(1));
+  await w.log(p, day(1), [w.custom]);
 });
 
-scenario('a commitment change needs an administrator and is audited', async (w) => {
-  const p = await w.participant(); const m = await w.admin('manager');
-  await w.as(p.id, 'select public.request_commitment_change($1,$2,$3,$4)', [p.e, w.custom, 'Witr with extra rakahs', 'New work shift']);
-  await fails(w.as(p.id, 'select public.request_commitment_change($1,$2,$3,$4)', [p.e, w.custom, 'Other', 'Again please']), /request_pending/);
-  const [r] = await w.as(m, 'select id from public.commitment_change_requests where enrollment_id=$1', [p.e]);
-  await w.as(m, 'select public.review_commitment_change($1,true)', [r.id]);
-  const [c] = await w.q('select * from public.prayer_commitments where enrollment_id=$1', [p.e]);
-  assert.equal(c.type_id, w.custom);
-  const a = await w.q(`select * from public.audit_logs where entity_type='prayer_commitments' and entity_id=$1`, [p.e]);
-  assert.equal(a[0].actor_id, m);
+scenario('prayers come off freely before day 1, and by request afterwards', async (w) => {
+  const p = await w.participant({ types: [w.tahajjud, w.duha] }); const q = await w.participant(); const m = await w.admin('manager');
+  const id = async (t) => (await w.q('select id from public.prayer_commitments where enrollment_id=$1 and type_id=$2', [p.e, t]))[0]?.id;
+  await fails(w.as(q.id, 'select public.remove_commitment($1)', [await id(w.duha)]), /not_found/);
+  await w.as(p.id, 'select public.remove_commitment($1)', [await id(w.duha)]);
+  await w.as(p.id, 'select public.choose_commitments($1,$2)', [p.e, [w.duha]]);
+  await w.clock(`${day(3)}T10:00:00Z`);
+  await fails(w.as(p.id, 'select public.remove_commitment($1)', [await id(w.duha)]), /commitment_fixed/);
+  await fails(w.as(q.id, 'select public.request_commitment_change($1,$2,null,null,$3)', [q.e, w.tahajjud, 'Too much']), /last_commitment/);
+  await fails(w.as(p.id, 'select public.request_commitment_change($1,$2,$3,null,$4)', [p.e, w.tahajjud, w.duha, 'Swap']), /same_commitment/);
+  await w.as(p.id, 'select public.request_commitment_change($1,$2,null,null,$3)', [p.e, w.duha, 'New work shift']);
+  await fails(w.as(p.id, 'select public.request_commitment_change($1,$2,null,null,$3)', [p.e, w.duha, 'Again']), /request_pending/);
+  const next = async () => (await w.as(m, `select id from public.commitment_change_requests where state='pending'`))[0].id;
+  await w.as(m, 'select public.review_commitment_change($1,true)', [await next()]);
+  assert.equal(await id(w.duha), undefined);
+  await w.as(p.id, `update public.prayer_commitments set alarm_time='04:00'`);
+  await w.as(p.id, 'select public.request_commitment_change($1,$2,$3,null,$4)', [p.e, w.tahajjud, w.duha, 'Swap to morning']);
+  await w.as(p.id, 'select public.choose_commitments($1,$2)', [p.e, [w.duha]]); // added it meanwhile
+  await w.as(m, 'select public.review_commitment_change($1,true)', [await next()]);
+  const rows = await w.q('select type_id, alarm_time from public.prayer_commitments where enrollment_id=$1', [p.e]);
+  assert.deepEqual(rows, [{ type_id: w.duha, alarm_time: null }]);
+  assert.ok((await w.q(`select 1 from public.audit_logs where entity_type='prayer_commitments' and entity_id=$1 and actor_id=$2`, [p.e, m])).length);
+});
+
+scenario('each prayer is recorded separately; one is enough for the day to count once', async (w) => {
+  const p = await w.participant({ types: [w.tahajjud, w.duha] });
+  await w.clock(`${day(1)}T10:00:00Z`);
+  await w.log(p, day(1), [w.duha]);
+  await fails(w.log(p, day(1), [w.duha]), /already_recorded/);
+  let r = await w.progress(p);
+  assert.deepEqual([r.completed, r.days[0].prayers, r.perPrayer], [1, [w.duha], { [w.duha]: 1 }]);
+  await w.log(p, day(1), [w.duha, w.tahajjud]); // "record all" fills in the rest
+  r = await w.progress(p);
+  assert.deepEqual([r.completed, r.currentStreak, r.days[0].prayers.length, Object.keys(r.undo).length], [1, 1, 2, 2]);
+  await w.as(p.id, 'select public.undo_completion($1,$2,$3)', [p.e, day(1), w.duha]);
+  r = await w.progress(p);
+  assert.deepEqual([r.completed, r.days[0].prayers], [1, [w.tahajjud]]);
+  await fails(w.log(p, day(1), [w.custom]), /commitment_required/);
+});
+
+scenario('alarms ring at each person\'s own clock time, once, for each prayer', async (w) => {
+  const lagos = await w.participant({ types: [w.tahajjud, w.duha] }); const ny = await w.participant({ tz: 'America/New_York' });
+  const set = (p, t, at) => w.as(p.id, 'update public.prayer_commitments set alarm_time=$1 where type_id=$2', [at, t]);
+  await set(lagos, w.tahajjud, '04:00'); await set(lagos, w.duha, '09:30'); await set(ny, w.tahajjud, '04:00');
+  const ring = async (iso) => { await w.clock(iso); await w.q('select public.enqueue_due_notifications()');
+    return (await w.q(`delete from public.notifications where kind='prayer_alarm' returning user_id, payload->>'prayer' as prayer`)); };
+  await w.q(`update public.notification_preferences set daily_reminder=false`);
+  assert.deepEqual(await ring('2030-02-28T03:00:30Z'), [], 'not before day 1');
+  assert.deepEqual(await ring(`${day(1)}T02:59:30Z`), []);
+  assert.deepEqual(await ring(`${day(1)}T03:00:10Z`), [{ user_id: lagos.id, prayer: 'Tahajjud' }]);
+  assert.deepEqual(await ring(`${day(1)}T08:30:10Z`), [{ user_id: lagos.id, prayer: 'Salat al-Duha' }]);
+  assert.deepEqual(await ring(`${day(1)}T09:00:10Z`), [{ user_id: ny.id, prayer: 'Tahajjud' }], 'New York is UTC-5');
+  assert.deepEqual(await ring(`${day(1)}T09:20:00Z`), [], 'too late to be useful');
+  // New York clocks go forward on 10 March 2030: 4 am is then 08:00 UTC.
+  assert.deepEqual(await ring('2030-03-11T08:00:10Z'), [{ user_id: ny.id, prayer: 'Tahajjud' }]);
+  await set(ny, w.tahajjud, '02:30'); // a time that does not exist that night still rings
+  assert.equal((await ring('2030-03-10T07:30:10Z')).length, 1);
+  await set(ny, w.tahajjud, '23:58'); // just before midnight, picked up just after
+  assert.equal((await ring('2030-03-12T04:01:00Z')).length, 1);
+  // Never twice, and not for a prayer that is already recorded.
+  await w.clock(`${day(5)}T03:00:10Z`);
+  await w.q('select public.enqueue_due_notifications()'); await w.q('select public.enqueue_due_notifications()');
+  assert.equal((await w.q(`select 1 from public.notifications where kind='prayer_alarm'`)).length, 1);
+  await w.clock(`${day(6)}T02:00:00Z`); await w.log(lagos, day(6));
+  await w.q(`delete from public.notifications`);
+  assert.deepEqual(await ring(`${day(6)}T03:00:10Z`), []);
+});
+
+scenario('alarm settings and devices are private, and only real push services are accepted', async (w) => {
+  const a = await w.participant(); const b = await w.participant(); const s = await w.admin();
+  const key = 'B'.repeat(87), auth = 'a'.repeat(22), fcm = 'https://fcm.googleapis.com/fcm/send/abc';
+  for (const bad of ['http://fcm.googleapis.com/x', 'https://127.0.0.1/x', 'https://evil.example/fcm.googleapis.com/', 'https://fcm.googleapis.com.evil.example/x', 'https://fcm.googleapis.com@evil.example/x'])
+    await fails(w.as(a.id, 'select public.save_push_device($1,$2,$3)', [bad, key, auth]), /check constraint/);
+  await w.as(a.id, 'select public.save_push_device($1,$2,$3)', [fcm, key, auth]);
+  for (const x of [b.id, s]) assert.equal((await w.as(x, 'select id from public.push_devices')).length, 0);
+  await fails(w.as(a.id, 'select auth from public.push_devices'), /permission denied/);
+  await fails(w.as(null, 'select id from public.push_devices'), /permission denied/);
+  await w.as(a.id, `update public.prayer_commitments set alarm_time='05:00'`);
+  for (const x of [b.id, s]) await w.as(x, `update public.prayer_commitments set alarm_time='01:00' where enrollment_id='${a.e}'`);
+  assert.equal((await w.q('select alarm_time from public.prayer_commitments where enrollment_id=$1', [a.e]))[0].alarm_time, '05:00:00');
+  await w.as(b.id, 'select public.save_push_device($1,$2,$3)', [fcm, key, auth]); // the same phone, now used by someone else
+  assert.equal((await w.as(a.id, 'select id from public.push_devices')).length, 0);
+  const [{ unsubscribe_token }] = await w.q('select unsubscribe_token from public.notification_preferences where user_id=$1', [a.id]);
+  assert.equal((await w.as(null, 'select public.unsubscribe_alarms($1) ok', [unsubscribe_token]))[0].ok, true);
+  assert.equal((await w.q('select alarm_time from public.prayer_commitments where enrollment_id=$1', [a.e]))[0].alarm_time, null);
 });
 
 scenario('daily tracking: once a day, never the future, never outside the challenge', async (w) => {
@@ -189,22 +268,22 @@ scenario('undo works only inside its window, and the day can be recorded again',
   const p = await w.participant();
   await w.clock(`${day(2)}T15:00:00Z`);
   await w.log(p, day(2));
-  assert.ok((await w.progress(p)).undoUntil);
+  assert.ok((await w.progress(p)).undo[w.tahajjud]);
   await w.clock(`${day(2)}T15:10:00Z`);
-  await w.as(p.id, 'select public.undo_completion($1,$2)', [p.e, day(2)]);
+  await w.as(p.id, 'select public.undo_completion($1,$2,$3)', [p.e, day(2), w.tahajjud]);
   assert.equal((await w.progress(p)).completed, 0);
   await w.log(p, day(2));
   await w.clock(`${day(2)}T15:41:00Z`);
-  await fails(w.as(p.id, 'select public.undo_completion($1,$2)', [p.e, day(2)]), /undo_expired/);
+  await fails(w.as(p.id, 'select public.undo_completion($1,$2,$3)', [p.e, day(2), w.tahajjud]), /undo_expired/);
   assert.equal((await w.q('select * from public.daily_logs where enrollment_id=$1', [p.e])).length, 1);
 });
 
 scenario('corrections are requested, decided by an administrator and logged without the date', async (w) => {
   const p = await w.participant(); const m = await w.admin('manager');
   await w.clock(`${day(20)}T15:00:00Z`);
-  await fails(w.as(p.id, 'select public.request_correction($1,$2,true)', [p.e, day(10)]), /correction_closed/);
-  await fails(w.as(p.id, 'select public.request_correction($1,$2,false)', [p.e, day(18)]), /nothing_to_correct/);
-  await w.as(p.id, 'select public.request_correction($1,$2,true)', [p.e, day(18)]);
+  await fails(w.as(p.id, 'select public.request_correction($1,$2,$3,true)', [p.e, day(10), w.tahajjud]), /correction_closed/);
+  await fails(w.as(p.id, 'select public.request_correction($1,$2,$3,false)', [p.e, day(18), w.tahajjud]), /nothing_to_correct/);
+  await w.as(p.id, 'select public.request_correction($1,$2,$3,true)', [p.e, day(18), w.tahajjud]);
   const [r] = await w.as(m, 'select id from public.log_correction_requests where enrollment_id=$1', [p.e]);
   await fails(w.as(p.id, 'select public.review_correction($1,true)', [r.id]), /not_authorised/);
   await w.as(m, 'select public.review_correction($1,true)', [r.id]);
@@ -246,9 +325,9 @@ scenario('participants cannot see or change anyone else\'s records', async (w) =
     for (const r of await w.as(b.id, `select * from public.${t}`)) assert.ok(r.enrollment_id === b.e || r.user_id === b.id, t);
   assert.equal((await w.as(b.id, 'select * from public.profiles')).length, 1);
   await fails(w.as(b.id, 'select public.get_my_progress($1)', [a.e]), /not_found/);
-  await fails(w.as(b.id, 'select public.log_completion($1,$2)', [a.e, day(2)]), /not_found/);
-  await fails(w.as(b.id, 'select public.undo_completion($1,$2)', [a.e, day(2)]), /not_found/);
-  await fails(w.as(b.id, 'select public.request_correction($1,$2,false)', [a.e, day(2)]), /not_found/);
+  await fails(w.as(b.id, 'select public.log_completion($1,$2,$3)', [a.e, day(2), [w.tahajjud]]), /not_found/);
+  await fails(w.as(b.id, 'select public.undo_completion($1,$2,$3)', [a.e, day(2), w.tahajjud]), /not_found/);
+  await fails(w.as(b.id, 'select public.request_correction($1,$2,$3,false)', [a.e, day(2), w.tahajjud]), /not_found/);
   await w.as(b.id, `update public.profiles set full_name='Changed' where id=$1`, [a.id]);
   assert.equal((await w.q('select full_name from public.profiles where id=$1', [a.id]))[0].full_name, 'Test Person');
 });
@@ -256,12 +335,12 @@ scenario('participants cannot see or change anyone else\'s records', async (w) =
 scenario('participants cannot write to tables directly', async (w) => {
   const p = await w.participant();
   for (const sql of [
-    `insert into public.daily_logs (enrollment_id, log_date) values ('${p.e}', '${day(50)}')`,
+    `insert into public.daily_logs (enrollment_id, log_date, type_id) values ('${p.e}', '${day(50)}', '${w.tahajjud}')`,
     `update public.daily_logs set status='completed'`, `delete from public.daily_logs`,
     `update public.enrollments set status='approved'`, `update public.prayer_commitments set status='confirmed'`,
     `insert into public.admin_roles (user_id, role) values ('${p.id}','super_admin')`,
     `insert into public.certificates (enrollment_id) values ('${p.e}')`, `update public.profiles set email='x@example.org'`,
-    `delete from public.audit_logs`, `select private.bootstrap_super_admin('x')`, `select private.app_now()`,
+    `delete from public.audit_logs`, `insert into public.push_devices (user_id) values ('${p.id}')`, `select private.bootstrap_super_admin('x')`, `select private.app_now()`,
     `select * from public.claim_notifications()`, `select public.enqueue_due_notifications()`,
   ]) await fails(w.as(p.id, sql), /permission denied/);
   await fails(w.as(p.id, `insert into public.announcements (challenge_id,title,body) values ('${w.challenge}','abc','abc')`), /row-level security/);
@@ -348,7 +427,7 @@ scenario('certificates: only after the end, only for those who qualify, once', a
   const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
   await w.backfill(yes, range(80)); await w.backfill(no, range(79)); await w.backfill(waiting, range(85));
   await w.clock('2030-06-08T22:00:00Z');
-  await w.as(waiting.id, 'select public.request_correction($1,$2,true)', [waiting.e, day(99)]);
+  await w.as(waiting.id, 'select public.request_correction($1,$2,$3,true)', [waiting.e, day(99), w.tahajjud]);
   const all = [[yes.e, no.e, waiting.e]];
   await fails(w.as(m, 'select public.issue_certificates($1,$2)', [w.challenge, ...all]), /challenge_not_finished/);
   await w.clock('2030-06-10T01:00:00Z');

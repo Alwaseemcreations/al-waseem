@@ -18,9 +18,9 @@ export function DayGrid({ progress }: { progress: Progress }) {
       <ol className="grid grid-cols-10 gap-1 sm:gap-1.5" aria-label="Your 100 days">
         {progress.days.map((d) => (
           <li key={d.day} className={`${cell} ${look[d.state]} ${d.date === progress.today ? 'outline-2 outline-offset-2 outline-gold' : ''}`}
-            title={`Day ${d.day}, ${formatDate(d.date)}: ${words[d.state]}`}>
+            title={`Day ${d.day}, ${formatDate(d.date)}: ${words[d.state]}${d.prayers.length > 1 ? `, ${d.prayers.length} prayers` : ''}`}>
             <span aria-hidden="true">{d.day}</span>
-            <span className="sr-only">Day {d.day}, {formatDate(d.date)}: {words[d.state]}</span>
+            <span className="sr-only">Day {d.day}, {formatDate(d.date)}: {words[d.state]}{d.prayers.length > 1 && `, ${d.prayers.length} prayers`}</span>
           </li>
         ))}
       </ol>

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Development only. Starts a fresh local Supabase (Postgres, Auth, PostgREST) and a
 # test mailbox using Docker, applies the migrations and writes .env.local.
-# It needs only Docker and Node. WARNING: it deletes the previous local database.
+# Run npm install first. Needs Docker and Node. WARNING: it deletes the previous local database.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SECRET=local-development-secret-at-least-32-characters
@@ -41,10 +41,14 @@ docker run -d --name pc-rest --network host -e PGRST_DB_URI="postgres://authenti
 node -e '
 const c=require("crypto"),b=(o)=>Buffer.from(JSON.stringify(o)).toString("base64url");
 const t=(role)=>{const p=b({alg:"HS256",typ:"JWT"})+"."+b({role,iss:"supabase",iat:1700000000,exp:2200000000});return p+"."+c.createHmac("sha256",process.argv[1]).update(p).digest("base64url")};
+const k=require("web-push").generateVAPIDKeys();
 require("fs").writeFileSync(".env.local",`NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${t("anon")}
 SUPABASE_SECRET_KEY=${t("service_role")}
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=${k.publicKey}
+VAPID_PRIVATE_KEY=${k.privateKey}
+VAPID_SUBJECT=mailto:challenge@example.org
 CRON_SECRET=local-cron-secret-local-cron-secret
 SMTP_HOST=127.0.0.1
 SMTP_PORT=1025

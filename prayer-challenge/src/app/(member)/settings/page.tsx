@@ -1,21 +1,19 @@
 import type { Metadata } from 'next';
-import { deleteAccount, requestCommitmentChange, savePreferences, saveProfile, withdraw } from '@/actions/participant';
+import Link from 'next/link';
+import { deleteAccount, savePreferences, saveProfile, withdraw } from '@/actions/participant';
 import { ActionForm, SubmitButton } from '@/components/action-form';
 import { NewPasswordForm, TwoStepSetup } from '@/components/auth-forms';
-import { CommitmentFields } from '@/components/commitment-fields';
 import { Checkbox, Field, PageTitle, Select } from '@/components/ui';
 import { formatHour } from '@/lib/format';
 import { countries, timeZones } from '@/lib/places';
-import { commitmentName, must, requireUser } from '@/lib/session';
+import { must, requireUser } from '@/lib/session';
 export const metadata: Metadata = { title: 'Settings' };
 
 export default async function Settings() {
   const s = await requireUser();
   const e = s.current;
-  const [prefs, types, change, user] = await Promise.all([
+  const [prefs, user] = await Promise.all([
     s.db.from('notification_preferences').select('*').eq('user_id', s.profile.id).single(),
-    s.db.from('commitment_types').select('id, name, description, requires_label').eq('is_active', true).order('sort_order'),
-    s.db.from('commitment_change_requests').select('id').eq('enrollment_id', e?.id ?? '00000000-0000-0000-0000-000000000000').eq('state', 'pending'),
     s.role ? s.db.auth.getUser() : null,
   ]);
   const p = must(prefs)!;
@@ -35,7 +33,7 @@ export default async function Settings() {
 
       <section className="panel"><h2 className="mb-4">Emails</h2>
         <ActionForm action={savePreferences} className="space-y-4">
-          <Checkbox name="daily_reminder" defaultChecked={p.daily_reminder} label="Daily reminder" hint="Sent only if you have not recorded the day yet." />
+          <Checkbox name="daily_reminder" defaultChecked={p.daily_reminder} label="Daily reminder to record" hint="Sent only if you have not recorded anything that day. Prayer alarms are set separately." />
           <Select label="Send my reminder at" name="reminder_hour" defaultValue={p.reminder_hour}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{formatHour(h)}</option>)}</Select>
           <Checkbox name="completion_confirmation" defaultChecked={p.completion_confirmation} label="Confirmation each time I record a day" />
           <Checkbox name="milestones" defaultChecked={p.milestones} label="Milestone messages" hint="On days 7, 14, 30, 50 and 75." />
@@ -43,18 +41,7 @@ export default async function Settings() {
           <SubmitButton>Save my email choices</SubmitButton>
         </ActionForm></section>
 
-      {e?.status === 'approved' && e.commitment?.status === 'confirmed' && <section className="panel"><h2>My commitment</h2>
-        <p className="mt-3 font-serif text-xl font-bold">{commitmentName(e.commitment)}</p>
-        {change.data?.length ? <p className="mt-3 rounded-lg bg-ivory px-4 py-3">Your request to change it is waiting for review.</p> :
-          <details className="mt-3"><summary className="link py-1">Ask to change my commitment</summary>
-            <p className="mt-2 mb-4">Your commitment normally stays the same for the 100 days. If your circumstances have changed, the Foundation will review your request.</p>
-            <ActionForm action={requestCommitmentChange} className="space-y-4">
-              <input type="hidden" name="enrollment" value={e.id} />
-              <CommitmentFields types={must(types) ?? []} />
-              <Field label="Reason" name="reason" required minLength={3} maxLength={300} hint="An administrator will see this. Please leave out anything private." />
-              <SubmitButton className="btn-quiet">Send request</SubmitButton>
-            </ActionForm></details>}
-      </section>}
+      {e?.status === 'approved' && <section className="panel" id="alarms"><h2>Prayers and alarms</h2><p className="mt-2">Choose your prayers and set an alarm for each one.</p><Link href="/prayers" className="btn-quiet mt-4">Open my prayers</Link></section>}
 
       <section className="panel"><h2 className="mb-4">Password</h2><NewPasswordForm stay askCurrent={s.profile.email} /></section>
       {s.role && <section className="panel" id="two-step"><h2 className="mb-4">Two-step verification</h2><TwoStepSetup enabled={twoStep} /></section>}

@@ -43,7 +43,7 @@ export function RegisterForm({ countries, timeZones }: { countries: { code: stri
 
   if (sentTo) return <CheckEmail email={sentTo} />;
   return (
-    <form ref={form} noValidate className="space-y-5" onSubmit={(e) => {
+    <form method="post" ref={form} noValidate className="space-y-5" onSubmit={(e) => {
       const f = values(e);
       const r: Registration = {
         full_name: get(f, 'full_name'), email: get(f, 'email').trim(), phone: get(f, 'phone').trim(), country: get(f, 'country'),
@@ -106,7 +106,7 @@ export function LoginForm() {
   const [unconfirmed, setUnconfirmed] = useState('');
   if (unconfirmed) return <CheckEmail email={unconfirmed} />;
   return (
-    <form className="space-y-5" onSubmit={(e) => {
+    <form method="post" className="space-y-5" onSubmit={(e) => {
       const f = values(e);
       run(async () => {
         const auth = browserClient().auth;
@@ -131,7 +131,7 @@ export function LoginForm() {
 export function VerifyCodeForm() {
   const { busy, state, run } = useStep();
   return (
-    <form className="space-y-5" onSubmit={(e) => {
+    <form method="post" className="space-y-5" onSubmit={(e) => {
       const f = values(e);
       run(async () => {
         const { mfa } = browserClient().auth;
@@ -155,7 +155,7 @@ export function VerifyCodeForm() {
 export function ForgotPasswordForm() {
   const { busy, state, run } = useStep();
   return (
-    <form className="space-y-5" onSubmit={(e) => {
+    <form method="post" className="space-y-5" onSubmit={(e) => {
       const email = get(values(e), 'email').trim();
       run(async () => {
         if (!isEmail(email)) return { error: 'Please enter a full email address.' };
@@ -176,7 +176,7 @@ export function ForgotPasswordForm() {
 export function NewPasswordForm({ stay, askCurrent }: { stay?: boolean; askCurrent?: string }) {
   const { busy, state, run } = useStep();
   return (
-    <form className="space-y-5" onSubmit={(e) => {
+    <form method="post" className="space-y-5" onSubmit={(e) => {
       const el = e.currentTarget; const f = values(e);
       run(async () => {
         if (get(f, 'password').length < 8) return { error: 'Your password needs at least 8 characters.' };
@@ -207,7 +207,7 @@ export function ConfirmForm({ token, type }: { token: string; type: string }) {
   const kind = type in confirmTypes ? (type as keyof typeof confirmTypes) : null;
   if (!token || !kind) return <p className="text-lg">This link is incomplete. Please open it again from your email, or <Link className="link" href="/login">sign in</Link>.</p>;
   return (
-    <form onSubmit={(e) => {
+    <form method="post" onSubmit={(e) => {
       e.preventDefault();
       run(async () => {
         const { error } = await browserClient().auth.verifyOtp({ token_hash: token, type: kind });
@@ -243,7 +243,7 @@ export function TwoStepSetup({ enabled }: { enabled: boolean }) {
     </div>
   );
   return (
-    <form className="space-y-4" onSubmit={(e) => {
+    <form method="post" className="space-y-4" onSubmit={(e) => {
       const code = get(values(e), 'code').replace(/\s/g, '');
       run(async () => {
         const { error } = await browserClient().auth.mfa.challengeAndVerify({ factorId: factor.id, code });

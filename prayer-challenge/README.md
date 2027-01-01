@@ -1,6 +1,6 @@
 # 100 Days Prayer Consistency Challenge
 
-The web application for Al Waseem Foundation for Da'wah and Islamic Research. Up to 100 approved participants each choose one voluntary prayer and privately record it for 100 days.
+The web application for Al Waseem Foundation for Da'wah and Islamic Research. Up to 100 approved participants each choose the voluntary prayers they will keep, set an alarm for each, and privately record them for 100 days.
 
 It lives in its own folder so the travel website at the top of this repository is unaffected (`_config.yml` excludes this folder from that site).
 
@@ -9,13 +9,13 @@ It lives in its own folder so the travel website at the top of this repository i
 
 ## How it is built
 
-Next.js 16, TypeScript, Tailwind CSS 4, Supabase (PostgreSQL and Auth), email over SMTP. Installable as a Progressive Web App.
+Next.js 16, TypeScript, Tailwind CSS 4, Supabase (PostgreSQL and Auth), email over SMTP, phone alarms over Web Push. Installable as a Progressive Web App.
 
 | Place | What it holds |
 | --- | --- |
 | `supabase/migrations/` | The database: tables, rules, access control, starting content. **The rules live here.** |
 | `supabase/templates/` | The sign-in emails to paste into Supabase |
-| `supabase/scripts/` | One-off setup: first administrator, email schedule |
+| `supabase/scripts/` | One-off setup: first administrator, schedule for alarms and emails |
 | `src/app/` | Pages. `(member)` is for participants, `admin` is for administrators |
 | `src/actions/` | Everything a form can do |
 | `src/lib/` | Session, email delivery, wording of error messages |
@@ -27,6 +27,8 @@ Next.js 16, TypeScript, Tailwind CSS 4, Supabase (PostgreSQL and Auth), email ov
 - **Capacity.** A trigger locks the challenge row before counting, so simultaneous approvals cannot exceed the limit.
 - **Privacy.** Administrators cannot read daily records, by design. They see totals, and those are withheld while fewer than five people are approved. Certificate screens show who qualifies, not how many days they recorded.
 - **Days.** A day is a calendar day in the participant's own time zone. Yesterday can be recorded until noon (adjustable). Undo lasts 30 minutes (adjustable). Anything later is a request that an administrator decides.
+- **Several prayers.** Each chosen prayer is recorded separately. A day counts as completed when at least one is recorded, so choosing more never makes the 100 days harder.
+- **Alarms.** One per prayer, at the participant's own clock time, worked out in absolute time so clock changes are handled. Sent to their devices, or by email if no device accepts it. Skipped if the prayer is already recorded or the alarm is over ten minutes late.
 - **Streaks.** A streak ends only when a day has closed without being recorded.
 - **Emails.** The database queues each message once, and `/api/cron/notifications` delivers them with retries.
 - **Audit log.** Append-only. Holds reference numbers and settings, never names or prayer records.

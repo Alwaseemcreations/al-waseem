@@ -10,12 +10,12 @@ import type { userClient } from '@/lib/supabase-server';
 export const PAGE = 25;
 export type Person = { id: string; status: string; created_at: string; added_manually: boolean;
   profile: { full_name: string; email: string; phone: string | null; country: string | null; time_zone: string };
-  commitment: { custom_label: string | null; status: string; type: { name: string } } | null };
+  commitments: { custom_label: string | null; status: string; type: { name: string } }[] };
 
 export async function findPeople(db: Awaited<ReturnType<typeof userClient>>, challenge: string, status: string, q: string, page: number, newest: boolean) {
   let query = db.from('enrollments').select(`id, status, created_at, added_manually,
     profile:profiles!enrollments_user_id_fkey!inner(full_name, email, phone, country, time_zone),
-    commitment:prayer_commitments(custom_label, status, type:commitment_types(name))`, { count: 'exact' })
+    commitments:prayer_commitments(custom_label, status, type:commitment_types(name))`, { count: 'exact' })
     .eq('challenge_id', challenge).eq('status', status);
   if (q) query = query.or(`full_name.ilike.${likeTerm(q)},email.ilike.${likeTerm(q)}`, { referencedTable: 'profiles' });
   const r = await query.order('created_at', { ascending: !newest }).range((page - 1) * PAGE, page * PAGE - 1);
@@ -47,7 +47,7 @@ export function PeopleList({ people, total, page, query, zone, empty, actions }:
             <p className="break-all"><a className="link" href={`mailto:${p.profile.email}`}>{p.profile.email}</a></p>
             <p className="text-muted">{[countryName(p.profile.country), p.profile.time_zone.replaceAll('_', ' '), p.profile.phone].filter(Boolean).join(', ')}</p>
             <p className="text-muted">{p.added_manually ? 'Added by an administrator' : 'Applied'} {formatMoment(p.created_at, zone)}</p>
-            {p.status === 'approved' && <p>{p.commitment ? `${p.commitment.custom_label ?? p.commitment.type.name}${p.commitment.status === 'confirmed' ? '' : ' (not confirmed)'}` : 'Has not chosen a prayer yet'}</p>}
+            {p.status === 'approved' && <p>{p.commitments.map((c) => `${c.custom_label ?? c.type.name}${c.status === 'confirmed' ? '' : ' (not confirmed)'}`).join(', ') || 'Has not chosen a prayer yet'}</p>}
           </div>
           {actions(p)}
         </li>))}</ul>
