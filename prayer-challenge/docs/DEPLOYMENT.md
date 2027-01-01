@@ -25,7 +25,7 @@ Create the account, verify your domain by adding the DNS records it gives you, a
 3. **Authentication > URL Configuration:** set *Site URL* to your web address, such as `https://challenge.example.org`.
 4. **Authentication > Sign In / Providers > Email:** enabled, *Confirm email* **on**, minimum password length **8**. Turn every other provider off.
 5. **Authentication > Emails > SMTP Settings:** enter the details from step 1. Supabase's built-in sender only works for testing.
-6. **Authentication > Emails > Templates:** paste in the files from `supabase/templates/`. The links will not work without this.
+6. **Authentication > Emails > Templates:** paste in the files from `supabase/templates/`. The links will not work without this. On the free plan, Supabase only allows it after step 5.
 
    | Template | File | Subject |
    | --- | --- | --- |

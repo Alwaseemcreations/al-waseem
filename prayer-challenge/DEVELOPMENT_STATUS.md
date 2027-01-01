@@ -2,7 +2,16 @@
 
 Updated 1 January 2027.
 
-**Built and tested locally. Not deployed.** No hosted Supabase project, Vercel project or email account has been connected.
+**Online with registration closed:** https://alwaseem-prayer-challenge.vercel.app
+
+| Piece | State |
+| --- | --- |
+| Supabase project `pamtefcdfysjulzswqfl` (Ireland, free plan) | All migrations applied. Legacy API keys switched off. Schedule running every minute |
+| Vercel project `prayer-challenge` (Dublin, Hobby plan) | Deployed by direct upload, not linked to GitHub, so a push does **not** update the site |
+| Email sender | **Not connected.** Nobody can confirm a registration or reset a password yet |
+| First administrator | **Not created** |
+
+Checked on the live site: public pages, registration refused while closed, sign-in with a temporary account (since deleted), security headers, visitors cannot read profiles, and the schedule reaching the website. The prayer, alarm and administrator pages have been tested locally but not yet on the live site.
 
 ## Complete
 - Public site: landing, guidelines, privacy, registration with live capacity
@@ -44,4 +53,6 @@ Not tested: an alarm arriving through Google's or Apple's own push service, real
 - A bot check on registration. Supabase supports Cloudflare Turnstile if spam appears. Email verification and manual approval limit the harm meanwhile.
 
 ## Next task
-Follow `docs/DEPLOYMENT.md` from step 1, then repeat the registration test on the live address.
+1. Create the first administrator (step 4 of `docs/DEPLOYMENT.md`).
+2. Connect an email sender (step 1), then paste in the email templates.
+3. Repeat the registration and alarm tests on the live address.
